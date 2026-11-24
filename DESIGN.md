@@ -242,6 +242,16 @@ The unit of the whole system. A margin rail with the call number (mono 600, viol
 ### Reference Desk (signature)
 The chat, filed as record R.1. A white slip with a Hairline Strong border, 4px corners, the desk lift, and clamp(18px, 3vw, 28px) padding. States: idle (explanation and a primary "Start the chat" button), loading (a 6px meter on the ground with a violet fill, tabular progress text), error (a collapsible detail), and ready (a scrolling log max 26rem with a 6.5rem mono speaker column, suggestion chips, and the ask field with send and stop buttons).
 
+## Night catalogue (dark theme)
+
+The same drawer read under a lamp. `html[data-theme]` is set before first paint from the saved choice (localStorage `theme`) or the system preference; a sun/moon toggle sits in the masthead's top row and in the drawer bar. Same hue family, with the stamp lifted to stay legible:
+
+- Ground #111116, Card #1b1b22, Ink #ececf1, Quiet Ink #b5b7c2 (10:1), Label Ink #8f929d (6.1:1), rules #2a2b34 / #3b3d48.
+- Stamp #ab9bff (8:1 on the ground), Stamp Wash #2b2552.
+- Drawer front #2a1c70 with white and #d9d1ff on it. The masthead card becomes a dark card on the deep front.
+
+The drawer front has its own tokens (`--front`, `--on-front`, `--on-front-2`), so text on the violet field never borrows card or stamp colours.
+
 ## Motion
 
 All motion is opt-in: an inline script sets `html.motion` before paint only when JS runs and the visitor has no reduced-motion preference. Scroll states wait only after `components/Motion.tsx` attaches its observer (`html.motion-io`), so a failed bundle never hides anything. Body text is never hidden. Easing is `cubic-bezier(0.16, 1, 0.3, 1)` throughout; no bounce.
@@ -251,7 +261,11 @@ All motion is opt-in: an inline script sets `html.motion` before paint only when
 - **Drawer rule:** the 2px violet rule under a drawer head draws left to right (scaleX, 700ms) and the drawer letter rises 6px (400ms).
 - **Stamp (meaning):** the 520ms scale 1.35 / -6deg / blur stamp, only on K.1 and a `:target` record (reached by a call number, "See also" or the index).
 - **State:** drawer bar slides in (260ms) when the masthead leaves; its 2px marker follows the active drawer (320ms, transform only); record hover raises a white layer behind the record (opacity + scaleY 0.96, 200/260ms) while the record stays still; index labels nudge 6px; buttons press to 0.96; chat messages settle (280ms); three violet dots pulse while the model thinks.
-- **Reduced motion:** none of the above except colour and focus changes; everything renders at its end state.
+- **Theme switch:** the new theme spreads out from the toggle as a circle (View Transitions, clip-path, 620ms); the sun/moon icons cross-fade (out: scale 0.7, ±30deg, 1px blur, 140ms; in: opacity 90ms, shape 260ms); colours swap instantly underneath (transitions suspended for one frame) and the toggle keeps its hover look until the reveal ends. Without the API it switches instantly.
+- **Card tilt:** with a fine pointer, the masthead card leans up to 2.5deg toward the cursor (120ms while moving, 520ms back on leave) with a soft sheen that follows the pointer.
+- **Reading progress:** a 2px line at 55% stamp along the top of the drawer bar maps scroll position directly.
+- **Closing address:** the colophon email underlines itself from the left on hover (420ms).
+- **Reduced motion:** none of the above except colour and focus changes; everything renders at its end state, and the theme swaps instantly.
 
 ## Do's and Don'ts
 

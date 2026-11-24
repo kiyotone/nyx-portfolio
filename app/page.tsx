@@ -5,6 +5,8 @@ import { drawers, call, anchor } from '@/content/catalogue';
 import ReferenceDesk from '@/components/ReferenceDesk';
 import DrawerBar from '@/components/DrawerBar';
 import Motion from '@/components/Motion';
+import ThemeToggle from '@/components/ThemeToggle';
+import CardTilt from '@/components/CardTilt';
 import { systemPrompt, bot } from '@/content/bot';
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -84,7 +86,12 @@ export default function Page() {
       <a href="#g" className="skip">Skip to the records</a>
 
       <header className="masthead">
+        <div className="wrap mast-top">
+          <span className="mast-site">kirtankunwar.com.np</span>
+          <ThemeToggle className="on-front" />
+        </div>
         <div className="wrap masthead-grid">
+          <div className="mast-tilt">
           <div className="mast-card">
             <div className="mast-card-rail">
               <span className="callno callno-static">K.1</span>
@@ -120,6 +127,8 @@ export default function Page() {
               </dl>
             </div>
             <span className="mast-card-hole" aria-hidden="true" />
+            <span className="mast-card-sheen" aria-hidden="true" />
+          </div>
           </div>
 
           <nav className="index" aria-label="Catalogue index">
@@ -141,6 +150,7 @@ export default function Page() {
 
       <DrawerBar drawers={drawers.map((d) => ({ id: d.id, letter: d.letter, label: d.label }))} />
       <Motion />
+      <CardTilt />
 
       <main className="wrap">
         <Drawer id="g" letter="G" label="Graphics & systems">

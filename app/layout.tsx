@@ -37,18 +37,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#4a2fb5',
-  colorScheme: 'light',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#4a2fb5' },
+    { media: '(prefers-color-scheme: dark)', color: '#2a1c70' },
+  ],
+  colorScheme: 'light dark',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" id="top" suppressHydrationWarning>
       <head>
-        {/* Opt in to entrance motion before first paint, only with JS and without a reduced-motion preference. */}
+        {/* Before first paint: restore the saved theme (else follow the system), and opt in to motion only with JS and no reduced-motion preference. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')",
+            __html:
+              "(function(d){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t;else d.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')})(document.documentElement)",
           }}
         />
       </head>

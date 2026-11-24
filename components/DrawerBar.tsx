@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import ThemeToggle from './ThemeToggle';
 
 type Drawer = { id: string; letter: string; label: string };
 
@@ -10,6 +11,7 @@ export default function DrawerBar({ drawers }: { drawers: Drawer[] }) {
   const [active, setActive] = useState<string>('');
   const [shown, setShown] = useState(false);
   const [marker, setMarker] = useState<{ x: number; w: number } | null>(null);
+  const [progress, setProgress] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -27,6 +29,8 @@ export default function DrawerBar({ drawers }: { drawers: Drawer[] }) {
       let current = '';
       for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
       setActive(current);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -48,6 +52,7 @@ export default function DrawerBar({ drawers }: { drawers: Drawer[] }) {
 
   return (
     <nav className={`drawerbar${shown ? ' is-shown' : ''}`} aria-label="Sections" aria-hidden={!shown} inert={!shown}>
+      <span className="drawerbar-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
       <div className="wrap drawerbar-inner">
         <a href="#top" className="drawerbar-name">
           Kirtan Kunwar
@@ -67,6 +72,7 @@ export default function DrawerBar({ drawers }: { drawers: Drawer[] }) {
             style={marker ? { transform: `translateX(${marker.x}px) scaleX(${marker.w})`, opacity: 1 } : { opacity: 0 }}
           />
         </ol>
+        <ThemeToggle />
       </div>
     </nav>
   );

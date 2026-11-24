@@ -19,6 +19,10 @@
   --rule-2: #c3c5ce;
   --stamp: #4a2fb5;      /* violet stamp ink, 8.30:1 on ground */
   --stamp-wash: #ebe6fb;
+  --front: #4a2fb5;      /* the drawer front: masthead and colophon field */
+  --on-front: #ffffff;
+  --on-front-2: #ebe6fb; /* 7:1 on the front */
+  --shadow-card: 0 1px 0 rgba(23, 24, 28, 0.08), 0 24px 48px -24px rgba(16, 8, 52, 0.55);
 
   --f-text: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
   --f-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
@@ -27,6 +31,35 @@
   --rail: 7.5rem;
   --gut: clamp(20px, 5vw, 56px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+/* Night catalogue: the same drawer, read under a lamp. Same hue family, the
+   stamp lifted so it still reads at AA on the dark ground. */
+:root[data-theme='dark'] {
+  --ground: #111116;
+  --card: #1b1b22;
+  --ink: #ececf1;
+  --ink-2: #b5b7c2;      /* 10:1 on ground */
+  --ink-3: #8f929d;      /* 6.1:1 on ground, 5.5:1 on card */
+  --rule: #2a2b34;
+  --rule-2: #3b3d48;
+  --stamp: #ab9bff;      /* 8.0:1 on ground */
+  --stamp-wash: #2b2552;
+  --front: #2a1c70;
+  --on-front: #ffffff;
+  --on-front-2: #d9d1ff;
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.4), 0 28px 56px -24px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ground: #111116; --card: #1b1b22; --ink: #ececf1; --ink-2: #b5b7c2; --ink-3: #8f929d;
+    --rule: #2a2b34; --rule-2: #3b3d48; --stamp: #ab9bff; --stamp-wash: #2b2552;
+    --front: #2a1c70; --on-front: #ffffff; --on-front-2: #d9d1ff;
+    --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.4), 0 28px 56px -24px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
 }
 
 html {
@@ -92,25 +125,52 @@ a:hover { color: var(--stamp); text-decoration-color: currentColor; }
 
 .masthead {
   position: relative;
-  background-color: var(--stamp);
+  background-color: var(--front);
   /* the ruled lines of a catalogue drawer, barely there */
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0 31px,
     rgba(255, 255, 255, 0.07) 31px 32px
   );
-  color: var(--card);
+  color: var(--on-front);
   overflow: hidden;
 }
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+.mast-site { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--on-front-2); }
 .masthead-grid {
   display: grid;
   gap: 36px 56px;
-  padding-top: clamp(32px, 7vw, 80px);
+  padding-top: clamp(20px, 5vw, 56px);
   padding-bottom: clamp(36px, 6vw, 72px);
 }
 @media (min-width: 60rem) {
   .masthead-grid { grid-template-columns: minmax(0, 1fr) 15.5rem; align-items: end; }
 }
+
+/* the card leans toward the pointer (CardTilt.tsx sets --rx/--ry). The
+   wrapper tilts so the card's own load animation keeps its transform. */
+.mast-tilt {
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%;
+  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 520ms var(--ease-out);
+}
+.mast-tilt.is-tilting { transition: transform 120ms linear; }
+.mast-card-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(74, 47, 181, 0.07), transparent 60%);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+.is-tilting .mast-card-sheen { opacity: 1; }
+:root[data-theme='dark'] .mast-card-sheen { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(171, 155, 255, 0.1), transparent 60%); }
 
 .mast-card {
   position: relative;
@@ -120,7 +180,7 @@ a:hover { color: var(--stamp); text-decoration-color: currentColor; }
   color: var(--ink);
   border-radius: 4px;
   padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px) clamp(36px, 5vw, 52px) clamp(18px, 3vw, 32px);
-  box-shadow: 0 1px 0 rgba(23, 24, 28, 0.08), 0 24px 48px -24px rgba(16, 8, 52, 0.55);
+  box-shadow: var(--shadow-card);
 }
 .mast-card-rail { display: flex; flex-direction: column; gap: 4px; padding-top: 0.55rem; }
 .callno-static { pointer-events: none; }
@@ -132,7 +192,7 @@ a:hover { color: var(--stamp); text-decoration-color: currentColor; }
   height: 16px;
   margin-left: -8px;
   border-radius: 50%;
-  background: var(--stamp);
+  background: var(--front);
   box-shadow: inset 0 1px 2px rgba(16, 8, 52, 0.45);
 }
 
@@ -184,7 +244,7 @@ h1 {
   font-family: var(--f-mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
-  color: var(--stamp-wash);
+  color: var(--on-front-2);
   opacity: 0.85;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
@@ -200,19 +260,19 @@ h1 {
   align-items: baseline;
   gap: 6px;
   padding: 10px 0;
-  color: var(--card);
+  color: var(--on-front);
   text-decoration: none;
   font-size: 0.9375rem;
 }
-.index-letter { font-family: var(--f-mono); font-weight: 600; color: var(--stamp-wash); transition: transform 200ms var(--ease-out); }
+.index-letter { font-family: var(--f-mono); font-weight: 600; color: var(--on-front-2); transition: transform 200ms var(--ease-out); }
 .index-label { transition: transform 200ms var(--ease-out); }
-.index-count { font-family: var(--f-mono); font-size: 0.75rem; color: var(--stamp-wash); opacity: 0.8; font-variant-numeric: tabular-nums; }
-.index a:hover { color: var(--card); }
+.index-count { font-family: var(--f-mono); font-size: 0.75rem; color: var(--on-front-2); opacity: 0.8; font-variant-numeric: tabular-nums; }
+.index a:hover { color: var(--on-front); }
 .index a:hover .index-label,
 .index a:focus-visible .index-label { transform: translateX(6px); }
-.index a:focus-visible { outline-color: var(--card); }
+.index a:focus-visible { outline-color: var(--on-front); }
 .masthead a:focus-visible { outline-color: var(--stamp); }
-.index a:focus-visible { outline-color: var(--card); }
+.index a:focus-visible { outline-color: var(--on-front); }
 
 /* ---------- drawer bar: sticky tabs once the masthead is gone ----------- */
 
@@ -565,15 +625,98 @@ h3 {
 .ask textarea::placeholder { color: var(--ink-3); }
 .ask textarea:focus { border-color: var(--stamp); outline: none; box-shadow: 0 0 0 3px var(--stamp-wash); }
 
+
+/* ---------- theme toggle: sun and moon cross-fade ----------------------- */
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-2);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.theme-toggle:hover, .theme-toggle[data-held] { border-color: var(--stamp); color: var(--stamp); }
+.theme-toggle:active { scale: 0.96; }
+.theme-toggle.on-front {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--on-front);
+}
+.theme-toggle.on-front:hover, .theme-toggle.on-front[data-held] { background: rgba(255, 255, 255, 0.18); border-color: var(--on-front); color: var(--on-front); }
+.theme-toggle.on-front:focus-visible { outline-color: var(--on-front); }
+.tt-icon {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  transition-property: opacity, transform, filter;
+  /* incoming: ink appears fast, the shape settles over 260ms */
+  transition-duration: 90ms, 260ms, 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+/* show the theme you will switch to */
+.tt-moon { opacity: 1; transform: none; filter: blur(0); }
+.tt-sun { opacity: 0; transform: scale(0.7) rotate(-30deg); filter: blur(1px); transition-duration: 140ms; }
+.theme-toggle[data-dark] .tt-moon { opacity: 0; transform: scale(0.7) rotate(30deg); filter: blur(1px); transition-duration: 140ms; }
+.theme-toggle[data-dark] .tt-sun { opacity: 1; transform: none; filter: blur(0); transition-duration: 90ms, 260ms, 180ms; }
+/* while the theme swaps, colours change at once; only the icons animate */
+.theme-swap *:not(.tt-icon),
+.theme-swap *:not(.tt-icon)::before,
+.theme-swap *:not(.tt-icon)::after { transition: none !important; }
+.drawerbar .theme-toggle { width: 32px; height: 32px; flex: none; }
+
+/* the new theme spreads out from the toggle */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  animation: theme-reveal 620ms var(--ease-out);
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0)); }
+  to { clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 50%) var(--vt-y, 0)); }
+}
+
+/* reading progress along the top of the drawer bar */
+.drawerbar-progress {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--stamp);
+  opacity: 0.55;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* the closing address underlines itself from the left on hover */
+.colophon-big a {
+  text-decoration: none;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0% 3px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 420ms var(--ease-out);
+}
+.colophon-big a:hover, .colophon-big a:focus-visible { background-size: 100% 3px, 100% 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mast-tilt, .tt-icon, .colophon-big a { transition: none; }
+}
+
 /* ---------- colophon: the drawer front again, closing the catalogue ---- */
 
 .colophon {
-  background-color: var(--stamp);
+  background-color: var(--front);
   background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(255, 255, 255, 0.07) 31px 32px);
-  color: var(--card);
+  color: var(--on-front);
 }
 .colophon-grid { display: grid; gap: 14px; padding-block: clamp(48px, 8vw, 88px); }
-.colophon-kicker { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--stamp-wash); }
+.colophon-kicker { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--on-front-2); }
 .colophon-big {
   font-size: clamp(1.75rem, 4.4vw, 3rem);
   line-height: 1.1;
@@ -582,10 +725,10 @@ h3 {
   max-width: 22ch;
   text-wrap: balance;
 }
-.colophon a { color: var(--card); text-decoration-color: rgba(255, 255, 255, 0.45); overflow-wrap: anywhere; }
-.colophon a:hover { color: var(--card); text-decoration-color: var(--card); }
-.colophon a:focus-visible { outline-color: var(--card); }
-.colophon .out-mark { color: var(--stamp-wash); }
-.colophon .out:hover .out-mark { color: var(--card); }
+.colophon a { color: var(--on-front); text-decoration-color: rgba(255, 255, 255, 0.45); overflow-wrap: anywhere; }
+.colophon a:hover { color: var(--on-front); text-decoration-color: var(--on-front); }
+.colophon a:focus-visible { outline-color: var(--on-front); }
+.colophon .out-mark { color: var(--on-front-2); }
+.colophon .out:hover .out-mark { color: var(--on-front); }
 .colophon-links { display: flex; gap: 22px; font-size: 1.0625rem; }
-.colophon-note { margin-top: 18px; font-size: 0.875rem; color: var(--stamp-wash); max-width: 60ch; }
+.colophon-note { margin-top: 18px; font-size: 0.875rem; color: var(--on-front-2); max-width: 60ch; }

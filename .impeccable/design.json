@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T11:46:23+00:00",
+  "title": "Design System: Kirtan Kunwar",
+  "extensions": {
+    "colorMeta": {
+      "stamp-violet": {
+        "role": "primary",
+        "displayName": "Stamp Violet",
+        "canonical": "#4a2fb5",
+        "oklch": "oklch(43% 0.197 283.6)",
+        "tonalRamp": [
+          "oklch(15% 0.082 283.6)",
+          "oklch(25% 0.115 283.6)",
+          "oklch(36% 0.151 283.6)",
+          "oklch(47% 0.187 283.6)",
+          "oklch(58% 0.171 283.6)",
+          "oklch(70% 0.131 283.6)",
+          "oklch(82% 0.092 283.6)",
+          "oklch(95% 0.049 283.6)"
+        ]
+      },
+      "stamp-wash": {
+        "role": "primary",
+        "displayName": "Stamp Wash",
+        "canonical": "#ebe6fb",
+        "oklch": "oklch(93.5% 0.029 296.7)",
+        "tonalRamp": [
+          "oklch(15% 0.05 290)",
+          "oklch(25% 0.07 290)",
+          "oklch(36% 0.092 290)",
+          "oklch(47% 0.114 290)",
+          "oklch(58% 0.104 290)",
+          "oklch(70% 0.08 290)",
+          "oklch(82% 0.056 290)",
+          "oklch(95% 0.03 290)"
+        ]
+      },
+      "index-ink": {
+        "role": "neutral",
+        "displayName": "Index Ink",
+        "canonical": "#17181c",
+        "oklch": "oklch(21% 0.008 274.5)",
+        "tonalRamp": [
+          "oklch(15% 0.008 274.5)",
+          "oklch(25% 0.008 274.5)",
+          "oklch(36% 0.008 274.5)",
+          "oklch(47% 0.008 274.5)",
+          "oklch(58% 0.008 274.5)",
+          "oklch(70% 0.008 274.5)",
+          "oklch(82% 0.008 274.5)",
+          "oklch(95% 0.008 274.5)"
+        ]
+      },
+      "quiet-ink": {
+        "role": "neutral",
+        "displayName": "Quiet Ink",
+        "canonical": "#4c4f58",
+        "oklch": "oklch(42.8% 0.015 271)",
+        "tonalRamp": [
+          "oklch(15% 0.015 271)",
+          "oklch(25% 0.015 271)",
+          "oklch(36% 0.015 271)",
+          "oklch(47% 0.015 271)",
+          "oklch(58% 0.015 271)",
+          "oklch(70% 0.015 271)",
+          "oklch(82% 0.015 271)",
+          "oklch(95% 0.015 271)"
+        ]
+      },
+      "label-ink": {
+        "role": "neutral",
+        "displayName": "Label Ink",
+        "canonical": "#6b6e78",
+        "oklch": "oklch(53.9% 0.016 272.5)",
+        "tonalRamp": [
+          "oklch(15% 0.016 272.5)",
+          "oklch(25% 0.016 272.5)",
+          "oklch(36% 0.016 272.5)",
+          "oklch(47% 0.016 272.5)",
+          "oklch(58% 0.016 272.5)",
+          "oklch(70% 0.016 272.5)",
+          "oklch(82% 0.016 272.5)",
+          "oklch(95% 0.016 272.5)"
+        ]
+      },
+      "cool-ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "canonical": "#f7f7f9",
+        "oklch": "oklch(97.7% 0.003 286.4)",
+        "tonalRamp": [
+          "oklch(15% 0.006 286.4)",
+          "oklch(25% 0.006 286.4)",
+          "oklch(36% 0.006 286.4)",
+          "oklch(47% 0.006 286.4)",
+          "oklch(58% 0.006 286.4)",
+          "oklch(70% 0.006 286.4)",
+          "oklch(82% 0.006 286.4)",
+          "oklch(95% 0.006 286.4)"
+        ]
+      },
+      "card-white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(25% 0.0 0)",
+          "oklch(36% 0.0 0)",
+          "oklch(47% 0.0 0)",
+          "oklch(58% 0.0 0)",
+          "oklch(70% 0.0 0)",
+          "oklch(82% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dcdde3",
+        "oklch": "oklch(89.9% 0.008 278.6)",
+        "tonalRamp": [
+          "oklch(15% 0.008 278.6)",
+          "oklch(25% 0.008 278.6)",
+          "oklch(36% 0.008 278.6)",
+          "oklch(47% 0.008 278.6)",
+          "oklch(58% 0.008 278.6)",
+          "oklch(70% 0.008 278.6)",
+          "oklch(82% 0.008 278.6)",
+          "oklch(95% 0.008 278.6)"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#c3c5ce",
+        "oklch": "oklch(82.5% 0.013 276.1)",
+        "tonalRamp": [
+          "oklch(15% 0.013 276.1)",
+          "oklch(25% 0.013 276.1)",
+          "oklch(36% 0.013 276.1)",
+          "oklch(47% 0.013 276.1)",
+          "oklch(58% 0.013 276.1)",
+          "oklch(70% 0.013 276.1)",
+          "oklch(82% 0.013 276.1)",
+          "oklch(95% 0.013 276.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the masthead only."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one-paragraph introduction under the name, max 44ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Drawer heads, beside the mono drawer letter."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Record titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Record prose at a 68ch measure."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Bylines, contact, field values, colophon."
+      },
+      "call-number": {
+        "displayName": "Call Number",
+        "purpose": "Record call numbers in the margin rail."
+      },
+      "drawer-letter": {
+        "displayName": "Drawer Letter",
+        "purpose": "Drawer letters beside drawer heads."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, record kinds and dates, index counts, chat speaker labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "desk-lift",
+        "value": "0 1px 2px rgba(23, 24, 28, 0.04), 0 8px 24px -12px rgba(23, 24, 28, 0.12)",
+        "purpose": "The reference desk slip only."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px #ebe6fb",
+        "purpose": "Chat textarea focus, with a violet border."
+      }
+    ],
+    "focus": {
+      "outline": "2px solid #4a2fb5",
+      "outlineOffset": "3px",
+      "borderRadius": "2px"
+    },
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for every transition and the stamp."
+      },
+      {
+        "name": "state",
+        "value": "160ms",
+        "purpose": "Colour, border and background transitions on links, buttons, chips, fields."
+      },
+      {
+        "name": "press",
+        "value": "120ms, scale(0.97)",
+        "purpose": "Button press."
+      },
+      {
+        "name": "nudge",
+        "value": "200ms, translate(1px, -1px)",
+        "purpose": "Outbound arrow on link hover."
+      },
+      {
+        "name": "meter",
+        "value": "300ms transform",
+        "purpose": "Model download progress fill."
+      },
+      {
+        "name": "stamp",
+        "value": "520ms; 0% scale(1.35) rotate(-6deg) blur(2px) opacity 0.2; 60% scale(0.97) rotate(0.5deg) blur(0) opacity 1; 100% none",
+        "purpose": "Call number of a URL-targeted record; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "max-width: 40rem",
+        "purpose": "Rail collapses to zero; call number and kind sit in a row above the body; chat speaker column stacks."
+      },
+      {
+        "name": "wide",
+        "value": "min-width: 52rem",
+        "purpose": "Masthead splits into name and stacked contact; index becomes one six-cell row."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink slab that takes the violet stamp on hover; the desk's main action.",
+      "html": "<button class=\"ds-btn\">Start the chat</button>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{font-family:var(--f-text);font-weight:700;font-size:0.9375rem;background:var(--ink);color:var(--card);border:1px solid var(--ink);border-radius:3px;padding:10px 18px;cursor:pointer;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out),transform 120ms var(--ease-out);} .ds-btn:hover{background:var(--stamp);border-color:var(--stamp);} .ds-btn:active{transform:scale(0.97);} .ds-btn:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;} .ds-btn:disabled{background:var(--rule-2);border-color:var(--rule-2);color:var(--ink-2);cursor:default;transform:none;}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "White secondary button, used for Stop.",
+      "html": "<button class=\"ds-btn-quiet\">Stop</button>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn-quiet{font-family:var(--f-text);font-weight:700;font-size:0.9375rem;background:var(--card);color:var(--ink);border:1px solid var(--rule-2);border-radius:3px;padding:10px 18px;cursor:pointer;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out),transform 120ms var(--ease-out);} .ds-btn-quiet:hover{background:var(--stamp-wash);border-color:var(--stamp);} .ds-btn-quiet:active{transform:scale(0.97);} .ds-btn-quiet:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;}"
+    },
+    {
+      "name": "Suggestion Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill tag for a suggested question in the reference desk.",
+      "html": "<button class=\"ds-chip\">What is nyxty?</button>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-chip{font-family:var(--f-text);font-size:0.875rem;background:var(--ground);color:var(--ink);border:1px solid var(--rule-2);border-radius:999px;padding:5px 12px;cursor:pointer;transition:border-color 160ms var(--ease-out),background 160ms var(--ease-out);} .ds-chip:hover{border-color:var(--stamp);background:var(--stamp-wash);} .ds-chip:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;}"
+    },
+    {
+      "name": "Ask Field",
+      "kind": "input",
+      "refersTo": "input-ask",
+      "description": "The reference desk's question field.",
+      "html": "<textarea class=\"ds-ask\" rows=\"2\" placeholder=\"Ask about my work\"></textarea>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-ask{font-family:var(--f-text);font-size:1rem;resize:none;background:var(--card);color:var(--ink);border:1px solid var(--rule-2);border-radius:3px;padding:9px 12px;caret-color:var(--stamp);transition:border-color 160ms var(--ease-out);width:20rem;} .ds-ask::placeholder{color:var(--ink-3);} .ds-ask:focus{border-color:var(--stamp);outline:none;box-shadow:0 0 0 3px var(--stamp-wash);}"
+    },
+    {
+      "name": "Catalogue Index",
+      "kind": "nav",
+      "description": "Ruled cells of drawer letter, label and count; the way into the page.",
+      "html": "<ol class=\"ds-index\"><li><a href=\"#g\"><span class=\"ds-l\">G</span><span class=\"ds-t\">Graphics &amp; systems</span><span class=\"ds-n\">6</span></a></li><li><a href=\"#p\"><span class=\"ds-l\">P</span><span class=\"ds-t\">Publication</span><span class=\"ds-n\">1</span></a></li><li><a href=\"#w\"><span class=\"ds-l\">W</span><span class=\"ds-t\">Work</span><span class=\"ds-n\">3</span></a></li></ol>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);border-top:1px solid var(--rule);font-family:var(--f-text);} .ds-index li{border-right:1px solid var(--rule);} .ds-index li:last-child{border-right:0;} .ds-index a{display:grid;grid-template-columns:1.6rem 1fr auto;align-items:baseline;gap:6px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:0.9375rem;white-space:nowrap;} .ds-l{font-family:var(--f-mono);font-weight:600;color:var(--stamp);} .ds-n{font-family:var(--f-mono);font-size:0.75rem;color:var(--ink-3);font-variant-numeric:tabular-nums;} .ds-index a:hover .ds-t{color:var(--stamp);} .ds-index a:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;border-radius:2px;}"
+    },
+    {
+      "name": "Catalogue Record",
+      "kind": "card",
+      "refersTo": "call-number",
+      "description": "The system's unit: margin rail with a linkable call number and kind, body with title, prose and a labelled field block.",
+      "html": "<article class=\"ds-record\"><div class=\"ds-rail\"><a href=\"#\" class=\"ds-callno\">G.2</a><span class=\"ds-kind\">Renderer</span></div><div class=\"ds-body\"><h3>Nyxel</h3><p>A voxel raycast renderer built on nyxty.</p><dl class=\"ds-fields\"><div><dt>Stack</dt><dd>C++20 · bgfx · HLSL</dd></div><div><dt>See also</dt><dd><a href=\"#\" class=\"ds-xref\">G.1</a></dd></div></dl></div></article>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-record{display:grid;grid-template-columns:7.5rem minmax(0,1fr);padding:26px 0 28px;border-bottom:1px solid var(--rule);font-family:var(--f-text);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--ground);} .ds-rail{display:flex;flex-direction:column;gap:4px;padding-right:16px;} .ds-callno{align-self:flex-start;font-family:var(--f-mono);font-weight:600;font-size:0.9375rem;color:var(--stamp);text-decoration:none;padding:1px 6px;margin-left:-6px;border:1px solid transparent;border-radius:3px;font-variant-numeric:tabular-nums;} .ds-callno:hover{border-color:var(--stamp);} .ds-callno:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;} .ds-kind{font-family:var(--f-mono);font-size:0.75rem;color:var(--ink-3);letter-spacing:0.02em;} .ds-body{max-width:68ch;} .ds-body h3{margin:0;font-size:1.25rem;line-height:1.3;font-weight:700;letter-spacing:-0.008em;} .ds-body p{margin:10px 0 0;} .ds-fields{margin:16px 0 0;padding-top:10px;border-top:1px dashed var(--rule-2);display:grid;gap:4px;font-size:0.9375rem;} .ds-fields div{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:12px;} .ds-fields dt{font-family:var(--f-mono);font-size:0.75rem;line-height:1.6rem;color:var(--ink-3);letter-spacing:0.02em;} .ds-fields dd{margin:0;color:var(--ink-2);} .ds-xref{font-family:var(--f-mono);font-weight:600;font-size:0.875rem;color:var(--stamp);text-decoration-color:var(--stamp-wash);text-underline-offset:0.22em;}"
+    },
+    {
+      "name": "Drawer Head",
+      "kind": "custom",
+      "description": "Mono violet drawer letter in the rail column, headline beside it, 2px violet rule beneath.",
+      "html": "<header class=\"ds-drawer\"><span class=\"ds-dl\">G</span><h2>Graphics &amp; systems</h2></header>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-drawer{display:grid;grid-template-columns:7.5rem 1fr;align-items:baseline;padding-bottom:14px;border-bottom:2px solid var(--stamp);font-family:var(--f-text);color:var(--ink);} .ds-dl{font-family:var(--f-mono);font-weight:600;font-size:1.5rem;line-height:1;color:var(--stamp);} .ds-drawer h2{margin:0;font-size:1.5rem;line-height:1.2;font-weight:700;letter-spacing:-0.012em;}"
+    },
+    {
+      "name": "Running Link",
+      "kind": "custom",
+      "description": "Ink at rest with a hairline underline; violet under the pointer. External links carry the outbound arrow.",
+      "html": "<p class=\"ds-p\">Source: <a class=\"ds-a\" href=\"#\">github.com/kiyotone/nyxty-engine<svg aria-hidden=\"true\" viewBox=\"0 0 12 12\" class=\"ds-out\"><path d=\"M4 2.5h5.5V8M9.5 2.5 2.5 9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg></a></p>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-p{font-family:var(--f-text);font-size:1.0625rem;color:var(--ink);} .ds-a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule-2);text-decoration-thickness:1px;text-underline-offset:0.22em;white-space:nowrap;transition:color 160ms var(--ease-out),text-decoration-color 160ms var(--ease-out);} .ds-a:hover{color:var(--stamp);text-decoration-color:currentColor;} .ds-a:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;border-radius:2px;} .ds-out{display:inline-block;width:0.62em;height:0.62em;margin-left:0.22em;vertical-align:0.06em;color:var(--ink-3);transition:color 160ms var(--ease-out),transform 200ms var(--ease-out);} .ds-a:hover .ds-out{color:var(--stamp);transform:translate(1px,-1px);}"
+    },
+    {
+      "name": "Reference Desk",
+      "kind": "card",
+      "refersTo": "reference-desk",
+      "description": "The one lifted surface: the chat slip filed as record R.1.",
+      "html": "<div class=\"ds-desk\"><h3>Ask an AI version of me</h3><p>A small language model that runs on your own device.</p><button class=\"ds-desk-btn\">Start the chat</button></div>",
+      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-desk{background:var(--card);border:1px solid var(--rule-2);border-radius:4px;padding:clamp(18px,3vw,28px);box-shadow:0 1px 2px rgba(23,24,28,0.04),0 8px 24px -12px rgba(23,24,28,0.12);font-family:var(--f-text);color:var(--ink);font-size:1.0625rem;line-height:1.6;max-width:36rem;} .ds-desk h3{margin:0;font-size:1.25rem;line-height:1.3;font-weight:700;} .ds-desk p{margin:12px 0 0;} .ds-desk-btn{margin-top:18px;font-family:var(--f-text);font-weight:700;font-size:0.9375rem;background:var(--ink);color:var(--card);border:1px solid var(--ink);border-radius:3px;padding:10px 18px;cursor:pointer;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out);} .ds-desk-btn:hover{background:var(--stamp);border-color:var(--stamp);} .ds-desk-btn:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Catalogue Record",
+    "overview": "**Creative North Star: \"The Catalogue Record\"**\n\nThe site is a library card index, not a résumé. Every piece of work is a record filed in a lettered drawer (G, P, W, E, C, R), and every record carries a call number in a left margin rail (G.1, W.2) that is a real, linkable anchor. Records cite each other with \"See also\" call numbers, so the page reads as a cross-referenced set a reader can scan and cite, not a pitch.\n\nThe material is paper and ink. A cool white ground, near-black ink, hairline rules, and one accent: a violet date-stamp ink reserved for the catalogue's own apparatus (call numbers, drawer letters, the rule under each drawer head, cross-references, focus, and links under the pointer). Density is that of a well-set reference work: generous vertical rhythm between records, tight labelled field blocks inside them. The only motion that carries meaning is the stamp: a targeted record's call number lands like ink on a card.\n\nThe world explicitly refuses the default portfolio hero, the avatar, and the project card grid. Records are ruled rows, not cards.",
+    "keyCharacteristics": [
+      "Lettered drawers, numbered records, call numbers in a margin rail.",
+      "One violet accent used only for catalogue apparatus and interaction, never for running text at rest.",
+      "Hairline rules and dashed field dividers instead of boxes and fills.",
+      "A single reading sans (Atkinson Hyperlegible Next) with its mono sibling reserved for call numbers and field labels.",
+      "Flat everywhere except the one interactive object, the reference desk slip."
+    ],
+    "rules": [
+      {
+        "name": "The Stamp Ink Rule",
+        "body": "Violet belongs to the catalogue apparatus and to interaction. Call numbers, drawer letters, drawer rules, cross-references, focus and hover take it; prose, headings and links at rest do not.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-At-Rest Rule",
+        "body": "Running links stay Index Ink with a Hairline Strong underline (1px, offset 0.22em). They turn violet only under the pointer, so long reading is never speckled with colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Filing Voice Rule",
+        "body": "Mono appears only for the catalogue's filing system: call numbers, drawer and index letters, cross-references, field labels, record kinds, counts, speaker labels. Never for prose, headings or buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Caps Rule",
+        "body": "Labels are sentence case with 0.02em tracking. No uppercase letter-spaced labels anywhere in the build.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Slip Rule",
+        "body": "Records are never boxed or shadowed. The soft desk lift belongs to the interactive reference desk; a new surface earns it only by being an object the visitor works, not reads.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** file every new piece of work as a record in a lettered drawer with a call number in the rail that links to itself.",
+      "**Do** cross-reference related records with mono violet \"See also\" call numbers.",
+      "**Do** keep violet (#4a2fb5) to call numbers, drawer letters and rules, cross-references, focus and hover.",
+      "**Do** separate records with 1px hairlines and open field blocks with a dashed Hairline Strong rule.",
+      "**Do** keep body text to a 68ch measure at 1.0625rem / 1.6.",
+      "**Do** keep Label Ink (#6b6e78) as the lightest text colour; nothing paler carries text.",
+      "**Do** wrap every motion in a `prefers-reduced-motion` fallback."
+    ],
+    "donts": [
+      "**Don't** use a hero banner, avatar or project card grid; records are ruled rows, not boxed cards.",
+      "**Don't** colour running links violet at rest.",
+      "**Don't** set prose, headings or buttons in the mono face.",
+      "**Don't** add uppercase tracked labels or eyebrow text above headings; the rail's call number and kind already do that job.",
+      "**Don't** put a shadow on anything but the reference desk.",
+      "**Don't** warm the ground toward cream; it stays cool (#f7f7f9).",
+      "**Don't** add motion beyond 160–300ms state transitions and the targeted-record stamp."
+    ]
+  }
+}

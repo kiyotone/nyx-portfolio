@@ -1,17 +1,17 @@
 {
   "name": "nyx-portfolio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "//start:standalone": "What production actually runs. `next start` warns under output:'standalone' because the server it wants is the traced one in .next/standalone, not the dev server. This copies the two directories the trace deliberately leaves out and boots it.",
-    "start:standalone": "cp -r public .next/standalone/public && cp -r .next/static .next/standalone/.next/static && node .next/standalone/server.js",
+    "preview": "npx serve out",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "^16.3.5",
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
+    "next": "^16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

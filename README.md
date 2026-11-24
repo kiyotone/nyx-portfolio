@@ -1,72 +1,39 @@
 # nyx-portfolio
 
-Kirtan Kunwar's personal site, built as a found-footage horror game menu. The
-title screen is camcorder footage of a derelict hallway, drawn live by a WebGL
-shader (`components/Footage.tsx`). Each section opens as a typed page over the
-paused tape.
+Kirtan Kunwar's personal site. It's a single page laid out as a set of catalogue records: every project, role and paper gets a call number (G.1, P.1, W.2…) that you can link to directly. It ends with the **Reference desk**, a small LLM that answers as Kirtan and runs entirely in the visitor's browser.
 
-Next.js (App Router), React and Tailwind. Content lives in `content/`, and the
-sections and their order live in `content/sections.ts`.
+Next.js (App Router, static export), React and Tailwind (reset only). Content lives in `content/`. The chat's system prompt is built from that same content (`content/bot.ts`) and also served at `/facts.txt`.
 
 ## Run it locally
 
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run typecheck
-npm run build
+npm run build        # static site in out/
+npm run preview      # serve out/
 ```
 
-## Deploy on Vercel
+## Host it for free: GitHub Pages + Hugging Face
 
-The site is hosted on Vercel from this repo. Every push to `main` deploys to
-production, and every other branch gets a preview URL. No build settings are
-needed; Vercel detects Next.js.
+The site is plain files and the model runs on the visitor's GPU, so there is no server to pay for.
 
-The domain is added in the Vercel project under Settings → Domains. At the
-registrar, point `kirtankunwar.com` and `www` at Vercel using the exact
-records that page shows. Vercel issues the HTTPS certificate itself.
+1. Push this repo to GitHub, then go to **Settings → Pages → Source: GitHub Actions**. Every push to `main` deploys (`.github/workflows/pages.yml`). The site lands at `https://kiyotone.github.io/nyx-portfolio/`, and the workflow sets the base path itself.
+2. The chat works right away, using the stock Qwen2.5-1.5B model, which loads from WebLLM's CDN and Hugging Face.
+3. To use your own fine-tuned model, see `bot/README.md`. You train it on free Colab (no GPU of your own), upload it to Hugging Face for free, and set the `BOT_MODEL_URL` repo variable.
 
-## Deploy (Docker + Caddy), self-hosted alternative
+Custom domain: add it under Settings → Pages, and set the repo variable `SITE_URL` to `https://your-domain` so link previews use it.
 
-Two containers from `docker-compose.yml`: the site, and Caddy in front of it
-on port 80. The site has no host port of its own, so it never collides with
-other containers on the server. Needs git and Docker with the compose plugin.
+Vercel and Cloudflare Pages also work with no settings: both detect Next.js and serve `out/`.
 
-First time:
+### Self-hosted alternative (Docker + Caddy)
 
-```bash
-git clone git@github-nyx:kiyotone/nyx-portfolio.git
-cd nyx-portfolio
-./deploy.sh
-```
-
-Every deploy after that:
-
-```bash
-./deploy.sh
-```
-
-It pulls, rebuilds, starts both containers, and waits until the site answers
-through Caddy. If port 80 is taken, it stops and names what holds it. To serve
-on another port, run `HTTP_PORT=8080 ./deploy.sh` once; the setting is saved in
-`.env`.
-
-### HTTPS on the domain
-
-1. Point the `A` records for `kirtankunwar.com` (and `www`) at the server.
-2. In `docker-compose.yml`, uncomment the `443:443` line under `caddy`.
-3. Run `SITE_ADDRESS=kirtankunwar.com ./deploy.sh` once.
-
-Caddy then fetches and renews the certificate itself, and redirects HTTP to
-HTTPS.
+`./deploy.sh` pulls, builds the static site into a Caddy image, and serves it on port 80 (`HTTP_PORT=8080 ./deploy.sh` to change it). For HTTPS, point DNS at the server, uncomment `443:443` in `docker-compose.yml`, and run `SITE_ADDRESS=your-domain ./deploy.sh` once.
 
 ## Never ships
 
-- No phone number. Email, LinkedIn and GitHub only.
-- No infrastructure addresses, admin console URLs or local filesystem paths.
-- No private repository links. Private work appears as unlinked line items.
-- No claimed security credentials (CTFs, certifications, CVEs, bug bounties,
-  pentests) until they are real. `content/security.ts` carries the rule.
-- Naming: **nyxty** is the runtime, **Nyxel** is the application on it, and
-  **NyxVoxLab** is the benchmark repository. **Tribhuvan**, not Tribhuwan.
+- No phone number. Email, LinkedIn and GitHub only. The same goes for the bot's training data.
+- No infrastructure addresses, admin URLs or private repository links.
+- No claimed security credentials (CTFs, certifications, CVEs, pentests) until they are real.
+- No unverified benchmark numbers. The engine figures stay off until they are re-run.
+- The paper's results are the paper's. They are never shown as personal stats.
+- Naming: **nyxty** is the runtime, **Nyxel** is the application on it, and **NyxVoxLab** is the benchmark repository. **Tribhuvan**, not Tribhuwan. The Medisha work is on a vendor-maintained openIMIS fork, not upstream.

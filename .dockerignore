@@ -10,7 +10,9 @@ CLAUDE.md
 Dockerfile
 .dockerignore
 docker-compose.yml
-caddy
 deploy.sh
 .env*
 *.tar.gz
+out
+bot
+.impeccable

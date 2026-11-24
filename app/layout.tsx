@@ -12,7 +12,7 @@ const SITE =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://kiyotone.github.io');
+    : 'https://kirtankunwar.com.np');
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const DESCRIPTION =

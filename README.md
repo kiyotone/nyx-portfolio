@@ -17,11 +17,12 @@ npm run preview      # serve out/
 
 The site is plain files and the model runs on the visitor's GPU, so there is no server to pay for.
 
-1. Push this repo to GitHub, then go to **Settings → Pages → Source: GitHub Actions**. Every push to `main` deploys (`.github/workflows/pages.yml`). The site lands at `https://kiyotone.github.io/nyx-portfolio/`, and the workflow sets the base path itself.
-2. The chat works right away, using the stock Qwen2.5-1.5B model, which loads from WebLLM's CDN and Hugging Face.
-3. To use your own fine-tuned model, see `bot/README.md`. You train it on free Colab (no GPU of your own), upload it to Hugging Face for free, and set the `BOT_MODEL_URL` repo variable.
+1. Push this repo to GitHub, then go to **Settings → Pages → Source: GitHub Actions**. Every push to `main` deploys (`.github/workflows/pages.yml`). The workflow sets the base path itself.
+2. Domain **kirtankunwar.com.np** (DNS on Cloudflare): in Cloudflare DNS, add `CNAME @ → kiyotone.github.io` and `CNAME www → kiyotone.github.io`, both **DNS only** (grey cloud). In GitHub → Settings → Pages → Custom domain, enter `kirtankunwar.com.np`, wait for the DNS check, then tick **Enforce HTTPS**.
+3. The chat works right away, using the stock Qwen2.5-1.5B model, which loads from WebLLM's CDN and Hugging Face.
+4. To use your own fine-tuned model, see `bot/README.md`. You train it on free Colab (no GPU of your own), upload it to Hugging Face for free, and set the `BOT_MODEL_URL` repo variable.
 
-Custom domain: add it under Settings → Pages, and set the repo variable `SITE_URL` to `https://your-domain` so link previews use it.
+Link previews default to `https://kirtankunwar.com.np`; set the repo variable `SITE_URL` only if the domain changes.
 
 Vercel and Cloudflare Pages also work with no settings: both detect Next.js and serve `out/`.
 

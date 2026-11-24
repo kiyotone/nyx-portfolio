@@ -178,7 +178,15 @@ export default function ReferenceDesk({ system, modelUrl, baseModelId, webllm, d
             {msgs.map((m, i) => (
               <li key={i} className={`msg msg-${m.role}`}>
                 <span className="who">{m.role === 'user' ? 'You' : 'Kirtan (AI)'}</span>
-                <p>{m.content || (busy ? 'Thinking…' : '')}</p>
+                {m.content ? (
+                  <p>{m.content}</p>
+                ) : busy ? (
+                  <p className="dots" aria-label="Thinking">
+                    <i />
+                    <i />
+                    <i />
+                  </p>
+                ) : null}
               </li>
             ))}
           </ol>

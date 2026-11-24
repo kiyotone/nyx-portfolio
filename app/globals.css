@@ -36,7 +36,7 @@ html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 64px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -88,55 +88,83 @@ a:hover { color: var(--stamp); text-decoration-color: currentColor; }
 }
 .skip:focus { top: 12px; }
 
-/* ---------- masthead ---------------------------------------------------- */
+/* ---------- masthead: a card filed onto the violet drawer front ---------- */
 
 .masthead {
-  background: var(--card);
-  border-bottom: 1px solid var(--rule);
+  position: relative;
+  background-color: var(--stamp);
+  /* the ruled lines of a catalogue drawer, barely there */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgba(255, 255, 255, 0.07) 31px 32px
+  );
+  color: var(--card);
+  overflow: hidden;
 }
 .masthead-grid {
   display: grid;
-  gap: 28px 48px;
-  padding-top: clamp(40px, 8vw, 88px);
-  padding-bottom: 32px;
+  gap: 36px 56px;
+  padding-top: clamp(32px, 7vw, 80px);
+  padding-bottom: clamp(36px, 6vw, 72px);
 }
-@media (min-width: 52rem) {
-  .masthead-grid { grid-template-columns: 1fr auto; align-items: end; }
+@media (min-width: 60rem) {
+  .masthead-grid { grid-template-columns: minmax(0, 1fr) 15.5rem; align-items: end; }
+}
+
+.mast-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px) clamp(36px, 5vw, 52px) clamp(18px, 3vw, 32px);
+  box-shadow: 0 1px 0 rgba(23, 24, 28, 0.08), 0 24px 48px -24px rgba(16, 8, 52, 0.55);
+}
+.mast-card-rail { display: flex; flex-direction: column; gap: 4px; padding-top: 0.55rem; }
+.callno-static { pointer-events: none; }
+.mast-card-hole {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--stamp);
+  box-shadow: inset 0 1px 2px rgba(16, 8, 52, 0.45);
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6.4vw, 4.25rem);
+  font-size: clamp(2.5rem, 6.4vw, 4.5rem);
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
+.name-word { display: inline-block; margin-right: 0.24em; }
+.name-word:last-child { margin-right: 0; }
 .role {
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 1rem;
   color: var(--ink-2);
 }
 .lede {
   margin-top: 18px;
-  max-width: 44ch;
+  max-width: 46ch;
   font-size: clamp(1.1875rem, 2.1vw, 1.375rem);
   line-height: 1.45;
   text-wrap: pretty;
 }
-.interests {
-  margin-top: 12px;
-  max-width: 52ch;
-  color: var(--ink-2);
-}
+.interests { margin-top: 12px; max-width: 52ch; color: var(--ink-2); }
 .interests span { color: var(--ink-3); }
+.mast-fields { margin-top: 22px !important; }
+.mast-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 
-.contact {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.9375rem;
-}
-@media (max-width: 51.99rem) {
-  .contact { flex-direction: row; flex-wrap: wrap; gap: 6px 20px; }
+@media (max-width: 40rem) {
+  .mast-card { grid-template-columns: 1fr; }
+  .mast-card-rail { flex-direction: row; align-items: baseline; gap: 12px; padding-top: 0; margin-bottom: 10px; }
 }
 
 .out { white-space: nowrap; }
@@ -151,33 +179,86 @@ h1 {
 }
 .out:hover .out-mark { color: var(--stamp); transform: translate(1px, -1px); }
 
-/* the drawer index: the catalogue's way in */
-.index { padding-bottom: 0; }
-.index ol {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  border-top: 1px solid var(--rule);
+/* the drawer index, printed on the drawer front */
+.index-title {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--stamp-wash);
+  opacity: 0.85;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 }
-.index li { border-bottom: 1px solid var(--rule); }
+.index ol { display: grid; }
+@media (max-width: 59.99rem) {
+  .index ol { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); column-gap: 20px; }
+}
+.index li { border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
 .index a {
   display: grid;
-  grid-template-columns: 1.6rem 1fr auto;
+  grid-template-columns: 1.75rem 1fr auto;
   align-items: baseline;
   gap: 6px;
-  padding: 12px 14px 12px 0;
+  padding: 10px 0;
+  color: var(--card);
   text-decoration: none;
   font-size: 0.9375rem;
 }
-.index-letter { font-family: var(--f-mono); font-weight: 600; color: var(--stamp); }
-.index-count { font-family: var(--f-mono); font-size: 0.75rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.index a:hover .index-label { color: var(--stamp); }
-@media (min-width: 52rem) {
-  .index ol { grid-template-columns: 1.25fr 1fr 0.8fr 1fr 1fr 1.15fr; border-bottom: 0; }
-  .index a { white-space: nowrap; }
-  .index li { border-bottom: 0; border-right: 1px solid var(--rule); }
-  .index li:last-child { border-right: 0; }
-  .index a { padding-left: 14px; }
-  .index li:first-child a { padding-left: 0; }
+.index-letter { font-family: var(--f-mono); font-weight: 600; color: var(--stamp-wash); transition: transform 200ms var(--ease-out); }
+.index-label { transition: transform 200ms var(--ease-out); }
+.index-count { font-family: var(--f-mono); font-size: 0.75rem; color: var(--stamp-wash); opacity: 0.8; font-variant-numeric: tabular-nums; }
+.index a:hover { color: var(--card); }
+.index a:hover .index-label,
+.index a:focus-visible .index-label { transform: translateX(6px); }
+.index a:focus-visible { outline-color: var(--card); }
+.masthead a:focus-visible { outline-color: var(--stamp); }
+.index a:focus-visible { outline-color: var(--card); }
+
+/* ---------- drawer bar: sticky tabs once the masthead is gone ----------- */
+
+.drawerbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  background: var(--ground);
+  border-bottom: 1px solid var(--rule);
+  transform: translateY(-100%);
+  transition: transform 260ms var(--ease-out);
+}
+.drawerbar.is-shown { transform: none; }
+.drawerbar-inner { display: flex; align-items: center; gap: 20px; height: 48px; }
+.drawerbar-name { font-weight: 700; text-decoration: none; white-space: nowrap; font-size: 0.9375rem; }
+.drawerbar ol { position: relative; display: flex; gap: 2px; margin-left: auto; height: 100%; }
+.drawerbar li { display: flex; }
+.drawerbar ol a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  transition: color 160ms var(--ease-out);
+}
+.drawerbar ol a:hover, .drawerbar ol a[aria-current] { color: var(--ink); }
+.db-letter { font-family: var(--f-mono); font-weight: 600; color: var(--stamp); }
+.drawerbar-marker {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 1px;
+  height: 2px;
+  background: var(--stamp);
+  transform-origin: left;
+  transition: transform 320ms var(--ease-out), opacity 200ms;
+}
+@media (max-width: 52rem) {
+  .db-label { display: none; }
+  .drawerbar ol a { padding: 0 9px; }
+}
+@media (max-width: 26rem) {
+  .drawerbar-name { display: none; }
+  .drawerbar ol { margin-left: 0; width: 100%; justify-content: space-between; }
 }
 
 /* ---------- drawers and records ----------------------------------------- */
@@ -189,8 +270,16 @@ main { padding-bottom: 72px; }
   display: grid;
   grid-template-columns: var(--rail) 1fr;
   align-items: baseline;
+  position: relative;
   padding-bottom: 14px;
-  border-bottom: 2px solid var(--stamp);
+}
+.drawer-head::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--stamp);
+  transform-origin: left;
 }
 .drawer-letter {
   font-family: var(--f-mono);
@@ -207,12 +296,29 @@ h2 {
 }
 
 .record {
+  position: relative;
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
   padding-block: 26px 28px;
   border-bottom: 1px solid var(--rule);
-  scroll-margin-top: 24px;
+  scroll-margin-top: 64px;
 }
+/* hover: the card is pulled forward in the drawer. The record stays still;
+   a background layer carries the change. */
+.record::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--gut) * -0.5);
+  z-index: -1;
+  background: var(--card);
+  border-radius: 4px;
+  opacity: 0;
+  transform: scaleY(0.96);
+  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
+}
+.record:hover::before { opacity: 1; transform: none; }
+.record:hover .callno { border-color: var(--stamp-wash); background: var(--stamp-wash); }
+main { position: relative; z-index: 0; }
 .rail {
   display: flex;
   flex-direction: column;
@@ -231,6 +337,7 @@ h2 {
   border: 1px solid transparent;
   border-radius: 3px;
   font-variant-numeric: tabular-nums;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
 .callno:hover { border-color: var(--stamp); color: var(--stamp); }
 .kind {
@@ -251,8 +358,47 @@ h2 {
   60% { transform: scale(0.97) rotate(0.5deg); filter: blur(0); opacity: 1; }
   100% { transform: none; }
 }
+
+/* ---------- motion (html.motion = JS on, no reduced-motion preference) ---- */
+
+/* focal moment: the masthead card is filed. It drops into the drawer, the
+   name settles word by word, then its call number is stamped. */
+.motion .mast-card { animation: file-in 760ms var(--ease-out) both; }
+.motion .name-word { animation: settle 520ms var(--ease-out) both; animation-delay: calc(140ms + var(--i) * 90ms); }
+.motion .callno-static { animation: stamp 520ms var(--ease-out) 620ms both; }
+.motion .index li { animation: settle 480ms var(--ease-out) both; animation-delay: calc(360ms + var(--i) * 60ms); }
+@keyframes file-in {
+  0% { opacity: 0; transform: translateY(-28px) rotate(-1.6deg); }
+  70% { opacity: 1; transform: translateY(2px) rotate(0.2deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes settle {
+  0% { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* as each record scrolls in, its call number inks in (quieter than the stamp,
+   which stays reserved for K.1 and a linked record) and its drawer's rule is
+   drawn. Body text is never hidden; the wait only starts once Motion.tsx has
+   attached its observer (html.motion-io). */
+.motion-io .rail:not(.in) .callno { opacity: 0; }
+.motion-io .rail.in:not(.was-visible) .callno { animation: ink-in 320ms var(--ease-out) var(--ink-delay, 0ms) both; }
+@keyframes ink-in {
+  0% { opacity: 0; transform: scale(0.94); filter: blur(2px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+.motion-io .drawer-head:not(.in)::after { transform: scaleX(0); }
+.motion-io .drawer-head::after { transition: transform 700ms var(--ease-out); }
+.motion-io .drawer-head:not(.in) .drawer-letter { opacity: 0; transform: translateY(6px); }
+.motion-io .drawer-head .drawer-letter { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); display: inline-block; }
+.motion-io .was-visible::after, .motion-io .was-visible .drawer-letter { transition: none; }
+/* a linked record always gets the full stamp, even if its call number has
+   already inked in: switching the animation name replays it */
+.motion-io .record:target .rail .callno { animation: stamp 520ms var(--ease-out) both; }
+
 @media (prefers-reduced-motion: reduce) {
   .record:target .callno { animation: none; }
+  .record::before, .drawerbar, .drawerbar-marker { transition: none; }
 }
 
 .body { max-width: var(--measure); }
@@ -339,7 +485,7 @@ h3 {
   transition: background 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
 }
 .btn:hover { background: var(--stamp); border-color: var(--stamp); }
-.btn:active { transform: scale(0.97); }
+.btn:active { transform: scale(0.96); }
 .btn:disabled { background: var(--rule-2); border-color: var(--rule-2); color: var(--ink-2); cursor: default; transform: none; }
 .btn-quiet { background: var(--card); color: var(--ink); border-color: var(--rule-2); }
 .btn-quiet:hover { background: var(--stamp-wash); border-color: var(--stamp); color: var(--ink); }
@@ -376,6 +522,13 @@ h3 {
 .who { font-family: var(--f-mono); font-size: 0.75rem; line-height: 1.7rem; color: var(--ink-3); }
 .msg-assistant .who { color: var(--stamp); }
 .msg p { white-space: pre-wrap; }
+.motion .msg { animation: settle 280ms var(--ease-out) both; }
+.dots { display: inline-flex; gap: 4px; align-items: center; height: 1.6em; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--stamp); opacity: 0.25; animation: dot 1s var(--ease-out) infinite; }
+.dots i:nth-child(2) { animation-delay: 150ms; }
+.dots i:nth-child(3) { animation-delay: 300ms; }
+@keyframes dot { 0%, 100% { opacity: 0.25; transform: none; } 40% { opacity: 1; transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: 0.6; } }
 @media (max-width: 40rem) {
   .msg { grid-template-columns: 1fr; gap: 0; }
 }
@@ -412,16 +565,27 @@ h3 {
 .ask textarea::placeholder { color: var(--ink-3); }
 .ask textarea:focus { border-color: var(--stamp); outline: none; box-shadow: 0 0 0 3px var(--stamp-wash); }
 
-/* ---------- colophon ---------------------------------------------------- */
+/* ---------- colophon: the drawer front again, closing the catalogue ---- */
 
 .colophon {
-  border-top: 2px solid var(--ink);
-  background: var(--card);
+  background-color: var(--stamp);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(255, 255, 255, 0.07) 31px 32px);
+  color: var(--card);
 }
-.colophon-grid {
-  display: grid;
-  gap: 8px;
-  padding-block: 32px 40px;
-  font-size: 0.9375rem;
+.colophon-grid { display: grid; gap: 14px; padding-block: clamp(48px, 8vw, 88px); }
+.colophon-kicker { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--stamp-wash); }
+.colophon-big {
+  font-size: clamp(1.75rem, 4.4vw, 3rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  text-wrap: balance;
 }
-.colophon-grid p { max-width: var(--measure); }
+.colophon a { color: var(--card); text-decoration-color: rgba(255, 255, 255, 0.45); overflow-wrap: anywhere; }
+.colophon a:hover { color: var(--card); text-decoration-color: var(--card); }
+.colophon a:focus-visible { outline-color: var(--card); }
+.colophon .out-mark { color: var(--stamp-wash); }
+.colophon .out:hover .out-mark { color: var(--card); }
+.colophon-links { display: flex; gap: 22px; font-size: 1.0625rem; }
+.colophon-note { margin-top: 18px; font-size: 0.875rem; color: var(--stamp-wash); max-width: 60ch; }

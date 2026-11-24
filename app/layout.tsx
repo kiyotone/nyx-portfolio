@@ -37,13 +37,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f7f7f9',
+  themeColor: '#4a2fb5',
   colorScheme: 'light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" id="top" suppressHydrationWarning>
+      <head>
+        {/* Opt in to entrance motion before first paint, only with JS and without a reduced-motion preference. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

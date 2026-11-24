@@ -134,7 +134,7 @@ components:
 
 The site is a library card index, not a résumé. Every piece of work is a record filed in a lettered drawer (G, P, W, E, C, R), and every record carries a call number in a left margin rail (G.1, W.2) that is a real, linkable anchor. Records cite each other with "See also" call numbers, so the page reads as a cross-referenced set a reader can scan and cite, not a pitch.
 
-The material is paper and ink. A cool white ground, near-black ink, hairline rules, and one accent: a violet date-stamp ink reserved for the catalogue's own apparatus (call numbers, drawer letters, the rule under each drawer head, cross-references, focus, and links under the pointer). Density is that of a well-set reference work: generous vertical rhythm between records, tight labelled field blocks inside them. The only motion that carries meaning is the stamp: a targeted record's call number lands like ink on a card.
+The material is paper and ink. A cool white ground, near-black ink, hairline rules, and one accent: a violet date-stamp ink reserved for the catalogue's own apparatus (call numbers, drawer letters, the rule under each drawer head, cross-references, focus, and links under the pointer). Density is that of a well-set reference work: generous vertical rhythm between records, tight labelled field blocks inside them. The page opens and closes on the drawer front: a Stamp Violet field ruled with faint lines, where the masthead is a single white index card filed on top (call number K.1, a punched hole at its foot), and the colophon closes the catalogue in the same violet. Motion is filing: the card is filed once on load, call numbers ink in as records arrive, drawer rules are drawn, and the full stamp is reserved for K.1 and a linked record.
 
 The world explicitly refuses the default portfolio hero, the avatar, and the project card grid. Records are ruled rows, not cards.
 
@@ -143,7 +143,8 @@ The world explicitly refuses the default portfolio hero, the avatar, and the pro
 - One violet accent used only for catalogue apparatus and interaction, never for running text at rest.
 - Hairline rules and dashed field dividers instead of boxes and fills.
 - A single reading sans (Atkinson Hyperlegible Next) with its mono sibling reserved for call numbers and field labels.
-- Flat everywhere except the one interactive object, the reference desk slip.
+- Flat everywhere except the two paper objects: the masthead card on the drawer front, and the reference desk slip.
+- A Stamp Violet drawer front bookends the page (masthead and colophon), ruled with 1px white lines at 7% every 32px.
 
 ## Colors
 
@@ -241,6 +242,17 @@ The unit of the whole system. A margin rail with the call number (mono 600, viol
 ### Reference Desk (signature)
 The chat, filed as record R.1. A white slip with a Hairline Strong border, 4px corners, the desk lift, and clamp(18px, 3vw, 28px) padding. States: idle (explanation and a primary "Start the chat" button), loading (a 6px meter on the ground with a violet fill, tabular progress text), error (a collapsible detail), and ready (a scrolling log max 26rem with a 6.5rem mono speaker column, suggestion chips, and the ask field with send and stop buttons).
 
+## Motion
+
+All motion is opt-in: an inline script sets `html.motion` before paint only when JS runs and the visitor has no reduced-motion preference. Scroll states wait only after `components/Motion.tsx` attaches its observer (`html.motion-io`), so a failed bundle never hides anything. Body text is never hidden. Easing is `cubic-bezier(0.16, 1, 0.3, 1)` throughout; no bounce.
+
+- **Filing (load, once):** the masthead card drops in from -28px and -1.6deg, settling over 760ms; the name settles word by word (520ms, 90ms stagger from 140ms); K.1 is stamped at 620ms; the drawer index settles with a 60ms stagger from 360ms.
+- **Ink-in (scroll):** a record's call number fades in from 0.94 scale and 2px blur over 320ms as its rail enters; siblings that arrive together stagger 60ms (cap 4). Anything already on screen at hydration is shown at once.
+- **Drawer rule:** the 2px violet rule under a drawer head draws left to right (scaleX, 700ms) and the drawer letter rises 6px (400ms).
+- **Stamp (meaning):** the 520ms scale 1.35 / -6deg / blur stamp, only on K.1 and a `:target` record (reached by a call number, "See also" or the index).
+- **State:** drawer bar slides in (260ms) when the masthead leaves; its 2px marker follows the active drawer (320ms, transform only); record hover raises a white layer behind the record (opacity + scaleY 0.96, 200/260ms) while the record stays still; index labels nudge 6px; buttons press to 0.96; chat messages settle (280ms); three violet dots pulse while the model thinks.
+- **Reduced motion:** none of the above except colour and focus changes; everything renders at its end state.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -257,6 +269,7 @@ The chat, filed as record R.1. A white slip with a Hairline Strong border, 4px c
 - **Don't** colour running links violet at rest.
 - **Don't** set prose, headings or buttons in the mono face.
 - **Don't** add uppercase tracked labels or eyebrow text above headings; the rail's call number and kind already do that job.
-- **Don't** put a shadow on anything but the reference desk.
+- **Don't** put a shadow on anything but the masthead card and the reference desk.
 - **Don't** warm the ground toward cream; it stays cool (#f7f7f9).
-- **Don't** add motion beyond 160–300ms state transitions and the targeted-record stamp.
+- **Don't** add motion outside the Motion section's vocabulary, and never replay the load sequence.
+- **Don't** use the full stamp as a routine entrance; scroll-in call numbers ink in.

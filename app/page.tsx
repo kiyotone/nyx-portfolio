@@ -3,6 +3,8 @@ import { experience, education, currently } from '@/content/experience';
 import { projects } from '@/content/projects';
 import { drawers, call, anchor } from '@/content/catalogue';
 import ReferenceDesk from '@/components/ReferenceDesk';
+import DrawerBar from '@/components/DrawerBar';
+import Motion from '@/components/Motion';
 import { systemPrompt, bot } from '@/content/bot';
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -83,37 +85,62 @@ export default function Page() {
 
       <header className="masthead">
         <div className="wrap masthead-grid">
-          <div>
-            <h1>{profile.name}</h1>
-            <p className="role">
-              {profile.role} · {profile.place}
-            </p>
-            <p className="lede">{profile.lede}</p>
-            <p className="interests">
-              <span>Interested in</span> {profile.interests}
-            </p>
+          <div className="mast-card">
+            <div className="mast-card-rail">
+              <span className="callno callno-static">K.1</span>
+              <span className="kind">{profile.role}</span>
+            </div>
+            <div className="mast-card-body">
+              <h1>
+                {profile.name.split(' ').map((w, i) => (
+                  <span key={w} className="name-word" style={{ '--i': i } as React.CSSProperties}>
+                    {w}
+                  </span>
+                ))}
+              </h1>
+              <p className="role">{profile.place}</p>
+              <p className="lede">{profile.lede}</p>
+              <p className="interests">
+                <span>Interested in</span> {profile.interests}
+              </p>
+              <dl className="fields mast-fields">
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Elsewhere</dt>
+                  <dd className="mast-links">
+                    <Out href={profile.github}>GitHub</Out>
+                    <Out href={profile.linkedin}>LinkedIn</Out>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <span className="mast-card-hole" aria-hidden="true" />
           </div>
-          <nav className="contact" aria-label="Contact">
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <Out href={profile.github}>GitHub</Out>
-            <Out href={profile.linkedin}>LinkedIn</Out>
+
+          <nav className="index" aria-label="Catalogue index">
+            <p className="index-title">Catalogue of work</p>
+            <ol>
+              {drawers.map((d, i) => (
+                <li key={d.id} style={{ '--i': i } as React.CSSProperties}>
+                  <a href={`#${d.id}`}>
+                    <span className="index-letter">{d.letter}</span>
+                    <span className="index-label">{d.label}</span>
+                    <span className="index-count">{d.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
           </nav>
         </div>
-
-        <nav className="wrap index" aria-label="Catalogue index">
-          <ol>
-            {drawers.map((d) => (
-              <li key={d.id}>
-                <a href={`#${d.id}`}>
-                  <span className="index-letter">{d.letter}</span>
-                  <span className="index-label">{d.label}</span>
-                  <span className="index-count">{d.count}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </header>
+
+      <DrawerBar drawers={drawers.map((d) => ({ id: d.id, letter: d.letter, label: d.label }))} />
+      <Motion />
 
       <main className="wrap">
         <Drawer id="g" letter="G" label="Graphics & systems">
@@ -209,11 +236,15 @@ export default function Page() {
 
       <footer className="colophon">
         <div className="wrap colophon-grid">
-          <p>
-            <strong>{profile.name}</strong>. Write to <a href={`mailto:${profile.email}`}>{profile.email}</a>, or find me on{' '}
-            <Out href={profile.github}>GitHub</Out> and <Out href={profile.linkedin}>LinkedIn</Out>.
+          <p className="colophon-kicker">End of catalogue</p>
+          <p className="colophon-big">
+            Write to me at <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </p>
-          <p className="quiet">A static site. The reference desk runs on your own device; nothing you type is sent anywhere.</p>
+          <p className="colophon-links">
+            <Out href={profile.github}>GitHub</Out>
+            <Out href={profile.linkedin}>LinkedIn</Out>
+          </p>
+          <p className="colophon-note">A static site. The reference desk runs on your own device; nothing you type is sent anywhere.</p>
         </div>
       </footer>
     </>

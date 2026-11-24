@@ -7,8 +7,9 @@ import '@fontsource/atkinson-hyperlegible-mono/600.css';
 import './globals.css';
 
 /* Public origin, used only to make the Open Graph image URL absolute. */
+/* `||`, not `??`: CI passes unset variables through as empty strings. */
 const SITE =
-  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : 'https://kiyotone.github.io');

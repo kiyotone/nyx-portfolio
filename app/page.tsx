@@ -6,7 +6,9 @@ import ReferenceDesk from '@/components/ReferenceDesk';
 import DrawerBar from '@/components/DrawerBar';
 import Motion from '@/components/Motion';
 import ThemeToggle from '@/components/ThemeToggle';
-import CardTilt from '@/components/CardTilt';
+import Room from '@/components/Room';
+import Armory from '@/components/Armory';
+import Ambience from '@/components/Ambience';
 import { systemPrompt, bot } from '@/content/bot';
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -85,72 +87,81 @@ export default function Page() {
     <>
       <a href="#g" className="skip">Skip to the records</a>
 
+      {/* the crypt after hours: the lamp, the air, and whatever watches
+          from the dark. Behind everything readable. */}
+      {/* the lamp lives on the page's root layer so it can blend with the
+          stone itself (color-dodge): it opens up the lit stone and leaves the
+          joints dark, so the masonry shows where the light falls */}
+      <div className="lamp" aria-hidden="true" />
+      <div className="room" aria-hidden="true">
+        <div className="air" />
+        <div className="eyes">
+          <i />
+          <i />
+        </div>
+      </div>
+
       <header className="masthead">
         <div className="wrap mast-top">
           <span className="mast-site">kirtankunwar.com.np</span>
-          <ThemeToggle className="on-front" />
+          <span className="mast-tools">
+            <Ambience />
+            <ThemeToggle />
+          </span>
         </div>
         <div className="wrap masthead-grid">
-          <div className="mast-tilt">
-          <div className="mast-card">
-            <div className="mast-card-rail">
-              <span className="callno callno-static">K.1</span>
-              <span className="kind">{profile.role}</span>
-            </div>
-            <div className="mast-card-body">
-              <h1>
-                {profile.name.split(' ').map((w, i) => (
-                  <span key={w} className="name-word" style={{ '--i': i } as React.CSSProperties}>
-                    {w}
-                  </span>
-                ))}
-              </h1>
-              <p className="role">{profile.place}</p>
-              <p className="lede">{profile.lede}</p>
-              <p className="interests">
-                <span>Interested in</span> {profile.interests}
-              </p>
-              <dl className="fields mast-fields">
-                <div>
-                  <dt>Email</dt>
-                  <dd>
-                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Elsewhere</dt>
-                  <dd className="mast-links">
-                    <Out href={profile.github}>GitHub</Out>
-                    <Out href={profile.linkedin}>LinkedIn</Out>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-            <span className="mast-card-hole" aria-hidden="true" />
-            <span className="mast-card-sheen" aria-hidden="true" />
-          </div>
-          </div>
-
-          <nav className="index" aria-label="Catalogue index">
-            <p className="index-title">Catalogue of work</p>
-            <ol>
-              {drawers.map((d, i) => (
-                <li key={d.id} style={{ '--i': i } as React.CSSProperties}>
-                  <a href={`#${d.id}`}>
-                    <span className="index-letter">{d.letter}</span>
-                    <span className="index-label">{d.label}</span>
-                    <span className="index-count">{d.count}</span>
-                  </a>
-                </li>
+          <div className="mast-text">
+            <h1 className="name">
+              {profile.name.split(' ').map((w, i) => (
+                <span key={w} className="name-word" style={{ '--i': i } as React.CSSProperties}>
+                  {w}
+                </span>
               ))}
-            </ol>
-          </nav>
+            </h1>
+            <p className="role">
+              {profile.role}, {profile.place}
+            </p>
+            <p className="lede">{profile.lede}</p>
+            <p className="interests">
+              <span>Interested in</span> {profile.interests}
+            </p>
+            <dl className="fields mast-fields">
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Elsewhere</dt>
+                <dd className="mast-links">
+                  <Out href={profile.github}>GitHub</Out>
+                  <Out href={profile.linkedin}>LinkedIn</Out>
+                </dd>
+              </div>
+            </dl>
+            <nav className="index" aria-label="Catalogue index">
+              <p className="index-title">Catalogue of work</p>
+              <ol>
+                {drawers.map((d, i) => (
+                  <li key={d.id} style={{ '--i': i } as React.CSSProperties}>
+                    <a href={`#${d.id}`}>
+                      <span className="index-letter">{d.letter}</span>
+                      <span className="index-label">{d.label}</span>
+                      <span className="index-count">{d.count}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </div>
+          <Armory />
         </div>
       </header>
 
       <DrawerBar drawers={drawers.map((d) => ({ id: d.id, letter: d.letter, label: d.label }))} />
       <Motion />
-      <CardTilt />
+      <Room />
 
       <main className="wrap">
         <Drawer id="g" letter="G" label="Graphics & systems">
@@ -245,8 +256,13 @@ export default function Page() {
       </main>
 
       <footer className="colophon">
+        {/* the crypt door: the same pointed arch as the armory window */}
+        <svg className="colophon-arch" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 500 L0 346.4 A400 400 0 0 1 200 0 A400 400 0 0 1 400 346.4 L400 500" vectorEffect="non-scaling-stroke" />
+          <path d="M34 500 L34 360 A366 366 0 0 1 200 44 A366 366 0 0 1 366 360 L366 500" vectorEffect="non-scaling-stroke" />
+          <path d="M200 44 V500" vectorEffect="non-scaling-stroke" />
+        </svg>
         <div className="wrap colophon-grid">
-          <p className="colophon-kicker">End of catalogue</p>
           <p className="colophon-big">
             Write to me at <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </p>
@@ -255,6 +271,7 @@ export default function Page() {
             <Out href={profile.linkedin}>LinkedIn</Out>
           </p>
           <p className="colophon-note">A static site. The reference desk runs on your own device; nothing you type is sent anywhere.</p>
+          <p className="colophon-end">End of catalogue</p>
         </div>
       </footer>
     </>

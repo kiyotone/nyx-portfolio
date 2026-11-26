@@ -1,379 +1,839 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-24T11:46:23+00:00",
+  "generatedAt": "2026-11-26T11:25:35+00:00",
   "title": "Design System: Kirtan Kunwar",
   "extensions": {
     "colorMeta": {
-      "stamp-violet": {
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0a090d",
+        "source": "app/globals.css --ground (night)",
+        "tonalRamp": [
+          "#24222a",
+          "#3f3b4c",
+          "#595270",
+          "#726794",
+          "#938bab",
+          "#b3aec1",
+          "#d3d1da",
+          "#f2f1f3"
+        ]
+      },
+      "night-stone": {
+        "role": "neutral",
+        "displayName": "Night Stone",
+        "canonical": "#131218",
+        "source": "app/globals.css --stone (night)",
+        "tonalRamp": [
+          "#242329",
+          "#3f3c4a",
+          "#59556c",
+          "#726c8f",
+          "#938ea7",
+          "#b3b1bf",
+          "#d3d2d9",
+          "#f2f1f3"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#ebe6db",
+        "source": "app/globals.css --ink (night)",
+        "tonalRamp": [
+          "#2d2920",
+          "#514936",
+          "#786949",
+          "#a18b5a",
+          "#b4a482",
+          "#c7bea9",
+          "#dcd8ce",
+          "#f4f3f1"
+        ]
+      },
+      "bone-2": {
+        "role": "neutral",
+        "displayName": "Bone 2",
+        "canonical": "#b8b2a6",
+        "source": "app/globals.css --ink-2 (night)",
+        "tonalRamp": [
+          "#292724",
+          "#49453e",
+          "#6a6457",
+          "#8c8270",
+          "#a59e91",
+          "#bebab2",
+          "#d8d6d2",
+          "#f3f2f2"
+        ]
+      },
+      "bone-3": {
+        "role": "neutral",
+        "displayName": "Bone 3 (label ink)",
+        "canonical": "#a19b90",
+        "source": "app/globals.css --ink-3 (night)",
+        "tonalRamp": [
+          "#282724",
+          "#47453f",
+          "#67635a",
+          "#888173",
+          "#a29d94",
+          "#bcb9b4",
+          "#d7d6d3",
+          "#f3f2f2"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "#211f27",
+        "source": "app/globals.css --rule (night)",
+        "tonalRamp": [
+          "#252429",
+          "#413e49",
+          "#5c576a",
+          "#776f8c",
+          "#9691a5",
+          "#b5b2be",
+          "#d4d2d8",
+          "#f2f2f3"
+        ]
+      },
+      "night-rule-2": {
+        "role": "neutral",
+        "displayName": "Night Rule 2 (iron hairline)",
+        "canonical": "#35323d",
+        "source": "app/globals.css --rule-2 (night)",
+        "tonalRamp": [
+          "#252428",
+          "#413f48",
+          "#5d5869",
+          "#78718a",
+          "#9792a3",
+          "#b6b3bd",
+          "#d4d3d8",
+          "#f2f2f3"
+        ]
+      },
+      "witchlight": {
         "role": "primary",
-        "displayName": "Stamp Violet",
+        "displayName": "Witchlight",
+        "canonical": "#b3a4ff",
+        "source": "app/globals.css --stamp (night)",
+        "tonalRamp": [
+          "#17103c",
+          "#231374",
+          "#290eb3",
+          "#2a01fa",
+          "#6044f2",
+          "#9584ec",
+          "#c4bcee",
+          "#eeecf8"
+        ]
+      },
+      "witchlight-wash": {
+        "role": "primary",
+        "displayName": "Witchlight Wash",
+        "canonical": "#221c40",
+        "source": "app/globals.css --stamp-wash (night)",
+        "tonalRamp": [
+          "#201e2f",
+          "#373056",
+          "#4b4081",
+          "#5d4dae",
+          "#8479bd",
+          "#aaa4cc",
+          "#cfcbdf",
+          "#f1f0f5"
+        ]
+      },
+      "night-door": {
+        "role": "neutral",
+        "displayName": "Night Door",
+        "canonical": "#060508",
+        "source": "app/globals.css --door (night)",
+        "tonalRamp": [
+          "#25212b",
+          "#40384f",
+          "#5a4e74",
+          "#74619a",
+          "#9487af",
+          "#b4acc4",
+          "#d3cfdb",
+          "#f2f1f4"
+        ]
+      },
+      "night-glass": {
+        "role": "neutral",
+        "displayName": "Night Glass",
+        "canonical": "#050407",
+        "source": "app/globals.css .armory-glass background",
+        "tonalRamp": [
+          "#24202c",
+          "#3f3651",
+          "#594a77",
+          "#725ca0",
+          "#9383b3",
+          "#b3aac6",
+          "#d3cedc",
+          "#f2f1f4"
+        ]
+      },
+      "limestone-ground": {
+        "role": "neutral",
+        "displayName": "Limestone Ground",
+        "canonical": "#e5e5e1",
+        "source": "app/globals.css --ground (day)",
+        "tonalRamp": [
+          "#282825",
+          "#474740",
+          "#66665b",
+          "#878775",
+          "#a1a195",
+          "#bcbcb4",
+          "#d7d7d3",
+          "#f3f3f2"
+        ]
+      },
+      "limestone-stone": {
+        "role": "neutral",
+        "displayName": "Limestone Stone",
+        "canonical": "#efefeb",
+        "source": "app/globals.css --stone (day)",
+        "tonalRamp": [
+          "#292924",
+          "#49493e",
+          "#6a6a57",
+          "#8c8c70",
+          "#a5a591",
+          "#bebeb2",
+          "#d8d8d2",
+          "#f3f3f2"
+        ]
+      },
+      "day-ink": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "canonical": "#16151a",
+        "source": "app/globals.css --ink (day)",
+        "tonalRamp": [
+          "#252429",
+          "#403e49",
+          "#5b5869",
+          "#76708b",
+          "#9592a4",
+          "#b5b2be",
+          "#d4d2d8",
+          "#f2f2f3"
+        ]
+      },
+      "day-ink-2": {
+        "role": "neutral",
+        "displayName": "Day Ink 2",
+        "canonical": "#3f3d46",
+        "source": "app/globals.css --ink-2 (day)",
+        "tonalRamp": [
+          "#252528",
+          "#424047",
+          "#5d5b66",
+          "#797586",
+          "#9795a1",
+          "#b6b4bc",
+          "#d4d3d7",
+          "#f2f2f3"
+        ]
+      },
+      "day-ink-3": {
+        "role": "neutral",
+        "displayName": "Day Ink 3 (label ink)",
+        "canonical": "#5c5a63",
+        "source": "app/globals.css --ink-3 (day)",
+        "tonalRamp": [
+          "#262527",
+          "#424146",
+          "#5e5d64",
+          "#7a7884",
+          "#99979f",
+          "#b7b5ba",
+          "#d4d4d6",
+          "#f2f2f3"
+        ]
+      },
+      "day-rule": {
+        "role": "neutral",
+        "displayName": "Day Rule",
+        "canonical": "#cfcfca",
+        "source": "app/globals.css --rule (day)",
+        "tonalRamp": [
+          "#272725",
+          "#464641",
+          "#65655c",
+          "#848478",
+          "#9f9f96",
+          "#bbbbb5",
+          "#d6d6d4",
+          "#f3f3f2"
+        ]
+      },
+      "day-rule-2": {
+        "role": "neutral",
+        "displayName": "Day Rule 2 (iron hairline)",
+        "canonical": "#b4b4ae",
+        "source": "app/globals.css --rule-2 (day)",
+        "tonalRamp": [
+          "#272725",
+          "#454542",
+          "#64645d",
+          "#828279",
+          "#9e9e97",
+          "#babab6",
+          "#d6d6d4",
+          "#f2f2f2"
+        ]
+      },
+      "violet-ink": {
+        "role": "primary",
+        "displayName": "Violet Ink (daylight witchlight)",
         "canonical": "#4a2fb5",
-        "oklch": "oklch(43% 0.197 283.6)",
+        "source": "app/globals.css --stamp (day)",
         "tonalRamp": [
-          "oklch(15% 0.082 283.6)",
-          "oklch(25% 0.115 283.6)",
-          "oklch(36% 0.151 283.6)",
-          "oklch(47% 0.187 283.6)",
-          "oklch(58% 0.171 283.6)",
-          "oklch(70% 0.131 283.6)",
-          "oklch(82% 0.092 283.6)",
-          "oklch(95% 0.049 283.6)"
+          "#1e1933",
+          "#322760",
+          "#443091",
+          "#5234c7",
+          "#7c68ce",
+          "#a699d7",
+          "#ccc6e4",
+          "#f0eff6"
         ]
       },
-      "stamp-wash": {
+      "violet-wash": {
         "role": "primary",
-        "displayName": "Stamp Wash",
-        "canonical": "#ebe6fb",
-        "oklch": "oklch(93.5% 0.029 296.7)",
+        "displayName": "Violet Wash",
+        "canonical": "#e1dcf4",
+        "source": "app/globals.css --stamp-wash (day)",
         "tonalRamp": [
-          "oklch(15% 0.05 290)",
-          "oklch(25% 0.07 290)",
-          "oklch(36% 0.092 290)",
-          "oklch(47% 0.114 290)",
-          "oklch(58% 0.104 290)",
-          "oklch(70% 0.08 290)",
-          "oklch(82% 0.056 290)",
-          "oklch(95% 0.03 290)"
+          "#1f1b32",
+          "#352a5d",
+          "#47368c",
+          "#583dbf",
+          "#806dc8",
+          "#a89dd3",
+          "#cdc8e2",
+          "#f0eff5"
         ]
       },
-      "index-ink": {
+      "day-door": {
         "role": "neutral",
-        "displayName": "Index Ink",
-        "canonical": "#17181c",
-        "oklch": "oklch(21% 0.008 274.5)",
+        "displayName": "Day Door",
+        "canonical": "#d9d9d4",
+        "source": "app/globals.css --door (day)",
         "tonalRamp": [
-          "oklch(15% 0.008 274.5)",
-          "oklch(25% 0.008 274.5)",
-          "oklch(36% 0.008 274.5)",
-          "oklch(47% 0.008 274.5)",
-          "oklch(58% 0.008 274.5)",
-          "oklch(70% 0.008 274.5)",
-          "oklch(82% 0.008 274.5)",
-          "oklch(95% 0.008 274.5)"
-        ]
-      },
-      "quiet-ink": {
-        "role": "neutral",
-        "displayName": "Quiet Ink",
-        "canonical": "#4c4f58",
-        "oklch": "oklch(42.8% 0.015 271)",
-        "tonalRamp": [
-          "oklch(15% 0.015 271)",
-          "oklch(25% 0.015 271)",
-          "oklch(36% 0.015 271)",
-          "oklch(47% 0.015 271)",
-          "oklch(58% 0.015 271)",
-          "oklch(70% 0.015 271)",
-          "oklch(82% 0.015 271)",
-          "oklch(95% 0.015 271)"
-        ]
-      },
-      "label-ink": {
-        "role": "neutral",
-        "displayName": "Label Ink",
-        "canonical": "#6b6e78",
-        "oklch": "oklch(53.9% 0.016 272.5)",
-        "tonalRamp": [
-          "oklch(15% 0.016 272.5)",
-          "oklch(25% 0.016 272.5)",
-          "oklch(36% 0.016 272.5)",
-          "oklch(47% 0.016 272.5)",
-          "oklch(58% 0.016 272.5)",
-          "oklch(70% 0.016 272.5)",
-          "oklch(82% 0.016 272.5)",
-          "oklch(95% 0.016 272.5)"
-        ]
-      },
-      "cool-ground": {
-        "role": "neutral",
-        "displayName": "Cool Ground",
-        "canonical": "#f7f7f9",
-        "oklch": "oklch(97.7% 0.003 286.4)",
-        "tonalRamp": [
-          "oklch(15% 0.006 286.4)",
-          "oklch(25% 0.006 286.4)",
-          "oklch(36% 0.006 286.4)",
-          "oklch(47% 0.006 286.4)",
-          "oklch(58% 0.006 286.4)",
-          "oklch(70% 0.006 286.4)",
-          "oklch(82% 0.006 286.4)",
-          "oklch(95% 0.006 286.4)"
-        ]
-      },
-      "card-white": {
-        "role": "neutral",
-        "displayName": "Card White",
-        "canonical": "#ffffff",
-        "oklch": "oklch(100% 0 0)",
-        "tonalRamp": [
-          "oklch(15% 0.0 0)",
-          "oklch(25% 0.0 0)",
-          "oklch(36% 0.0 0)",
-          "oklch(47% 0.0 0)",
-          "oklch(58% 0.0 0)",
-          "oklch(70% 0.0 0)",
-          "oklch(82% 0.0 0)",
-          "oklch(95% 0.0 0)"
-        ]
-      },
-      "hairline": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#dcdde3",
-        "oklch": "oklch(89.9% 0.008 278.6)",
-        "tonalRamp": [
-          "oklch(15% 0.008 278.6)",
-          "oklch(25% 0.008 278.6)",
-          "oklch(36% 0.008 278.6)",
-          "oklch(47% 0.008 278.6)",
-          "oklch(58% 0.008 278.6)",
-          "oklch(70% 0.008 278.6)",
-          "oklch(82% 0.008 278.6)",
-          "oklch(95% 0.008 278.6)"
-        ]
-      },
-      "hairline-strong": {
-        "role": "neutral",
-        "displayName": "Hairline Strong",
-        "canonical": "#c3c5ce",
-        "oklch": "oklch(82.5% 0.013 276.1)",
-        "tonalRamp": [
-          "oklch(15% 0.013 276.1)",
-          "oklch(25% 0.013 276.1)",
-          "oklch(36% 0.013 276.1)",
-          "oklch(47% 0.013 276.1)",
-          "oklch(58% 0.013 276.1)",
-          "oklch(70% 0.013 276.1)",
-          "oklch(82% 0.013 276.1)",
-          "oklch(95% 0.013 276.1)"
+          "#282825",
+          "#464640",
+          "#66665b",
+          "#858576",
+          "#a0a095",
+          "#bbbbb5",
+          "#d7d7d4",
+          "#f3f3f2"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The name in the masthead only."
+        "purpose": "The carved name only, one word per line."
       },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "The one-paragraph introduction under the name, max 44ch."
+      "initial": {
+        "displayName": "Initial",
+        "purpose": "The blackletter capital per vault head, index row and drawer-bar tab, in witchlight."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Drawer heads, beside the mono drawer letter."
+        "purpose": "Vault headings and the crypt door line."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Record titles."
+        "purpose": "Relic titles."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The masthead lede, 34ch."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Record prose at a 68ch measure."
+        "purpose": "All reading text, 66ch measure, old-style figures."
       },
-      "body-small": {
-        "displayName": "Body Small",
-        "purpose": "Bylines, contact, field values, colophon."
-      },
-      "call-number": {
-        "displayName": "Call Number",
-        "purpose": "Record call numbers in the margin rail."
-      },
-      "drawer-letter": {
-        "displayName": "Drawer Letter",
-        "purpose": "Drawer letters beside drawer heads."
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Relic call numbers and cross-references."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Field labels, record kinds and dates, index counts, chat speaker labels."
+        "purpose": "Field terms, kinds, counts, speaker labels, site and end lines."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "The renderer status line and render-pass switch only."
       }
     },
     "shadows": [
       {
-        "name": "desk-lift",
-        "value": "0 1px 2px rgba(23, 24, 28, 0.04), 0 8px 24px -12px rgba(23, 24, 28, 0.12)",
-        "purpose": "The reference desk slip only."
+        "name": "slab-night",
+        "value": "0 1px 0 rgba(255,255,255,0.04) inset, 0 24px 48px -28px rgba(0,0,0,0.95)",
+        "purpose": "Reference desk only, night."
       },
       {
-        "name": "focus-halo",
-        "value": "0 0 0 3px #ebe6fb",
-        "purpose": "Chat textarea focus, with a violet border."
+        "name": "slab-day",
+        "value": "0 1px 0 rgba(255,255,255,0.7) inset, 0 18px 40px -26px rgba(22,21,26,0.35)",
+        "purpose": "Reference desk only, daylight."
+      },
+      {
+        "name": "groove-night",
+        "value": "border-top: 1px solid rgba(0,0,0,0.85); box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset",
+        "purpose": "Every rule in the archive: record separators, vault heads, index rows, field rows, drawer bar, door edge."
+      },
+      {
+        "name": "groove-day",
+        "value": "border-top: 1px solid rgba(40,38,46,0.2); box-shadow: 0 1px 0 rgba(255,255,255,0.75) inset",
+        "purpose": "The same groove in limestone."
+      },
+      {
+        "name": "lamp",
+        "value": "mix-blend-mode: color-dodge; radial-gradient(closest-side, rgba(150,145,182,0.6), rgba(150,145,182,0.5) 22%, rgba(150,145,182,0.3) 42%, rgba(150,145,182,0.11) 62%, rgba(150,145,182,0.03) 80%, rgba(150,145,182,0)); 256px disc scaled to 620-1150px; z-index -1; night only",
+        "purpose": "The lamp: dodges the ashlar so the joints show where the light falls."
+      },
+      {
+        "name": "air",
+        "value": "fractal-noise grain at 3% alpha (180px tile) over radial-gradient(ellipse 75% 70% at 50% 42%, transparent 40%, rgba(0,0,0,0.6) 100%)",
+        "purpose": "Crypt air over the lamp: dithers it and closes the dark at the edges. Night only."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--stamp); outline-offset: 3px; border-radius: 2px",
+        "purpose": "Every focusable element."
+      },
+      {
+        "name": "ask-focus",
+        "value": "border-color: var(--stamp); box-shadow: 0 0 0 3px var(--stamp-wash)",
+        "purpose": "The reference desk textarea on focus."
       }
     ],
-    "focus": {
-      "outline": "2px solid #4a2fb5",
-      "outlineOffset": "3px",
-      "borderRadius": "2px"
-    },
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The single easing for every transition and the stamp."
+        "purpose": "House ease for every state change; colour 160ms, press scale 0.96 over 120ms."
       },
       {
-        "name": "state",
-        "value": "160ms",
-        "purpose": "Colour, border and background transitions on links, buttons, chips, fields."
+        "name": "ease-askew",
+        "value": "cubic-bezier(0.45, 0, 0.25, 1) 1200ms",
+        "purpose": "A knocked-askew relic tag straightening; night only."
       },
       {
-        "name": "press",
-        "value": "120ms, scale(0.97)",
-        "purpose": "Button press."
+        "name": "ease-switch",
+        "value": "cubic-bezier(0.2, 0, 0, 1) 180ms",
+        "purpose": "Switch hover/press and icon cross-fade."
       },
       {
-        "name": "nudge",
-        "value": "200ms, translate(1px, -1px)",
-        "purpose": "Outbound arrow on link hover."
+        "name": "settle",
+        "value": "opacity 0->1, translateY(6px)->0, blur(3px)->0; name 900ms stagger 110ms; index 520ms stagger 55ms; messages 280ms",
+        "purpose": "Load entrances."
       },
       {
-        "name": "meter",
-        "value": "300ms transform",
-        "purpose": "Model download progress fill."
+        "name": "unveil",
+        "value": "clip-path inset(100% 0 0 0)->inset(0) 1100ms, delay 160ms",
+        "purpose": "Armory window on load."
       },
       {
-        "name": "stamp",
-        "value": "520ms; 0% scale(1.35) rotate(-6deg) blur(2px) opacity 0.2; 60% scale(0.97) rotate(0.5deg) blur(0) opacity 1; 100% none",
-        "purpose": "Call number of a URL-targeted record; disabled under prefers-reduced-motion."
+        "name": "ink-in",
+        "value": "opacity + blur(2px)->0, 520ms, stagger 60ms (max 4)",
+        "purpose": "Relic tags and vault initials on scroll-in."
+      },
+      {
+        "name": "lit",
+        "value": "wash 0->1 at 12%->0 over 2200ms",
+        "purpose": "A record reached by its call number."
+      },
+      {
+        "name": "theme-reveal",
+        "value": "clip-path circle from the switch, 620ms ease-out",
+        "purpose": "Lights on."
+      },
+      {
+        "name": "lights-out",
+        "value": "opacity keyframes 0,1,0.78,1,0.86,1 over 560ms linear",
+        "purpose": "Lights off: one fall, two stutters, never back above a quarter."
+      },
+      {
+        "name": "lamp-follow",
+        "value": "exponential follow k=6.5; idle sway after 3200ms, +/-min(7vw,90px) at 0.7 rad/s, bob +/-min(1.2vh,10px) at 1.4",
+        "purpose": "The lamp in Room.tsx, the page's one rAF loop."
+      },
+      {
+        "name": "lamp-flicker",
+        "value": "every 9-23s; short [1,0.45,1,0.7,1] 340ms, long (30%) [1,0.25,0.9,0.08,0.08,0.6,0.15,1] 1150ms",
+        "purpose": "A failing bulb; reaches the armory lantern via lamp.intensity."
+      },
+      {
+        "name": "lamp-descent",
+        "value": "opacity 1 -> 0.55 with scroll progress",
+        "purpose": "The lamp weakens as the visitor reads down."
+      },
+      {
+        "name": "eyes",
+        "value": "first 14s, gap 26-40s, fade in 1600ms to 0.85, blink 170ms every 1.8-4.2s, leave 120ms near light or 900ms after 9s",
+        "purpose": "Something in the margin; wide screens, fine pointer, night only."
+      },
+      {
+        "name": "armory-fade",
+        "value": "canvas opacity 0->1, 700ms, at 8 samples",
+        "purpose": "Live render replacing the poster."
       }
     ],
     "breakpoints": [
       {
-        "name": "narrow",
-        "value": "max-width: 40rem",
-        "purpose": "Rail collapses to zero; call number and kind sit in a row above the body; chat speaker column stacks."
+        "name": "masthead-stack",
+        "value": "52rem"
       },
       {
-        "name": "wide",
-        "value": "min-width: 52rem",
-        "purpose": "Masthead splits into name and stacked contact; index becomes one six-cell row."
+        "name": "rail-stack",
+        "value": "44rem"
+      },
+      {
+        "name": "desk-log-stack",
+        "value": "40rem"
+      },
+      {
+        "name": "drawerbar-letters-only",
+        "value": "26rem"
       }
-    ]
+    ],
+    "raytracer": {
+      "source": "lib/armory/renderer.ts, lib/armory/scene.ts, lib/armory/shaders.ts, components/Armory.tsx",
+      "power": 1.15,
+      "exposure": 1.6,
+      "hazeDensity": 0.0055,
+      "lightColor": [
+        0.8,
+        0.76,
+        1.0
+      ],
+      "lightRadius": 0.04,
+      "maxSpp": 640,
+      "bounces": 2,
+      "fireflyClamp": 2.5,
+      "toneMap": "ACES fit, gamma 2.2, +/-0.5/255 dither",
+      "camera": {
+        "eye": [
+          0,
+          1.26,
+          2.05
+        ],
+        "target": [
+          0,
+          1.3,
+          -2.0
+        ],
+        "fovDeg": 40
+      },
+      "posterLight": [
+        0.05,
+        1.72,
+        -1.45
+      ],
+      "lampMapping": "x = clamp(-0.85 + 1.7u, -0.95, 0.95); y = clamp(2.25 - 1.3v, 1.25, 2.3); z = -1.45",
+      "daySun": {
+        "dir": [
+          -0.45,
+          0.78,
+          0.42
+        ],
+        "intensity": 2.4,
+        "color": [
+          1.0,
+          0.98,
+          0.95
+        ]
+      },
+      "ambient": {
+        "night": [
+          0.009,
+          0.009,
+          0.013
+        ],
+        "day": [
+          0.09,
+          0.095,
+          0.11
+        ]
+      },
+      "materials": {
+        "steel": {
+          "albedo": [
+            0.92,
+            0.92,
+            0.95
+          ],
+          "rough": 0.3,
+          "metal": 1
+        },
+        "darksteel": {
+          "albedo": [
+            0.6,
+            0.6,
+            0.65
+          ],
+          "rough": 0.33,
+          "metal": 1
+        },
+        "rust": {
+          "albedo": [
+            0.15,
+            0.105,
+            0.085
+          ],
+          "rough": 0.6,
+          "metal": 0.5
+        },
+        "iron": {
+          "albedo": [
+            0.2,
+            0.2,
+            0.22
+          ],
+          "rough": 0.55,
+          "metal": 0.85
+        },
+        "brass": {
+          "albedo": [
+            0.62,
+            0.5,
+            0.32
+          ],
+          "rough": 0.34,
+          "metal": 1
+        },
+        "oak": {
+          "albedo": [
+            0.075,
+            0.05,
+            0.036
+          ],
+          "rough": 0.7,
+          "metal": 0
+        },
+        "leather": {
+          "albedo": [
+            0.07,
+            0.035,
+            0.03
+          ],
+          "rough": 0.8,
+          "metal": 0
+        },
+        "stone": {
+          "albedo": [
+            0.12,
+            0.118,
+            0.13
+          ],
+          "rough": 0.88,
+          "metal": 0
+        },
+        "bone": {
+          "albedo": [
+            0.62,
+            0.58,
+            0.5
+          ],
+          "rough": 0.6,
+          "metal": 0
+        }
+      }
+    },
+    "contrast": {
+      "night": {
+        "ink-2 on ground": "9.9:1",
+        "ink-3 on ground": "7.2:1",
+        "ink-3 on stone": "6.8:1",
+        "stamp on ground": "9.1:1",
+        "label ink at brightest lamp over lightest stone, grain included": "5.1:1"
+      },
+      "day": {
+        "ink-2 on ground": "9.6:1",
+        "ink-3 on ground": "5.3:1",
+        "stamp on ground": "7.0:1"
+      },
+      "source": "app/globals.css comments"
+    },
+    "themes": {
+      "default": "night (data-theme=dark, also no-JS)",
+      "alternate": "daylight limestone (data-theme=light)",
+      "nightOnly": [
+        "lamp",
+        "air",
+        "eyes",
+        "askew rails",
+        "flicker"
+      ]
+    }
   },
   "components": [
+    {
+      "name": "Relic Tag",
+      "kind": "chip",
+      "refersTo": "relic-tag",
+      "description": "Iron call-number tag with a punched hole on every relic rail; links to its record.",
+      "html": "<a class=\"ds-tag\" href=\"#g1\">G.1</a>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-tag, 'Alegreya SC', Georgia, serif); font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.06em; font-variant-numeric: lining-nums tabular-nums; color: var(--stamp, #b3a4ff); border: 1px solid var(--rule-2, #35323d); border-radius: 2px 9px 9px 2px; padding: 1px 11px 1px 8px; background: var(--ground, #0a090d); text-decoration: none; transition: border-color 160ms cubic-bezier(0.16,1,0.3,1), background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,0.85); box-shadow: 0 0 0 1px var(--rule-2, #35323d) inset, 0 1px 0 rgba(255,255,255,0.05); } .ds-tag:hover { border-color: var(--stamp, #b3a4ff); background: var(--stamp-wash, #221c40); } .ds-tag:focus-visible { outline: 2px solid var(--stamp, #b3a4ff); outline-offset: 3px; }"
+    },
+    {
+      "name": "Vault Head",
+      "kind": "custom",
+      "refersTo": "vault-head",
+      "description": "Blackletter initial in witchlight on the 7.5rem rail beside the vault heading, over an engraved groove.",
+      "html": "<header class=\"ds-vault\"><span class=\"ds-vault-letter\" aria-hidden=\"true\">G</span><h2 class=\"ds-vault-h\">Graphics &amp; systems</h2></header>",
+      "css": ".ds-vault { display: grid; grid-template-columns: 7.5rem 1fr; align-items: end; padding-bottom: 14px; border-bottom: 1px solid rgba(0,0,0,0.85); box-shadow: 0 1px 0 rgba(255,255,255,0.05); color: var(--ink, #ebe6db); } .ds-vault-letter { font-family: 'Grenze Gotisch', Georgia, serif; font-weight: 700; font-size: 4.25rem; line-height: 0.8; color: var(--stamp, #b3a4ff); } .ds-vault-h { margin: 0; font-family: 'Grenze Gotisch', Georgia, serif; font-weight: 600; font-size: 2.375rem; line-height: 1; }"
+    },
+    {
+      "name": "Vault Index",
+      "kind": "nav",
+      "refersTo": "vault-index",
+      "description": "Two-column grooved list of vaults: blackletter initial, label, count.",
+      "html": "<nav class=\"ds-index\"><p class=\"ds-index-t\">Catalogue of work</p><ol><li><a href=\"#g\"><span class=\"ds-il\">G</span><span class=\"ds-lb\">Graphics &amp; systems</span><span class=\"ds-ct\">6</span></a></li><li><a href=\"#p\"><span class=\"ds-il\">P</span><span class=\"ds-lb\">Publication</span><span class=\"ds-ct\">1</span></a></li><li><a href=\"#w\"><span class=\"ds-il\">W</span><span class=\"ds-lb\">Work</span><span class=\"ds-ct\">3</span></a></li><li><a href=\"#e\"><span class=\"ds-il\">E</span><span class=\"ds-lb\">Education</span><span class=\"ds-ct\">1</span></a></li></ol></nav>",
+      "css": ".ds-index { color: var(--ink, #ebe6db); font-family: 'Alegreya', Georgia, serif; } .ds-index-t { margin: 0; font-family: 'Alegreya SC', Georgia, serif; font-size: 0.9375rem; letter-spacing: 0.04em; color: var(--ink-3, #a19b90); padding-bottom: 8px; } .ds-index ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 28px; border-top: 1px solid rgba(0,0,0,0.85); box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset; } .ds-index li { border-bottom: 1px solid rgba(0,0,0,0.85); box-shadow: 0 1px 0 rgba(255,255,255,0.05); } .ds-index a { display: grid; grid-template-columns: 1.75rem minmax(0,1fr) auto; align-items: baseline; gap: 10px; padding: 9px 2px; text-decoration: none; color: inherit; } .ds-il { font-family: 'Grenze Gotisch', Georgia, serif; font-weight: 700; font-size: 1.375rem; line-height: 1; color: var(--stamp, #b3a4ff); } .ds-lb { font-size: 1.0625rem; transition: color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-ct { font-family: 'Alegreya SC', Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: var(--ink-3, #a19b90); } .ds-index a:hover .ds-lb { color: var(--stamp, #b3a4ff); } .ds-index a:focus-visible { outline: 2px solid var(--stamp, #b3a4ff); outline-offset: 3px; }"
+    },
+    {
+      "name": "Armory Window",
+      "kind": "custom",
+      "refersTo": "armory-window",
+      "description": "Pointed-arch window into the live raytraced armory; still poster first, readout and render-pass switch under it.",
+      "html": "<figure class=\"ds-armory\"><div class=\"ds-arch\"><svg viewBox=\"0 0 400 500\" preserveAspectRatio=\"none\"><path d=\"M0 500 L0 346.4 A400 400 0 0 1 200 0 A400 400 0 0 1 400 346.4 L400 500 Z\" fill=\"#050407\" stroke=\"#35323d\" stroke-width=\"2\" vector-effect=\"non-scaling-stroke\"/><circle cx=\"210\" cy=\"190\" r=\"70\" fill=\"rgba(217,209,255,0.12)\"/></svg></div><figcaption class=\"ds-cap\"><span class=\"ds-status\">Raytraced live · 3,814 triangles · 26 samples</span><span class=\"ds-views\"><button class=\"ds-view\" aria-pressed=\"true\">Lit</button><button class=\"ds-view\" aria-pressed=\"false\">Normals</button><button class=\"ds-view\" aria-pressed=\"false\">Depth</button><button class=\"ds-view\" aria-pressed=\"false\">BVH cost</button></span></figcaption></figure>",
+      "css": ".ds-armory { margin: 0; display: grid; gap: 12px; width: 280px; } .ds-arch svg { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; } .ds-cap { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; } .ds-status { font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; font-size: 0.75rem; color: var(--ink-3, #a19b90); font-variant-numeric: tabular-nums; } .ds-views { display: flex; flex-wrap: wrap; gap: 4px; } .ds-view { font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; font-size: 0.75rem; color: var(--ink-2, #b8b2a6); background: transparent; border: 1px solid var(--rule-2, #35323d); border-radius: 3px; padding: 3px 8px; cursor: pointer; transition: color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), background-color 160ms cubic-bezier(0.16,1,0.3,1), scale 120ms cubic-bezier(0.16,1,0.3,1); } .ds-view:hover { color: var(--stamp, #b3a4ff); border-color: var(--stamp, #b3a4ff); } .ds-view:active { scale: 0.96; } .ds-view:focus-visible { outline: 2px solid var(--stamp, #b3a4ff); outline-offset: 3px; } .ds-view[aria-pressed='true'] { color: var(--ground, #0a090d); background: var(--stamp, #b3a4ff); border-color: var(--stamp, #b3a4ff); }"
+    },
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ink slab that takes the violet stamp on hover; the desk's main action.",
+      "description": "Reference desk action: witchlight fill, ink on hover.",
       "html": "<button class=\"ds-btn\">Start the chat</button>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{font-family:var(--f-text);font-weight:700;font-size:0.9375rem;background:var(--ink);color:var(--card);border:1px solid var(--ink);border-radius:3px;padding:10px 18px;cursor:pointer;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out),transform 120ms var(--ease-out);} .ds-btn:hover{background:var(--stamp);border-color:var(--stamp);} .ds-btn:active{transform:scale(0.97);} .ds-btn:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;} .ds-btn:disabled{background:var(--rule-2);border-color:var(--rule-2);color:var(--ink-2);cursor:default;transform:none;}"
+      "css": ".ds-btn { font-family: 'Alegreya', Georgia, serif; font-weight: 700; font-size: 1rem; background: var(--stamp, #b3a4ff); color: var(--ground, #0a090d); border: 1px solid var(--stamp, #b3a4ff); border-radius: 3px; padding: 9px 18px; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), scale 120ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { background: var(--ink, #ebe6db); border-color: var(--ink, #ebe6db); } .ds-btn:active { scale: 0.96; } .ds-btn:focus-visible { outline: 2px solid var(--stamp, #b3a4ff); outline-offset: 3px; }"
     },
     {
       "name": "Quiet Button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "White secondary button, used for Stop.",
-      "html": "<button class=\"ds-btn-quiet\">Stop</button>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn-quiet{font-family:var(--f-text);font-weight:700;font-size:0.9375rem;background:var(--card);color:var(--ink);border:1px solid var(--rule-2);border-radius:3px;padding:10px 18px;cursor:pointer;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out),transform 120ms var(--ease-out);} .ds-btn-quiet:hover{background:var(--stamp-wash);border-color:var(--stamp);} .ds-btn-quiet:active{transform:scale(0.97);} .ds-btn-quiet:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;}"
-    },
-    {
-      "name": "Suggestion Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Pill tag for a suggested question in the reference desk.",
-      "html": "<button class=\"ds-chip\">What is nyxty?</button>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-chip{font-family:var(--f-text);font-size:0.875rem;background:var(--ground);color:var(--ink);border:1px solid var(--rule-2);border-radius:999px;padding:5px 12px;cursor:pointer;transition:border-color 160ms var(--ease-out),background 160ms var(--ease-out);} .ds-chip:hover{border-color:var(--stamp);background:var(--stamp-wash);} .ds-chip:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;}"
+      "description": "Secondary desk action (stop): hairline, wash on hover.",
+      "html": "<button class=\"ds-btn-q\">Stop</button>",
+      "css": ".ds-btn-q { font-family: 'Alegreya', Georgia, serif; font-weight: 700; font-size: 1rem; background: transparent; color: var(--ink, #ebe6db); border: 1px solid var(--rule-2, #35323d); border-radius: 3px; padding: 9px 18px; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), scale 120ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-q:hover { background: var(--stamp-wash, #221c40); border-color: var(--stamp, #b3a4ff); } .ds-btn-q:active { scale: 0.96; } .ds-btn-q:focus-visible { outline: 2px solid var(--stamp, #b3a4ff); outline-offset: 3px; }"
     },
     {
       "name": "Ask Field",
       "kind": "input",
       "refersTo": "input-ask",
-      "description": "The reference desk's question field.",
-      "html": "<textarea class=\"ds-ask\" rows=\"2\" placeholder=\"Ask about my work\"></textarea>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-ask{font-family:var(--f-text);font-size:1rem;resize:none;background:var(--card);color:var(--ink);border:1px solid var(--rule-2);border-radius:3px;padding:9px 12px;caret-color:var(--stamp);transition:border-color 160ms var(--ease-out);width:20rem;} .ds-ask::placeholder{color:var(--ink-3);} .ds-ask:focus{border-color:var(--stamp);outline:none;box-shadow:0 0 0 3px var(--stamp-wash);}"
+      "description": "Reference desk question field.",
+      "html": "<textarea class=\"ds-ask\" rows=\"2\" placeholder=\"Ask about his work\"></textarea>",
+      "css": ".ds-ask { width: 320px; font-family: 'Alegreya', Georgia, serif; font-size: 1.0625rem; resize: none; background: var(--ground, #0a090d); color: var(--ink, #ebe6db); border: 1px solid var(--rule-2, #35323d); border-radius: 3px; padding: 8px 12px; transition: border-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-ask::placeholder { color: var(--ink-3, #a19b90); } .ds-ask:hover { border-color: var(--ink-3, #a19b90); } .ds-ask:focus-visible, .ds-ask:focus { outline: none; border-color: var(--stamp, #b3a4ff); box-shadow: 0 0 0 3px var(--stamp-wash, #221c40); }"
     },
     {
-      "name": "Catalogue Index",
-      "kind": "nav",
-      "description": "Ruled cells of drawer letter, label and count; the way into the page.",
-      "html": "<ol class=\"ds-index\"><li><a href=\"#g\"><span class=\"ds-l\">G</span><span class=\"ds-t\">Graphics &amp; systems</span><span class=\"ds-n\">6</span></a></li><li><a href=\"#p\"><span class=\"ds-l\">P</span><span class=\"ds-t\">Publication</span><span class=\"ds-n\">1</span></a></li><li><a href=\"#w\"><span class=\"ds-l\">W</span><span class=\"ds-t\">Work</span><span class=\"ds-n\">3</span></a></li></ol>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);border-top:1px solid var(--rule);font-family:var(--f-text);} .ds-index li{border-right:1px solid var(--rule);} .ds-index li:last-child{border-right:0;} .ds-index a{display:grid;grid-template-columns:1.6rem 1fr auto;align-items:baseline;gap:6px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:0.9375rem;white-space:nowrap;} .ds-l{font-family:var(--f-mono);font-weight:600;color:var(--stamp);} .ds-n{font-family:var(--f-mono);font-size:0.75rem;color:var(--ink-3);font-variant-numeric:tabular-nums;} .ds-index a:hover .ds-t{color:var(--stamp);} .ds-index a:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;border-radius:2px;}"
-    },
-    {
-      "name": "Catalogue Record",
-      "kind": "card",
-      "refersTo": "call-number",
-      "description": "The system's unit: margin rail with a linkable call number and kind, body with title, prose and a labelled field block.",
-      "html": "<article class=\"ds-record\"><div class=\"ds-rail\"><a href=\"#\" class=\"ds-callno\">G.2</a><span class=\"ds-kind\">Renderer</span></div><div class=\"ds-body\"><h3>Nyxel</h3><p>A voxel raycast renderer built on nyxty.</p><dl class=\"ds-fields\"><div><dt>Stack</dt><dd>C++20 · bgfx · HLSL</dd></div><div><dt>See also</dt><dd><a href=\"#\" class=\"ds-xref\">G.1</a></dd></div></dl></div></article>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-record{display:grid;grid-template-columns:7.5rem minmax(0,1fr);padding:26px 0 28px;border-bottom:1px solid var(--rule);font-family:var(--f-text);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--ground);} .ds-rail{display:flex;flex-direction:column;gap:4px;padding-right:16px;} .ds-callno{align-self:flex-start;font-family:var(--f-mono);font-weight:600;font-size:0.9375rem;color:var(--stamp);text-decoration:none;padding:1px 6px;margin-left:-6px;border:1px solid transparent;border-radius:3px;font-variant-numeric:tabular-nums;} .ds-callno:hover{border-color:var(--stamp);} .ds-callno:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;} .ds-kind{font-family:var(--f-mono);font-size:0.75rem;color:var(--ink-3);letter-spacing:0.02em;} .ds-body{max-width:68ch;} .ds-body h3{margin:0;font-size:1.25rem;line-height:1.3;font-weight:700;letter-spacing:-0.008em;} .ds-body p{margin:10px 0 0;} .ds-fields{margin:16px 0 0;padding-top:10px;border-top:1px dashed var(--rule-2);display:grid;gap:4px;font-size:0.9375rem;} .ds-fields div{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:12px;} .ds-fields dt{font-family:var(--f-mono);font-size:0.75rem;line-height:1.6rem;color:var(--ink-3);letter-spacing:0.02em;} .ds-fields dd{margin:0;color:var(--ink-2);} .ds-xref{font-family:var(--f-mono);font-weight:600;font-size:0.875rem;color:var(--stamp);text-decoration-color:var(--stamp-wash);text-underline-offset:0.22em;}"
-    },
-    {
-      "name": "Drawer Head",
-      "kind": "custom",
-      "description": "Mono violet drawer letter in the rail column, headline beside it, 2px violet rule beneath.",
-      "html": "<header class=\"ds-drawer\"><span class=\"ds-dl\">G</span><h2>Graphics &amp; systems</h2></header>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-drawer{display:grid;grid-template-columns:7.5rem 1fr;align-items:baseline;padding-bottom:14px;border-bottom:2px solid var(--stamp);font-family:var(--f-text);color:var(--ink);} .ds-dl{font-family:var(--f-mono);font-weight:600;font-size:1.5rem;line-height:1;color:var(--stamp);} .ds-drawer h2{margin:0;font-size:1.5rem;line-height:1.2;font-weight:700;letter-spacing:-0.012em;}"
-    },
-    {
-      "name": "Running Link",
-      "kind": "custom",
-      "description": "Ink at rest with a hairline underline; violet under the pointer. External links carry the outbound arrow.",
-      "html": "<p class=\"ds-p\">Source: <a class=\"ds-a\" href=\"#\">github.com/kiyotone/nyxty-engine<svg aria-hidden=\"true\" viewBox=\"0 0 12 12\" class=\"ds-out\"><path d=\"M4 2.5h5.5V8M9.5 2.5 2.5 9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg></a></p>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-p{font-family:var(--f-text);font-size:1.0625rem;color:var(--ink);} .ds-a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule-2);text-decoration-thickness:1px;text-underline-offset:0.22em;white-space:nowrap;transition:color 160ms var(--ease-out),text-decoration-color 160ms var(--ease-out);} .ds-a:hover{color:var(--stamp);text-decoration-color:currentColor;} .ds-a:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;border-radius:2px;} .ds-out{display:inline-block;width:0.62em;height:0.62em;margin-left:0.22em;vertical-align:0.06em;color:var(--ink-3);transition:color 160ms var(--ease-out),transform 200ms var(--ease-out);} .ds-a:hover .ds-out{color:var(--stamp);transform:translate(1px,-1px);}"
+      "name": "Light Switch",
+      "kind": "button",
+      "refersTo": "switch",
+      "description": "Round switch showing the state it will switch to; lights on spreads from it, lights out flickers.",
+      "html": "<button class=\"ds-sw\" aria-label=\"Turn the lights on\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\"><circle cx=\"12\" cy=\"12\" r=\"4.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg></button>",
+      "css": ".ds-sw { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--rule-2, #35323d); background: var(--ground, #0a090d); color: var(--ink, #ebe6db); cursor: pointer; transition: border-color 180ms cubic-bezier(0.2,0,0,1), color 180ms cubic-bezier(0.2,0,0,1), scale 180ms cubic-bezier(0.2,0,0,1); } .ds-sw:hover { border-color: var(--stamp, #b3a4ff); color: var(--stamp, #b3a4ff); } .ds-sw:active { scale: 0.96; } .ds-sw:focus-visible { outline: 2px solid var(--stamp, #b3a4ff); outline-offset: 3px; }"
     },
     {
       "name": "Reference Desk",
       "kind": "card",
-      "refersTo": "reference-desk",
-      "description": "The one lifted surface: the chat slip filed as record R.1.",
-      "html": "<div class=\"ds-desk\"><h3>Ask an AI version of me</h3><p>A small language model that runs on your own device.</p><button class=\"ds-desk-btn\">Start the chat</button></div>",
-      "css": ":host{--ground:#f7f7f9;--card:#ffffff;--ink:#17181c;--ink-2:#4c4f58;--ink-3:#6b6e78;--rule:#dcdde3;--rule-2:#c3c5ce;--stamp:#4a2fb5;--stamp-wash:#ebe6fb;--f-text:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;--f-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-desk{background:var(--card);border:1px solid var(--rule-2);border-radius:4px;padding:clamp(18px,3vw,28px);box-shadow:0 1px 2px rgba(23,24,28,0.04),0 8px 24px -12px rgba(23,24,28,0.12);font-family:var(--f-text);color:var(--ink);font-size:1.0625rem;line-height:1.6;max-width:36rem;} .ds-desk h3{margin:0;font-size:1.25rem;line-height:1.3;font-weight:700;} .ds-desk p{margin:12px 0 0;} .ds-desk-btn{margin-top:18px;font-family:var(--f-text);font-weight:700;font-size:0.9375rem;background:var(--ink);color:var(--card);border:1px solid var(--ink);border-radius:3px;padding:10px 18px;cursor:pointer;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out);} .ds-desk-btn:hover{background:var(--stamp);border-color:var(--stamp);} .ds-desk-btn:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;}"
+      "refersTo": "desk",
+      "description": "The one raised slab: the object the visitor works rather than reads.",
+      "html": "<div class=\"ds-desk\"><p class=\"ds-desk-h\">Ask an AI version of me</p><p class=\"ds-desk-q\">Runs on your own device; nothing you type leaves it.</p><span class=\"ds-chip\">What is Nyxel?</span></div>",
+      "css": ".ds-desk { max-width: 420px; background: var(--stone, #131218); color: var(--ink, #ebe6db); border: 1px solid var(--rule-2, #35323d); border-radius: 4px; padding: 24px; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 24px 48px -28px rgba(0,0,0,0.95); font-family: 'Alegreya', Georgia, serif; font-size: 1.125rem; line-height: 1.6; } .ds-desk-h { margin: 0; font-weight: 700; font-size: 1.375rem; line-height: 1.25; } .ds-desk-q { margin: 12px 0; color: var(--ink-2, #b8b2a6); } .ds-chip { display: inline-block; font-size: 0.9375rem; background: var(--ground, #0a090d); border: 1px solid var(--rule-2, #35323d); border-radius: 999px; padding: 4px 13px; cursor: pointer; transition: border-color 160ms cubic-bezier(0.16,1,0.3,1), background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-chip:hover { border-color: var(--stamp, #b3a4ff); background: var(--stamp-wash, #221c40); }"
+    },
+    {
+      "name": "Crypt Door",
+      "kind": "custom",
+      "refersTo": "crypt-door",
+      "description": "The page foot: door stone, hairline pointed arch, the contact line carved in Grenze with a witchlight email.",
+      "html": "<footer class=\"ds-door\"><svg class=\"ds-door-arch\" viewBox=\"0 0 400 500\" preserveAspectRatio=\"none\"><path d=\"M0 500 L0 346.4 A400 400 0 0 1 200 0 A400 400 0 0 1 400 346.4 L400 500\" vector-effect=\"non-scaling-stroke\"/><path d=\"M34 500 L34 360 A366 366 0 0 1 200 44 A366 366 0 0 1 366 360 L366 500\" vector-effect=\"non-scaling-stroke\"/><path d=\"M200 44 V500\" vector-effect=\"non-scaling-stroke\"/></svg><p class=\"ds-door-big\">Write to me at <a href=\"#\">kirtan@example.com</a></p></footer>",
+      "css": ".ds-door { position: relative; overflow: hidden; background: var(--door, #060508); color: var(--ink, #ebe6db); border-top: 1px solid rgba(0,0,0,0.85); box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset; padding: 56px 32px; } .ds-door-arch { position: absolute; right: 24px; bottom: 0; width: 160px; height: 200px; fill: none; stroke: var(--rule-2, #35323d); stroke-width: 1px; opacity: 0.8; } .ds-door-big { position: relative; margin: 0; font-family: 'Grenze Gotisch', Georgia, serif; font-weight: 600; font-size: 2.25rem; line-height: 1.05; max-width: 20ch; } .ds-door-big a { font-family: 'Alegreya', Georgia, serif; font-weight: 700; font-size: 0.78em; color: var(--stamp, #b3a4ff); text-decoration: none; padding-bottom: 4px; background: linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat, linear-gradient(#35323d, #35323d) 0 100% / 100% 1px no-repeat; transition: background-size 420ms cubic-bezier(0.16,1,0.3,1); } .ds-door-big a:hover, .ds-door-big a:focus-visible { background-size: 100% 2px, 100% 1px; outline: none; }"
     }
   ],
   "narrative": {
-    "northStar": "The Catalogue Record",
-    "overview": "**Creative North Star: \"The Catalogue Record\"**\n\nThe site is a library card index, not a résumé. Every piece of work is a record filed in a lettered drawer (G, P, W, E, C, R), and every record carries a call number in a left margin rail (G.1, W.2) that is a real, linkable anchor. Records cite each other with \"See also\" call numbers, so the page reads as a cross-referenced set a reader can scan and cite, not a pitch.\n\nThe material is paper and ink. A cool white ground, near-black ink, hairline rules, and one accent: a violet date-stamp ink reserved for the catalogue's own apparatus (call numbers, drawer letters, the rule under each drawer head, cross-references, focus, and links under the pointer). Density is that of a well-set reference work: generous vertical rhythm between records, tight labelled field blocks inside them. The only motion that carries meaning is the stamp: a targeted record's call number lands like ink on a card.\n\nThe world explicitly refuses the default portfolio hero, the avatar, and the project card grid. Records are ruled rows, not cards.",
+    "northStar": "The Crypt Archive",
+    "overview": "**Creative North Star: \"The Crypt Archive\"**\n\nThe portfolio is a stone reliquary after hours. Kirtan's work hangs on the wall as relics, each one under an iron tag, and the visitor carries a witchlight lantern that shows the masonry where it falls. Night is the default and is also what renders without JavaScript. The light switch shows the same crypt by day, in pale limestone with violet ink. Underneath, the page is a plain record set that can be scanned in a minute: six vaults, a two-column index, a tag rail on the left and readable Alegreya in a 66ch column.\n\nThe atmosphere lives behind the type and never in it. Behind everything sits the ashlar wall, a running-bond tile that scrolls with the page. The lamp brightens that wall with a color-dodge blend, and the crypt air sits on top of it. None of this sits above a word. The signature is the armory window on the masthead: a pointed arch looking into a live WebGL2 raytraced crypt. The page's lamp is that scene's lantern, so moving the pointer across the name moves the shadows and the glints on the blades.\n\nDread, not startle. The world uses a failing bulb, eyes in the margin that leave when the light reaches them, and tags knocked askew while you were not looking. It never uses a jump, a flash, or sound the visitor did not ask for.",
     "keyCharacteristics": [
-      "Lettered drawers, numbered records, call numbers in a margin rail.",
-      "One violet accent used only for catalogue apparatus and interaction, never for running text at rest.",
-      "Hairline rules and dashed field dividers instead of boxes and fills.",
-      "A single reading sans (Atkinson Hyperlegible Next) with its mono sibling reserved for call numbers and field labels.",
-      "Flat everywhere except the one interactive object, the reference desk slip."
+      "Night ashlar ground with joints a few levels darker than the stone, invisible until the lamp reaches them.",
+      "One accent, witchlight violet, for lantern light, relic tags, vault initials and interaction.",
+      "Blackletter only for the carved name, vault initials and vault headings. Everything read is Alegreya.",
+      "Engraved grooves (a dark cut over a hairline of light) instead of boxes and borders.",
+      "A live raytraced armory window whose lantern is the page's lamp, behind a still poster.",
+      "Every after-hours effect is behind the text, and none of it runs in daylight or under reduced motion."
     ],
     "rules": [
       {
-        "name": "The Stamp Ink Rule",
-        "body": "Violet belongs to the catalogue apparatus and to interaction. Call numbers, drawer letters, drawer rules, cross-references, focus and hover take it; prose, headings and links at rest do not.",
+        "name": "The One Lantern Rule",
+        "body": "Violet is the only hue on the page, and it belongs to light and to the archive's apparatus: tags, initials, cross-references, focus, hover and controls. Prose, record titles and running links at rest stay in ink.",
         "section": "colors"
       },
       {
         "name": "The Ink-At-Rest Rule",
-        "body": "Running links stay Index Ink with a Hairline Strong underline (1px, offset 0.22em). They turn violet only under the pointer, so long reading is never speckled with colour.",
+        "body": "Running links are ink with a Rule 2 underline (1px, offset 0.22em). They turn violet under the pointer and never before.",
         "section": "colors"
       },
       {
-        "name": "The Filing Voice Rule",
-        "body": "Mono appears only for the catalogue's filing system: call numbers, drawer and index letters, cross-references, field labels, record kinds, counts, speaker labels. Never for prose, headings or buttons.",
+        "name": "The Same Crypt Rule",
+        "body": "Daylight is the same room with the lights on: same tile, same grooves, same components, same single violet. The lamp, air and eyes are night-only. A new surface defines both themes, or it is not finished.",
+        "section": "colors"
+      },
+      {
+        "name": "The Carved-Only Rule",
+        "body": "Blackletter is for things cut into the stone: the name, vault initials, vault headings, the drawer-bar name and the door line. It never sets a sentence you have to read, a button, or a label.",
         "section": "typography"
       },
       {
-        "name": "The No-Caps Rule",
-        "body": "Labels are sentence case with 0.02em tracking. No uppercase letter-spaced labels anywhere in the build.",
+        "name": "The Small Caps Voice Rule",
+        "body": "Labels are set in Alegreya SC with lowercase input and light tracking, never uppercase with wide letter-spacing.",
         "section": "typography"
       },
       {
-        "name": "The One Slip Rule",
-        "body": "Records are never boxed or shadowed. The soft desk lift belongs to the interactive reference desk; a new surface earns it only by being an object the visitor works, not reads.",
+        "name": "The Instrument Rule",
+        "body": "Mono means a measurement from the renderer: triangles, samples, render pass. If the text is not reporting on the machine, it is not mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Behind-The-Words Rule",
+        "body": "Every after-hours effect lives in the room (z-index −1, behind every surface and word) or moves a tag rail. None sits over text, dims text, or changes a word. A record's text never moves.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Slab Rule",
+        "body": "Relics are never boxed or shadowed. The slab lift belongs to the reference desk, the one object the visitor works rather than reads.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** file every new piece of work as a record in a lettered drawer with a call number in the rail that links to itself.",
-      "**Do** cross-reference related records with mono violet \"See also\" call numbers.",
-      "**Do** keep violet (#4a2fb5) to call numbers, drawer letters and rules, cross-references, focus and hover.",
-      "**Do** separate records with 1px hairlines and open field blocks with a dashed Hairline Strong rule.",
-      "**Do** keep body text to a 68ch measure at 1.0625rem / 1.6.",
-      "**Do** keep Label Ink (#6b6e78) as the lightest text colour; nothing paler carries text.",
-      "**Do** wrap every motion in a `prefers-reduced-motion` fallback."
+      "**Do** keep every atmospheric layer at z-index −1 or on the rail. Run any new continuous animation as a frame hook in Room's single rAF loop, writing only transform and opacity, so it sleeps when nothing moves.",
+      "**Do** show a still poster before any live render, and keep it as the no-JS / no-WebGL2 state.",
+      "**Do** separate with engraved grooves (a dark 1px cut over a 1px inset highlight), not borders or cards.",
+      "**Do** frame openings with the two-centred pointed arch, springing at 31% of the height.",
+      "**Do** hold label ink at or above 5:1 at the lamp's brightest point (night Ink 3 is 7.2:1 bare and 5.1:1 under the lamp; day Ink 3 is 5.3:1).",
+      "**Do** give every new component both themes, with the same single violet in each.",
+      "**Do** keep sound opt-in, not remembered, and silent in hidden tabs."
     ],
     "donts": [
-      "**Don't** use a hero banner, avatar or project card grid; records are ruled rows, not boxed cards.",
-      "**Don't** colour running links violet at rest.",
-      "**Don't** set prose, headings or buttons in the mono face.",
-      "**Don't** add uppercase tracked labels or eyebrow text above headings; the rail's call number and kind already do that job.",
-      "**Don't** put a shadow on anything but the reference desk.",
-      "**Don't** warm the ground toward cream; it stays cool (#f7f7f9).",
-      "**Don't** add motion beyond 160–300ms state transitions and the targeted-record stamp."
+      "**Don't** set prose, buttons or labels in Grenze Gotisch; it is for carved things only.",
+      "**Don't** use mono for anything but the renderer's readout and its render-pass switch.",
+      "**Don't** introduce a second accent hue, a neon glow, or violet on body text at rest.",
+      "**Don't** box or shadow relics; the slab shadow is the reference desk's alone.",
+      "**Don't** let any effect sit over text, dim text, move a record's words, or flash faster than a bulb flicker (the lights-out stutter never returns above a quarter).",
+      "**Don't** startle: nothing sudden enters the reading column, and nothing plays sound unasked.",
+      "**Don't** sway the armory's lantern, or keep the GPU busy on an idle, converged page.",
+      "**Don't** use uppercase wide-tracked labels; the archive labels in small caps."
     ]
   }
 }

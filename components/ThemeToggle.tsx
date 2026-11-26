@@ -4,13 +4,13 @@ import { useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';
 
-const read = (): Theme =>
-  (document.documentElement.dataset.theme as Theme) ||
-  (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const read = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
-/* Day / night catalogue. The new theme spreads out from the button as a
-   circle (View Transitions); without that API, or with reduced motion, it
-   just switches. The choice is remembered on this device. */
+/* Lights on / lights off. The archive is dark by default. Turning the lights
+   on spreads the light out from the switch as a circle; turning them off
+   drops the room into the dark with a failing bulb's flicker (View
+   Transitions). Without that API, or with reduced motion, it just switches.
+   The choice is remembered on this device. */
 export default function ThemeToggle({ className = '' }: { className?: string }) {
   const [theme, setTheme] = useState<Theme | null>(null);
 
@@ -45,10 +45,14 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     root.setProperty('--vt-x', `${x}px`);
     root.setProperty('--vt-y', `${y}px`);
     root.setProperty('--vt-r', `${radius}px`);
+    html.dataset.vt = next === 'dark' ? 'off' : 'on';
     /* hold the hover look through the reveal so it doesn't pop back after */
     btn.dataset.held = '';
     const vt = doc.startViewTransition(apply) as { finished?: Promise<void> };
-    const release = () => delete btn.dataset.held;
+    const release = () => {
+      delete btn.dataset.held;
+      delete html.dataset.vt;
+    };
     if (vt?.finished) vt.finished.then(release, release);
     else release();
   }
@@ -59,7 +63,8 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       type="button"
       className={`theme-toggle ${className}`}
       onClick={toggle}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-label={dark ? 'Turn the lights on (light theme)' : 'Turn the lights off (dark theme)'}
+      title={dark ? 'Lights on' : 'Lights off'}
       aria-pressed={dark}
       data-dark={dark || undefined}
     >

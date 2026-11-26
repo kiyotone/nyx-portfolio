@@ -1,317 +1,246 @@
 @tailwind base;
+@tailwind utilities;
 
-/* ===========================================================================
-   CATALOGUE RECORD
+/* ========================================================================
+   The crypt archive. Kirtan's work kept as relics in a stone reliquary,
+   read by a witchlight lantern the visitor carries. Night is the default;
+   the light switch gives the same crypt by day, in pale limestone.
 
-   The site is a set of catalogue records. Every piece of work is a record
-   with a call number in the margin, so it can be scanned and linked to.
-   Ground: cool white. Ink: near-black. One accent: violet date-stamp ink,
-   used for call numbers, rules that matter, links under the pointer, focus.
-   =========================================================================== */
+   One accent: witchlight violet, for lantern light, relic tags and
+   interaction. Bone ink on night stone. Grenze Gotisch for the carved
+   name and vault headings, Alegreya to read, Alegreya SC for relic tags.
+   ======================================================================== */
 
+/* daylight: pale limestone, violet ink */
 :root {
-  --ground: #f7f7f9;
-  --card: #ffffff;
-  --ink: #17181c;
-  --ink-2: #4c4f58;      /* quiet text, 7.65:1 on ground */
-  --ink-3: #6b6e78;      /* labels, 4.76:1 on ground */
-  --rule: #dcdde3;
-  --rule-2: #c3c5ce;
-  --stamp: #4a2fb5;      /* violet stamp ink, 8.30:1 on ground */
-  --stamp-wash: #ebe6fb;
-  --front: #4a2fb5;      /* the drawer front: masthead and colophon field */
-  --on-front: #ffffff;
-  --on-front-2: #ebe6fb; /* 7:1 on the front */
-  --shadow-card: 0 1px 0 rgba(23, 24, 28, 0.08), 0 24px 48px -24px rgba(16, 8, 52, 0.55);
-
-  --f-text: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
+  --ground: #e5e5e1;
+  --stone: #efefeb;          /* raised surfaces: the reference desk */
+  --ink: #16151a;
+  --ink-2: #3f3d46;          /* 9.6:1 on ground */
+  --ink-3: #5c5a63;          /* 5.3:1 on ground */
+  --rule: #cfcfca;
+  --rule-2: #b4b4ae;
+  --groove-lo: rgba(40, 38, 46, 0.2);
+  --groove-hi: rgba(255, 255, 255, 0.75);
+  --stamp: #4a2fb5;          /* 7.0:1 on ground */
+  --stamp-wash: #e1dcf4;
+  --block-a: #e6e6e2;
+  --block-b: #e1e1dc;
+  --joint: #cfcfc9;
+  --door: #d9d9d4;           /* the crypt door at the foot of the page */
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 18px 40px -26px rgba(22, 21, 26, 0.35);
+  --f-cut: 'Grenze Gotisch', 'Iowan Old Style', Georgia, serif;
+  --f-text: 'Alegreya', 'Iowan Old Style', Georgia, serif;
+  --f-tag: 'Alegreya SC', 'Alegreya', Georgia, serif;
   --f-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
-
-  --measure: 68ch;
-  --rail: 7.5rem;
-  --gut: clamp(20px, 5vw, 56px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --rail: 7.5rem;
+  --measure: 66ch;
   color-scheme: light;
 }
 
-/* Night catalogue: the same drawer, read under a lamp. Same hue family, the
-   stamp lifted so it still reads at AA on the dark ground. */
-:root[data-theme='dark'] {
-  --ground: #111116;
-  --card: #1b1b22;
-  --ink: #ececf1;
-  --ink-2: #b5b7c2;      /* 10:1 on ground */
-  --ink-3: #8f929d;      /* 6.1:1 on ground, 5.5:1 on card */
-  --rule: #2a2b34;
-  --rule-2: #3b3d48;
-  --stamp: #ab9bff;      /* 8.0:1 on ground */
-  --stamp-wash: #2b2552;
-  --front: #2a1c70;
-  --on-front: #ffffff;
-  --on-front-2: #d9d1ff;
-  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.4), 0 28px 56px -24px rgba(0, 0, 0, 0.8);
+/* night, the default (also without JS). Contrast holds at both extremes of
+   the room: label ink is 7.2:1 on the bare ground and 5.1:1 at the
+   brightest point of the lamp over the lightest stone, grain included. */
+:root[data-theme='dark'],
+:root:not([data-theme]) {
+  --ground: #0a090d;
+  --stone: #131218;
+  --ink: #ebe6db;            /* bone */
+  --ink-2: #b8b2a6;          /* 9.9:1 on ground */
+  --ink-3: #a19b90;          /* 7.2:1 on ground, 6.8:1 on stone */
+  --rule: #211f27;
+  --rule-2: #35323d;
+  --groove-lo: rgba(0, 0, 0, 0.85);
+  --groove-hi: rgba(255, 255, 255, 0.05);
+  --stamp: #b3a4ff;          /* witchlight, 9.1:1 on ground */
+  --stamp-wash: #221c40;
+  --block-a: #0e0d12;
+  --block-b: #0b0a0e;
+  --joint: #050407;
+  --door: #060508;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -28px rgba(0, 0, 0, 0.95);
+  --lamp: 217, 209, 255;
+  --lamp-dodge: 150, 145, 182; /* the lamp's tint as a dodge: lifts stone by up to ~2.5x */
   color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --ground: #111116; --card: #1b1b22; --ink: #ececf1; --ink-2: #b5b7c2; --ink-3: #8f929d;
-    --rule: #2a2b34; --rule-2: #3b3d48; --stamp: #ab9bff; --stamp-wash: #2b2552;
-    --front: #2a1c70; --on-front: #ffffff; --on-front-2: #d9d1ff;
-    --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.4), 0 28px 56px -24px rgba(0, 0, 0, 0.8);
-    color-scheme: dark;
-  }
-}
 
+/* ---------- the wall itself ------------------------------------------------ */
+
+/* Ashlar in running bond, drawn once as a tile and scrolled with the page,
+   so the vaults read as cut into it. The joints are a few levels darker
+   than the stone: almost nothing in the dark until the lamp reaches them. */
 html {
-  background: var(--ground);
+  background-color: var(--ground);
+  background-image: var(--ashlar);
+  background-size: 960px 240px;
   color: var(--ink);
   font-family: var(--f-text);
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 64px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+  scrollbar-color: var(--rule-2) var(--ground);
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+/* night joints and day joints; the tile is the same running bond */
+:root:not([data-theme='light']) {
+  --ashlar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='240'%3E%3Cpath d='M0 119.5H960M0 239.5H960' stroke='%2309080c' stroke-width='2'/%3E%3Cpath d='M239 0V119M479 0V119M719 0V119M959 0V119M119 120V239M359 120V239M599 120V239M839 120V239' stroke='%2309080c' stroke-width='2'/%3E%3Cg fill='%230c0b10'%3E%3Crect x='0' y='0' width='238' height='118'/%3E%3Crect x='480' y='0' width='238' height='118'/%3E%3Crect x='360' y='120' width='238' height='118'/%3E%3Crect x='840' y='120' width='118' height='118'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-theme='light'] {
+  --ashlar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='240'%3E%3Cpath d='M0 119.5H960M0 239.5H960' stroke='%23d8d8d3' stroke-width='1.5'/%3E%3Cpath d='M239 0V119M479 0V119M719 0V119M959 0V119M119 120V239M359 120V239M599 120V239M839 120V239' stroke='%23d8d8d3' stroke-width='1.5'/%3E%3Cg fill='%23e7e7e3'%3E%3Crect x='0' y='0' width='238' height='118'/%3E%3Crect x='480' y='0' width='238' height='118'/%3E%3Crect x='360' y='120' width='238' height='118'/%3E%3Crect x='840' y='120' width='118' height='118'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body {
-  font-size: 1.0625rem;
+  margin: 0;
+  font-size: 1.125rem;
   line-height: 1.6;
-  font-feature-settings: 'kern' 1;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'onum' 1;
 }
 
-::selection { background: var(--stamp-wash); color: var(--ink); }
+::selection { background: var(--stamp); color: var(--ground); }
+:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; border-radius: 2px; }
+* { caret-color: var(--stamp); }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--ground); }
+::-webkit-scrollbar-thumb { background: var(--rule-2); border: 3px solid var(--ground); border-radius: 6px; }
 
-a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--rule-2);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition: color 160ms var(--ease-out), text-decoration-color 160ms var(--ease-out);
-}
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--rule-2); transition: color 160ms var(--ease-out), text-decoration-color 160ms var(--ease-out); }
 a:hover { color: var(--stamp); text-decoration-color: currentColor; }
 
-:focus-visible {
-  outline: 2px solid var(--stamp);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+strong { font-weight: 700; }
 
-.wrap {
-  max-width: 64rem;
-  margin-inline: auto;
-  padding-inline: var(--gut);
-}
-
-.quiet { color: var(--ink-2); }
-.small { font-size: 0.875rem; }
-.mono { font-family: var(--f-mono); font-size: 0.8125rem; }
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
-
-.skip {
-  position: absolute; left: 12px; top: -48px; z-index: 10;
-  background: var(--ink); color: var(--card); padding: 8px 14px; text-decoration: none;
-}
+.wrap { width: min(100% - 2 * clamp(20px, 5vw, 56px), 66rem); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--stamp); color: var(--ground); padding: 8px 14px; border-radius: 3px; font-weight: 700; text-decoration: none; }
 .skip:focus { top: 12px; }
+.quiet { color: var(--ink-2); }
+.small { font-size: 0.9375rem; }
 
-/* ---------- masthead: a card filed onto the violet drawer front ---------- */
+/* an engraved line: a dark cut with a hairline of light under it */
+.groove, .record + .record, .fields > div + div {
+  border-top: 1px solid var(--groove-lo);
+  box-shadow: 0 1px 0 var(--groove-hi) inset;
+}
 
-.masthead {
-  position: relative;
-  background-color: var(--front);
-  /* the ruled lines of a catalogue drawer, barely there */
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0 31px,
-    rgba(255, 255, 255, 0.07) 31px 32px
-  );
-  color: var(--on-front);
-  overflow: hidden;
-}
-.mast-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 16px;
-}
-.mast-site { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--on-front-2); }
+/* ---------- masthead: the name cut into the wall, the armory window ------- */
+
+.masthead { position: relative; padding-bottom: clamp(36px, 6vw, 64px); }
+.mast-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.mast-site { font-family: var(--f-tag); font-size: 1rem; letter-spacing: 0.04em; color: var(--ink-2); }
+.mast-tools { display: flex; gap: 10px; }
+
 .masthead-grid {
   display: grid;
-  gap: 36px 56px;
-  padding-top: clamp(20px, 5vw, 56px);
-  padding-bottom: clamp(36px, 6vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 25rem);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+  padding-top: clamp(4px, 1.5vw, 14px);
 }
-@media (min-width: 60rem) {
-  .masthead-grid { grid-template-columns: minmax(0, 1fr) 15.5rem; align-items: end; }
-}
+.mast-text { display: grid; gap: 14px; align-content: start; }
 
-/* the card leans toward the pointer (CardTilt.tsx sets --rx/--ry). The
-   wrapper tilts so the card's own load animation keeps its transform. */
-.mast-tilt {
-  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%;
-  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 520ms var(--ease-out);
+.kind { font-family: var(--f-tag); font-size: 0.9375rem; letter-spacing: 0.03em; color: var(--ink-3); }
+
+/* the name, cut into the stone: lit from above, so each stroke has a dark
+   lower lip and a faint upper edge */
+.name {
+  font-family: var(--f-cut);
+  font-weight: 700;
+  font-size: clamp(3.25rem, 7.2vw, 5.375rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-feature-settings: 'kern' 1, 'liga' 1, 'dlig' 1;
 }
-.mast-tilt.is-tilting { transition: transform 120ms linear; }
-.mast-card-sheen {
+.name-word { display: block; }
+.role { font-family: var(--f-tag); font-size: 1.0625rem; letter-spacing: 0.04em; color: var(--ink-2); }
+.lede { font-size: clamp(1.1875rem, 1.9vw, 1.3125rem); line-height: 1.5; max-width: 34ch; text-wrap: pretty; }
+.interests { color: var(--ink-2); max-width: 40ch; }
+.interests span { font-family: var(--f-tag); letter-spacing: 0.03em; color: var(--ink-3); }
+
+.fields { display: grid; }
+.fields > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 14px; padding-block: 8px; }
+.fields dt { font-family: var(--f-tag); font-size: 0.9375rem; letter-spacing: 0.03em; color: var(--ink-3); padding-top: 0.12em; }
+.fields dd { overflow-wrap: anywhere; }
+.mast-fields { max-width: 34rem; }
+.mast-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.out { display: inline-flex; align-items: baseline; gap: 4px; }
+.out-mark { width: 0.6em; height: 0.6em; flex: none; opacity: 0.7; }
+
+/* the vault index: six vaults, two columns, blackletter initials */
+.index { margin-top: 8px; }
+.index-title { font-family: var(--f-tag); font-size: 0.9375rem; letter-spacing: 0.04em; color: var(--ink-3); padding-bottom: 8px; }
+.index ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; border-top: 1px solid var(--groove-lo); box-shadow: 0 1px 0 var(--groove-hi) inset; }
+.index li { border-bottom: 1px solid var(--groove-lo); box-shadow: 0 1px 0 var(--groove-hi); }
+.index a { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 9px 2px; text-decoration: none; }
+.index-letter { font-family: var(--f-cut); font-weight: 700; font-size: 1.375rem; line-height: 1; color: var(--stamp); }
+.index-label { font-size: 1.0625rem; }
+.index-count { font-family: var(--f-tag); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-3); }
+.index a:hover .index-label { color: var(--stamp); }
+
+/* ---------- the armory window ----------------------------------------------- */
+
+.armory { display: grid; gap: 12px; position: relative; }
+.armory-window { position: relative; aspect-ratio: 4 / 5; width: 100%; }
+.armory-defs { position: absolute; }
+.armory-glass {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(74, 47, 181, 0.07), transparent 60%);
-  opacity: 0;
-  transition: opacity 300ms var(--ease-out);
+  clip-path: url(#armory-arch);
+  background: #050407;
 }
-.is-tilting .mast-card-sheen { opacity: 1; }
-:root[data-theme='dark'] .mast-card-sheen { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(171, 155, 255, 0.1), transparent 60%); }
-
-.mast-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  background: var(--card);
-  color: var(--ink);
-  border-radius: 4px;
-  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px) clamp(36px, 5vw, 52px) clamp(18px, 3vw, 32px);
-  box-shadow: var(--shadow-card);
-}
-.mast-card-rail { display: flex; flex-direction: column; gap: 4px; padding-top: 0.55rem; }
-.callno-static { pointer-events: none; }
-.mast-card-hole {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
-  border-radius: 50%;
-  background: var(--front);
-  box-shadow: inset 0 1px 2px rgba(16, 8, 52, 0.45);
-}
-
-h1 {
-  font-size: clamp(2.5rem, 6.4vw, 4.5rem);
-  line-height: 1.02;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-.name-word { display: inline-block; margin-right: 0.24em; }
-.name-word:last-child { margin-right: 0; }
-.role {
-  margin-top: 10px;
-  font-size: 1rem;
-  color: var(--ink-2);
-}
-.lede {
-  margin-top: 18px;
-  max-width: 46ch;
-  font-size: clamp(1.1875rem, 2.1vw, 1.375rem);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-.interests { margin-top: 12px; max-width: 52ch; color: var(--ink-2); }
-.interests span { color: var(--ink-3); }
-.mast-fields { margin-top: 22px !important; }
-.mast-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-
-@media (max-width: 40rem) {
-  .mast-card { grid-template-columns: 1fr; }
-  .mast-card-rail { flex-direction: row; align-items: baseline; gap: 12px; padding-top: 0; margin-bottom: 10px; }
-}
-
-.out { white-space: nowrap; }
-.out-mark {
-  display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
-  margin-left: 0.22em;
-  vertical-align: 0.06em;
-  color: var(--ink-3);
-  transition: color 160ms var(--ease-out), transform 200ms var(--ease-out);
-}
-.out:hover .out-mark { color: var(--stamp); transform: translate(1px, -1px); }
-
-/* the drawer index, printed on the drawer front */
-.index-title {
+.armory-poster, .armory-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.armory-poster { object-fit: cover; }
+.armory-poster-day { display: none; }
+:root[data-theme='light'] .armory-poster-day { display: block; }
+:root[data-theme='light'] .armory-poster-night { display: none; }
+.armory-canvas { opacity: 0; transition: opacity 700ms var(--ease-out); }
+.armory-window.is-live .armory-canvas { opacity: 1; }
+.armory-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+/* the renderer's own readout: measurement, so the mono face */
+.armory-status { font-family: var(--f-mono); font-size: 0.75rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.armory-views { display: flex; flex-wrap: wrap; gap: 4px; }
+.armory-view {
   font-family: var(--f-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--on-front-2);
-  opacity: 0.85;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--rule-2);
+  border-radius: 3px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), scale 120ms var(--ease-out);
 }
-.index ol { display: grid; }
-@media (max-width: 59.99rem) {
-  .index ol { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); column-gap: 20px; }
-}
-.index li { border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
-.index a {
-  display: grid;
-  grid-template-columns: 1.75rem 1fr auto;
-  align-items: baseline;
-  gap: 6px;
-  padding: 10px 0;
-  color: var(--on-front);
-  text-decoration: none;
-  font-size: 0.9375rem;
-}
-.index-letter { font-family: var(--f-mono); font-weight: 600; color: var(--on-front-2); transition: transform 200ms var(--ease-out); }
-.index-label { transition: transform 200ms var(--ease-out); }
-.index-count { font-family: var(--f-mono); font-size: 0.75rem; color: var(--on-front-2); opacity: 0.8; font-variant-numeric: tabular-nums; }
-.index a:hover { color: var(--on-front); }
-.index a:hover .index-label,
-.index a:focus-visible .index-label { transform: translateX(6px); }
-.index a:focus-visible { outline-color: var(--on-front); }
-.masthead a:focus-visible { outline-color: var(--stamp); }
-.index a:focus-visible { outline-color: var(--on-front); }
+.armory-view:hover { color: var(--stamp); border-color: var(--stamp); }
+.armory-view:active { scale: 0.96; }
+.armory-view[aria-pressed='true'] { color: var(--ground); background: var(--stamp); border-color: var(--stamp); }
 
-/* ---------- drawer bar: sticky tabs once the masthead is gone ----------- */
+/* ---------- drawer bar: sticky vault tabs once the masthead is gone ------- */
 
 .drawerbar {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 20;
   background: var(--ground);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--groove-lo);
+  box-shadow: 0 1px 0 var(--groove-hi);
   transform: translateY(-100%);
   transition: transform 260ms var(--ease-out);
 }
 .drawerbar.is-shown { transform: none; }
-.drawerbar-inner { display: flex; align-items: center; gap: 20px; height: 48px; }
-.drawerbar-name { font-weight: 700; text-decoration: none; white-space: nowrap; font-size: 0.9375rem; }
+.drawerbar-inner { display: flex; align-items: center; gap: 20px; height: 50px; }
+.drawerbar-name { font-family: var(--f-cut); font-weight: 700; font-size: 1.25rem; text-decoration: none; white-space: nowrap; }
 .drawerbar ol { position: relative; display: flex; gap: 2px; margin-left: auto; height: 100%; }
 .drawerbar li { display: flex; }
-.drawerbar ol a {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  text-decoration: none;
-  font-size: 0.875rem;
-  color: var(--ink-2);
-  transition: color 160ms var(--ease-out);
-}
+.drawerbar ol a { display: flex; align-items: center; gap: 6px; padding: 0 10px; text-decoration: none; font-size: 1rem; color: var(--ink-2); }
 .drawerbar ol a:hover, .drawerbar ol a[aria-current] { color: var(--ink); }
-.db-letter { font-family: var(--f-mono); font-weight: 600; color: var(--stamp); }
-.drawerbar-marker {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 1px;
-  height: 2px;
-  background: var(--stamp);
-  transform-origin: left;
-  transition: transform 320ms var(--ease-out), opacity 200ms;
-}
+.db-letter { font-family: var(--f-cut); font-weight: 700; font-size: 1.125rem; color: var(--stamp); }
+.drawerbar-marker { position: absolute; left: 0; bottom: -1px; width: 1px; height: 2px; background: var(--stamp); transform-origin: left; transition: transform 320ms var(--ease-out), opacity 200ms; }
+.drawerbar-progress { position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--stamp); opacity: 0.55; transform-origin: left; transform: scaleX(0); }
+.drawerbar .theme-toggle, .drawerbar .sound-toggle { width: 32px; height: 32px; flex: none; }
 @media (max-width: 52rem) {
   .db-label { display: none; }
   .drawerbar ol a { padding: 0 9px; }
@@ -321,265 +250,103 @@ h1 {
   .drawerbar ol { margin-left: 0; width: 100%; justify-content: space-between; }
 }
 
-/* ---------- drawers and records ----------------------------------------- */
+/* ---------- vaults and relics ------------------------------------------------ */
 
-main { padding-bottom: 72px; }
-
-.drawer { padding-top: clamp(48px, 8vw, 80px); }
+main { padding-bottom: 80px; }
+.drawer { padding-top: clamp(56px, 9vw, 96px); }
 .drawer-head {
   display: grid;
   grid-template-columns: var(--rail) 1fr;
-  align-items: baseline;
-  position: relative;
+  align-items: end;
   padding-bottom: 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--groove-lo);
+  box-shadow: 0 1px 0 var(--groove-hi);
 }
-.drawer-head::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 2px;
-  background: var(--stamp);
-  transform-origin: left;
-}
-.drawer-letter {
-  font-family: var(--f-mono);
-  font-weight: 600;
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--stamp);
-}
-h2 {
-  font-size: 1.5rem;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.012em;
-}
+/* the vault's initial: a blackletter capital in witchlight */
+.drawer-letter { font-family: var(--f-cut); font-weight: 700; font-size: clamp(3rem, 6vw, 4.25rem); line-height: 0.8; color: var(--stamp); }
+.drawer-head h2 { font-family: var(--f-cut); font-weight: 600; font-size: clamp(1.75rem, 3.4vw, 2.375rem); line-height: 1; letter-spacing: 0; text-wrap: balance; }
 
-.record {
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
-  padding-block: 26px 28px;
-  border-bottom: 1px solid var(--rule);
-  scroll-margin-top: 64px;
+.record { position: relative; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); padding-block: 24px; scroll-margin-top: 64px; }
+.rail { display: grid; gap: 6px; align-content: start; justify-items: start; }
+.rail .callno { /* the relic tag */
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-tag); font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.06em; font-variant-numeric: lining-nums tabular-nums;
+  color: var(--stamp); text-decoration: none;
+  border: 1px solid var(--rule-2); border-radius: 2px 9px 9px 2px; padding: 1px 11px 1px 8px; background: var(--ground);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
-/* hover: the card is pulled forward in the drawer. The record stays still;
-   a background layer carries the change. */
-.record::before {
+.rail .callno::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--groove-lo); box-shadow: 0 0 0 1px var(--rule-2) inset, 0 1px 0 var(--groove-hi); }
+.rail .callno:hover { border-color: var(--stamp); background: var(--stamp-wash); color: var(--stamp); }
+.body { display: grid; gap: 10px; max-width: var(--measure); }
+.body h3 { font-family: var(--f-text); font-weight: 700; font-size: 1.375rem; line-height: 1.25; text-wrap: balance; }
+.body h3 .org { font-weight: 500; color: var(--ink-2); }
+.byline { color: var(--ink-2); }
+.lines { display: grid; gap: 6px; }
+.lines li { position: relative; padding-left: 20px; }
+.lines li::before { content: ''; position: absolute; left: 2px; top: 0.72em; width: 7px; height: 7px; rotate: 45deg; border: 1px solid var(--stamp); }
+.xref { font-family: var(--f-tag); font-weight: 700; letter-spacing: 0.05em; color: var(--stamp); text-decoration: none; }
+.xref:hover { text-decoration: underline; }
+.record .fields { margin-top: 4px; }
+
+/* a relic you came to by its call number is lit for a moment */
+.record:target::after {
   content: '';
   position: absolute;
-  inset: 0 calc(var(--gut) * -0.5);
+  inset: 6px -14px;
   z-index: -1;
-  background: var(--card);
   border-radius: 4px;
+  background: var(--stamp-wash);
   opacity: 0;
-  transform: scaleY(0.96);
-  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
 }
-.record:hover::before { opacity: 1; transform: none; }
-.record:hover .callno { border-color: var(--stamp-wash); background: var(--stamp-wash); }
-main { position: relative; z-index: 0; }
-.rail {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-right: 16px;
-}
-.callno {
-  align-self: flex-start;
-  font-family: var(--f-mono);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  color: var(--stamp);
-  text-decoration: none;
-  padding: 1px 6px;
-  margin-left: -6px;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  font-variant-numeric: tabular-nums;
-  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
-}
-.callno:hover { border-color: var(--stamp); color: var(--stamp); }
-.kind {
-  font-family: var(--f-mono);
-  font-size: 0.75rem;
-  color: var(--ink-3);
-  letter-spacing: 0.02em;
+.motion .record:target::after { animation: lit 2200ms var(--ease-out); }
+@keyframes lit { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (max-width: 44rem) {
+  .record, .drawer-head { grid-template-columns: 1fr; }
+  .rail { grid-auto-flow: column; justify-content: start; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .drawer-head { gap: 10px; }
+  .fields > div { grid-template-columns: 1fr; gap: 0; }
 }
 
-/* a linked record is stamped: the call number lands like ink on a card */
-.record:target .callno {
-  background: var(--stamp);
-  color: var(--card);
-  animation: stamp 520ms var(--ease-out) both;
-}
-@keyframes stamp {
-  0% { transform: scale(1.35) rotate(-6deg); filter: blur(2px); opacity: 0.2; }
-  60% { transform: scale(0.97) rotate(0.5deg); filter: blur(0); opacity: 1; }
-  100% { transform: none; }
-}
-
-/* ---------- motion (html.motion = JS on, no reduced-motion preference) ---- */
-
-/* focal moment: the masthead card is filed. It drops into the drawer, the
-   name settles word by word, then its call number is stamped. */
-.motion .mast-card { animation: file-in 760ms var(--ease-out) both; }
-.motion .name-word { animation: settle 520ms var(--ease-out) both; animation-delay: calc(140ms + var(--i) * 90ms); }
-.motion .callno-static { animation: stamp 520ms var(--ease-out) 620ms both; }
-.motion .index li { animation: settle 480ms var(--ease-out) both; animation-delay: calc(360ms + var(--i) * 60ms); }
-@keyframes file-in {
-  0% { opacity: 0; transform: translateY(-28px) rotate(-1.6deg); }
-  70% { opacity: 1; transform: translateY(2px) rotate(0.2deg); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes settle {
-  0% { opacity: 0; transform: translateY(10px); filter: blur(4px); }
-  100% { opacity: 1; transform: none; filter: blur(0); }
-}
-
-/* as each record scrolls in, its call number inks in (quieter than the stamp,
-   which stays reserved for K.1 and a linked record) and its drawer's rule is
-   drawn. Body text is never hidden; the wait only starts once Motion.tsx has
-   attached its observer (html.motion-io). */
-.motion-io .rail:not(.in) .callno { opacity: 0; }
-.motion-io .rail.in:not(.was-visible) .callno { animation: ink-in 320ms var(--ease-out) var(--ink-delay, 0ms) both; }
-@keyframes ink-in {
-  0% { opacity: 0; transform: scale(0.94); filter: blur(2px); }
-  100% { opacity: 1; transform: none; filter: blur(0); }
-}
-.motion-io .drawer-head:not(.in)::after { transform: scaleX(0); }
-.motion-io .drawer-head::after { transition: transform 700ms var(--ease-out); }
-.motion-io .drawer-head:not(.in) .drawer-letter { opacity: 0; transform: translateY(6px); }
-.motion-io .drawer-head .drawer-letter { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); display: inline-block; }
-.motion-io .was-visible::after, .motion-io .was-visible .drawer-letter { transition: none; }
-/* a linked record always gets the full stamp, even if its call number has
-   already inked in: switching the animation name replays it */
-.motion-io .record:target .rail .callno { animation: stamp 520ms var(--ease-out) both; }
-
-@media (prefers-reduced-motion: reduce) {
-  .record:target .callno { animation: none; }
-  .record::before, .drawerbar, .drawerbar-marker { transition: none; }
-}
-
-.body { max-width: var(--measure); }
-.body > * + * { margin-top: 10px; }
-h3 {
-  font-size: 1.25rem;
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: -0.008em;
-  text-wrap: balance;
-}
-.org { font-weight: 400; }
-.body p { text-wrap: pretty; }
-.byline { color: var(--ink-2); font-size: 0.9375rem; }
-.byline strong { color: var(--ink); font-weight: 700; }
-
-.lines { display: grid; gap: 8px; }
-.lines li { position: relative; padding-left: 18px; }
-.lines li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 0.78em;
-  width: 7px;
-  height: 1px;
-  background: var(--ink-3);
-}
-
-.fields {
-  margin-top: 16px !important;
-  display: grid;
-  border-top: 1px dashed var(--rule-2);
-  padding-top: 10px;
-  gap: 4px;
-  font-size: 0.9375rem;
-}
-.fields > div { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 12px; }
-.fields dt {
-  font-family: var(--f-mono);
-  font-size: 0.75rem;
-  line-height: 1.6rem;
-  color: var(--ink-3);
-  letter-spacing: 0.02em;
-}
-.fields dd { color: var(--ink-2); overflow-wrap: anywhere; }
-.xref {
-  font-family: var(--f-mono);
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: var(--stamp);
-  text-decoration-color: var(--stamp-wash);
-}
-
-@media (max-width: 40rem) {
-  :root { --rail: 0; }
-  .drawer-head { grid-template-columns: 2.25rem 1fr; }
-  .record { grid-template-columns: 1fr; gap: 8px; }
-  .rail { flex-direction: row; align-items: baseline; gap: 12px; padding-right: 0; }
-}
-
-/* ---------- reference desk ---------------------------------------------- */
+/* ---------- reference desk: a stone slab ------------------------------------ */
 
 .desk {
-  background: var(--card);
+  background: var(--stone);
   border: 1px solid var(--rule-2);
   border-radius: 4px;
   padding: clamp(18px, 3vw, 28px);
-  box-shadow: 0 1px 2px rgba(23, 24, 28, 0.04), 0 8px 24px -12px rgba(23, 24, 28, 0.12);
+  box-shadow: var(--shadow);
 }
 .desk > * + * { margin-top: 12px; }
 .desk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px !important; }
-.desk-actions .quiet { font-size: 0.875rem; }
-
+.desk-actions .quiet { font-size: 0.9375rem; }
 .btn {
   font: inherit;
   font-weight: 700;
-  font-size: 0.9375rem;
-  background: var(--ink);
-  color: var(--card);
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  padding: 10px 18px;
-  cursor: pointer;
-  transition: background 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
-}
-.btn:hover { background: var(--stamp); border-color: var(--stamp); }
-.btn:active { transform: scale(0.96); }
-.btn:disabled { background: var(--rule-2); border-color: var(--rule-2); color: var(--ink-2); cursor: default; transform: none; }
-.btn-quiet { background: var(--card); color: var(--ink); border-color: var(--rule-2); }
-.btn-quiet:hover { background: var(--stamp-wash); border-color: var(--stamp); color: var(--ink); }
-
-.meter {
-  height: 6px;
-  background: var(--ground);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.meter span {
-  display: block;
-  height: 100%;
+  font-size: 1rem;
   background: var(--stamp);
-  transform-origin: left;
-  transition: transform 300ms var(--ease-out);
+  color: var(--ground);
+  border: 1px solid var(--stamp);
+  border-radius: 3px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), scale 120ms var(--ease-out);
 }
-.desk-loading .quiet { font-size: 0.875rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.detail summary { cursor: pointer; font-size: 0.875rem; color: var(--ink-2); }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.btn:active { scale: 0.96; }
+.btn:disabled { background: var(--rule-2); border-color: var(--rule-2); color: var(--ink-2); cursor: default; scale: 1; }
+.btn-quiet { background: transparent; color: var(--ink); border-color: var(--rule-2); }
+.btn-quiet:hover { background: var(--stamp-wash); border-color: var(--stamp); color: var(--ink); }
+.meter { height: 6px; background: var(--ground); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--stamp); transform-origin: left; transition: transform 300ms var(--ease-out); }
+.desk-loading .quiet { font-size: 0.9375rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.detail summary { cursor: pointer; font-size: 0.9375rem; color: var(--ink-2); }
 .detail summary:hover { color: var(--stamp); }
 .detail p { margin-top: 6px; overflow-wrap: anywhere; }
-
-.log {
-  display: grid;
-  gap: 14px;
-  max-height: 26rem;
-  overflow-y: auto;
-  padding: 4px 2px 4px 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule-2) transparent;
-}
+.log { display: grid; gap: 14px; max-height: 26rem; overflow-y: auto; padding: 4px 2px 4px 0; scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent; }
 .msg { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; }
-.who { font-family: var(--f-mono); font-size: 0.75rem; line-height: 1.7rem; color: var(--ink-3); }
+.who { font-family: var(--f-tag); font-size: 0.9375rem; letter-spacing: 0.03em; line-height: 1.8rem; color: var(--ink-3); }
 .msg-assistant .who { color: var(--stamp); }
 .msg p { white-space: pre-wrap; }
 .motion .msg { animation: settle 280ms var(--ease-out) both; }
@@ -588,147 +355,161 @@ h3 {
 .dots i:nth-child(2) { animation-delay: 150ms; }
 .dots i:nth-child(3) { animation-delay: 300ms; }
 @keyframes dot { 0%, 100% { opacity: 0.25; transform: none; } 40% { opacity: 1; transform: translateY(-2px); } }
-@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: 0.6; } }
-@media (max-width: 40rem) {
-  .msg { grid-template-columns: 1fr; gap: 0; }
-}
-
+@media (max-width: 40rem) { .msg { grid-template-columns: 1fr; gap: 0; } }
 .suggest { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  font: inherit;
-  font-size: 0.875rem;
-  background: var(--ground);
-  color: var(--ink);
-  border: 1px solid var(--rule-2);
-  border-radius: 999px;
-  padding: 5px 12px;
-  cursor: pointer;
-  transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out);
-}
+.chip { font: inherit; font-size: 0.9375rem; background: var(--ground); color: var(--ink); border: 1px solid var(--rule-2); border-radius: 999px; padding: 4px 13px; cursor: pointer; transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); }
 .chip:hover { border-color: var(--stamp); background: var(--stamp-wash); }
 .chip:disabled { opacity: 0.55; cursor: default; }
-
 .ask { display: flex; gap: 10px; align-items: flex-end; }
-.ask textarea {
-  flex: 1;
-  font: inherit;
-  font-size: 1rem;
-  resize: none;
-  background: var(--card);
-  color: var(--ink);
-  border: 1px solid var(--rule-2);
-  border-radius: 3px;
-  padding: 9px 12px;
-  caret-color: var(--stamp);
-  transition: border-color 160ms var(--ease-out);
-}
+.ask textarea { flex: 1; font: inherit; font-size: 1.0625rem; resize: none; background: var(--ground); color: var(--ink); border: 1px solid var(--rule-2); border-radius: 3px; padding: 8px 12px; transition: border-color 160ms var(--ease-out); }
 .ask textarea::placeholder { color: var(--ink-3); }
 .ask textarea:focus { border-color: var(--stamp); outline: none; box-shadow: 0 0 0 3px var(--stamp-wash); }
 
+/* ---------- the crypt door: the foot of the page ---------------------------- */
 
-/* ---------- theme toggle: sun and moon cross-fade ----------------------- */
+.colophon { position: relative; background: var(--door); border-top: 1px solid var(--groove-lo); box-shadow: 0 1px 0 var(--groove-hi) inset; overflow: hidden; }
+.colophon-grid { position: relative; display: grid; gap: 18px; padding-block: clamp(56px, 9vw, 104px); }
+.colophon-arch { position: absolute; right: clamp(16px, 7vw, 140px); bottom: 0; width: min(46vw, 420px); height: auto; aspect-ratio: 4 / 5; fill: none; stroke: var(--rule-2); stroke-width: 1px; opacity: 0.8; pointer-events: none; }
+.colophon-big { font-family: var(--f-cut); font-weight: 600; font-size: clamp(1.875rem, 4.6vw, 3.25rem); line-height: 1.05; max-width: 20ch; text-wrap: balance; }
+.colophon-big a { font-family: var(--f-text); font-weight: 700; font-size: 0.78em; text-decoration: none; color: var(--stamp); background: linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat, linear-gradient(var(--rule-2), var(--rule-2)) 0 100% / 100% 1px no-repeat; padding-bottom: 4px; transition: background-size 420ms var(--ease-out); overflow-wrap: anywhere; }
+.colophon-big a:hover, .colophon-big a:focus-visible { background-size: 100% 2px, 100% 1px; }
+.colophon-links { display: flex; gap: 8px 22px; flex-wrap: wrap; }
+.colophon-note { max-width: 52ch; color: var(--ink-2); font-size: 1rem; }
+.colophon-end { font-family: var(--f-tag); letter-spacing: 0.04em; color: var(--ink-3); font-size: 0.9375rem; }
 
-.theme-toggle {
+/* ---------- motion ------------------------------------------------------------ */
+
+/* load: the name settles out of the dark, the index after it */
+.motion .name-word { animation: settle 900ms var(--ease-out) both; animation-delay: calc(140ms + var(--i, 0) * 110ms); }
+.motion .index li { animation: settle 520ms var(--ease-out) both; animation-delay: calc(420ms + var(--i, 0) * 55ms); }
+.motion .armory { animation: unveil 1100ms var(--ease-out) both; animation-delay: 160ms; }
+@keyframes settle { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes unveil { from { opacity: 0; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+/* scroll-in: relic tags and vault heads ink in once the observer runs */
+.motion-io .record .rail:not(.in) .callno, .motion-io .drawer-head:not(.in) .drawer-letter { opacity: 0; }
+.motion-io .record .rail.in:not(.was-visible) .callno,
+.motion-io .drawer-head.in:not(.was-visible) .drawer-letter { animation: ink-in 520ms var(--ease-out) both; animation-delay: var(--ink-delay, 0ms); }
+@keyframes ink-in { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dots i { animation: none; opacity: 0.6; }
+  .drawerbar, .drawerbar-marker, .armory-canvas, .tt-icon, .colophon-big a { transition: none; }
+}
+
+/* ---------- the room: lamp, air, and whatever watches ----------------------- */
+
+/* Everything in the room sits at z-index -1, under every surface and every
+   word, so the lamp lights the stone and never dims the type. Room.tsx moves
+   the lamp and eyes; without JS the lamp simply hangs over the top of the
+   page. Hidden entirely in daylight. */
+.room { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; display: none; }
+:root:not([data-theme='light']) .room { display: block; }
+.lamp {
+  /* On the page's root layer, not in .room, so its blend reaches the stone
+     drawn on the canvas behind everything. color-dodge brightens each pixel
+     in proportion to its own value: lit stone opens up, the dark joints stay
+     dark, so the masonry appears where the light falls and fades outside it.
+     Drawn small and scaled up (Room.tsx sets the scale): a 256px texture is
+     far cheaper to composite every frame than a screen-sized one. */
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+  width: 256px;
+  height: 256px;
+  border-radius: 50%;
+  mix-blend-mode: color-dodge;
+  /* a torch, not a glow: a held core, a firm shoulder, a short fall-off */
+  background: radial-gradient(closest-side, rgba(var(--lamp-dodge), 0.6), rgba(var(--lamp-dodge), 0.5) 22%, rgba(var(--lamp-dodge), 0.3) 42%, rgba(var(--lamp-dodge), 0.11) 62%, rgba(var(--lamp-dodge), 0.03) 80%, rgba(var(--lamp-dodge), 0));
+  /* scale lives inside transform, after the translate: the separate scale
+     property would apply after transform and multiply the position too */
+  transform: translate3d(calc(50vw - 128px), calc(30vh - 128px), 0) scale(3.8);
+  will-change: transform, opacity;
+}
+:root:not([data-theme='light']) .lamp { display: block; }
+/* the air of the crypt over the lamp: still grain (it also dithers the lamp
+   so it never bands) and the dark closing in at the screen's edges */
+.air {
+  position: absolute;
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px,
+    radial-gradient(ellipse 75% 70% at 50% 42%, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+}
+/* something in the stacks: two pale slits in the margin, only in the dark,
+   only on wide screens, gone the moment the light reaches them */
+.eyes { position: absolute; left: 0; top: 0; display: flex; gap: 11px; opacity: 0; will-change: transform, opacity; }
+.eyes i { display: block; width: 7px; height: 3px; border-radius: 50%; background: rgb(var(--lamp)); rotate: 14deg; }
+.eyes i + i { rotate: -14deg; }
+
+/* a relic you scrolled past comes back with its tag knocked askew and
+   straightens while you look at it (Motion.tsx); night only. Ease-in-out,
+   not the house ease-out, whose fast start reads as a snap */
+.motion-io .rail { transition: transform 1200ms cubic-bezier(0.45, 0, 0.25, 1); }
+:root:not([data-theme='light']).motion-io .rail.askew { transform: translate3d(var(--ax, 0), var(--ay, 0), 0) rotate(var(--ar, 0deg)); transition: none; }
+
+/* ---------- switches: the light, and the crypt's sound ---------------------- */
+
+.theme-toggle, .sound-toggle {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
   border: 1px solid var(--rule-2);
-  background: var(--card);
+  background: var(--ground);
   color: var(--ink);
   cursor: pointer;
   transition-property: background-color, border-color, color, scale;
   transition-duration: 180ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
-.theme-toggle:hover, .theme-toggle[data-held] { border-color: var(--stamp); color: var(--stamp); }
-.theme-toggle:active { scale: 0.96; }
-.theme-toggle.on-front {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: var(--on-front);
-}
-.theme-toggle.on-front:hover, .theme-toggle.on-front[data-held] { background: rgba(255, 255, 255, 0.18); border-color: var(--on-front); color: var(--on-front); }
-.theme-toggle.on-front:focus-visible { outline-color: var(--on-front); }
-.tt-icon {
-  grid-area: 1 / 1;
-  width: 18px;
-  height: 18px;
-  transition-property: opacity, transform, filter;
-  /* incoming: ink appears fast, the shape settles over 260ms */
-  transition-duration: 90ms, 260ms, 180ms;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
-}
-/* show the theme you will switch to */
+.theme-toggle:hover, .theme-toggle[data-held], .sound-toggle:hover { border-color: var(--stamp); color: var(--stamp); }
+.theme-toggle:active, .sound-toggle:active { scale: 0.96; }
+.sound-toggle[aria-pressed='true'] { color: var(--stamp); border-color: var(--stamp); background: var(--stamp-wash); }
+.sound-toggle svg { width: 18px; height: 18px; }
+.sound-toggle .sw { transition: opacity 180ms var(--ease-out); }
+.sound-toggle[aria-pressed='false'] .sw { opacity: 0; }
+.sound-toggle[aria-pressed='true'] .sx { opacity: 0; }
+.tt-icon { grid-area: 1 / 1; width: 18px; height: 18px; transition-property: opacity, transform, filter; transition-duration: 90ms, 260ms, 180ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+/* show the state you will switch to */
 .tt-moon { opacity: 1; transform: none; filter: blur(0); }
 .tt-sun { opacity: 0; transform: scale(0.7) rotate(-30deg); filter: blur(1px); transition-duration: 140ms; }
 .theme-toggle[data-dark] .tt-moon { opacity: 0; transform: scale(0.7) rotate(30deg); filter: blur(1px); transition-duration: 140ms; }
 .theme-toggle[data-dark] .tt-sun { opacity: 1; transform: none; filter: blur(0); transition-duration: 90ms, 260ms, 180ms; }
 /* while the theme swaps, colours change at once; only the icons animate */
-.theme-swap *:not(.tt-icon),
-.theme-swap *:not(.tt-icon)::before,
-.theme-swap *:not(.tt-icon)::after { transition: none !important; }
-.drawerbar .theme-toggle { width: 32px; height: 32px; flex: none; }
+.theme-swap *:not(.tt-icon), .theme-swap *:not(.tt-icon)::before, .theme-swap *:not(.tt-icon)::after { transition: none !important; }
 
-/* the new theme spreads out from the toggle */
-::view-transition-old(root),
-::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) {
-  animation: theme-reveal 620ms var(--ease-out);
-}
+/* the light spreads out from the switch */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-reveal 620ms var(--ease-out); }
 @keyframes theme-reveal {
   from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0)); }
   to { clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 50%) var(--vt-y, 0)); }
 }
+/* lights out: the dark does not spread, it arrives with a failing bulb.
+   One fall into the dark, then the last of the light stutters through it
+   twice, never back above a quarter: one large change, not a strobe */
+:root[data-vt='off']::view-transition-new(root) { animation: lights-out 560ms linear; }
+@keyframes lights-out { 0% { opacity: 0; } 16% { opacity: 1; } 30% { opacity: 0.78; } 40% { opacity: 1; } 56% { opacity: 0.86; } 70% { opacity: 1; } 100% { opacity: 1; } }
 
-/* reading progress along the top of the drawer bar */
-.drawerbar-progress {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: var(--stamp);
-  opacity: 0.55;
-  transform-origin: left;
-  transform: scaleX(0);
-}
+/* ---------- small screens ------------------------------------------------------ */
 
-/* the closing address underlines itself from the left on hover */
-.colophon-big a {
-  text-decoration: none;
-  background:
-    linear-gradient(currentColor, currentColor) 0 100% / 0% 3px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) 0 100% / 100% 2px no-repeat;
-  padding-bottom: 4px;
-  transition: background-size 420ms var(--ease-out);
+@media (max-width: 52rem) {
+  /* one column: the window follows the lede, so the armory is still in the
+     first screen; the details and the index come after it */
+  .masthead-grid { grid-template-columns: 1fr; gap: 16px; }
+  .mast-text { display: contents; }
+  .name { order: 2; }
+  .role { order: 3; }
+  .lede { order: 4; }
+  .armory { order: 5; max-width: 30rem; width: 100%; justify-self: center; margin-block: 10px 6px; }
+  .interests { order: 6; }
+  .mast-fields { order: 7; }
+  .index { order: 8; }
+  .index ol { grid-template-columns: 1fr; }
 }
-.colophon-big a:hover, .colophon-big a:focus-visible { background-size: 100% 3px, 100% 2px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .mast-tilt, .tt-icon, .colophon-big a { transition: none; }
-}
-
-/* ---------- colophon: the drawer front again, closing the catalogue ---- */
-
-.colophon {
-  background-color: var(--front);
-  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(255, 255, 255, 0.07) 31px 32px);
-  color: var(--on-front);
-}
-.colophon-grid { display: grid; gap: 14px; padding-block: clamp(48px, 8vw, 88px); }
-.colophon-kicker { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--on-front-2); }
-.colophon-big {
-  font-size: clamp(1.75rem, 4.4vw, 3rem);
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  max-width: 22ch;
-  text-wrap: balance;
-}
-.colophon a { color: var(--on-front); text-decoration-color: rgba(255, 255, 255, 0.45); overflow-wrap: anywhere; }
-.colophon a:hover { color: var(--on-front); text-decoration-color: var(--on-front); }
-.colophon a:focus-visible { outline-color: var(--on-front); }
-.colophon .out-mark { color: var(--on-front-2); }
-.colophon .out:hover .out-mark { color: var(--on-front); }
-.colophon-links { display: flex; gap: 22px; font-size: 1.0625rem; }
-.colophon-note { margin-top: 18px; font-size: 0.875rem; color: var(--on-front-2); max-width: 60ch; }

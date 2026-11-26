@@ -1,23 +1,40 @@
-<!DOCTYPE html>
-<!-- Source of public/og.png (1200x630). Re-render: python3 scripts/og.py -->
-<html><head><meta charset="utf-8"><style>
-@font-face{font-family:A;font-weight:400;src:url(../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2)}
-@font-face{font-family:A;font-weight:700;src:url(../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2)}
-@font-face{font-family:M;font-weight:600;src:url(../node_modules/@fontsource/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-600-normal.woff2)}
-@font-face{font-family:M;font-weight:400;src:url(../node_modules/@fontsource/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-400-normal.woff2)}
-*{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#f7f7f9;font-family:A;color:#17181c;padding:64px 80px;display:flex;flex-direction:column}
-.card{background:#fff;border:1px solid #c3c5ce;border-radius:6px;flex:1;padding:56px 64px;display:grid;grid-template-columns:150px 1fr;position:relative;box-shadow:0 12px 32px -16px rgba(23,24,28,.18)}
-.rail{font-family:M;font-weight:600;color:#4a2fb5;font-size:30px}
-.rail small{display:block;font-weight:400;font-size:18px;color:#6b6e78;margin-top:8px}
-h1{font-size:76px;line-height:1;letter-spacing:-.025em}
-.rule{height:3px;background:#4a2fb5;margin:26px 0 22px;width:100%}
-p{font-size:29px;line-height:1.4;max-width:820px}
-.f{margin-top:22px;font-family:M;font-size:19px;color:#6b6e78;display:flex;gap:36px}
-.hole{position:absolute;left:50%;bottom:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#f7f7f9;border:1px solid #c3c5ce}
-</style></head><body><div class="card">
-<div class="rail">K.1<small>Engineer</small></div>
-<div><h1>Kirtan Kunwar</h1><div class="rule"></div>
-<p>Software engineer in Kathmandu. C++ engines and renderers, a rendering paper, and identity systems for a national health platform.</p>
-<div class="f"><span>github.com/kiyotone</span><span>Graphics · Systems · Work</span></div></div>
-<div class="hole"></div></div></body></html>
+<!doctype html>
+<!-- The share card (public/og.png, 1200x630), in the crypt world: night
+     ashlar, the name in Grenze Gotisch, and the armory still from the site's
+     own raytracer in its pointed arch. Render with scripts/og.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Grenze Gotisch'; font-weight: 700; src: url('../node_modules/@fontsource/grenze-gotisch/files/grenze-gotisch-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Alegreya'; font-weight: 400; src: url('../node_modules/@fontsource/alegreya/files/alegreya-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Alegreya SC'; font-weight: 400; src: url('../node_modules/@fontsource/alegreya-sc/files/alegreya-sc-latin-400-normal.woff2') format('woff2'); }
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    background-color: #0a090d;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='240'%3E%3Cpath d='M0 119.5H960M0 239.5H960' stroke='%23040305' stroke-width='2'/%3E%3Cpath d='M239 0V119M479 0V119M719 0V119M959 0V119M119 120V239M359 120V239M599 120V239M839 120V239' stroke='%23040305' stroke-width='2'/%3E%3Cg fill='%230c0b10'%3E%3Crect x='0' y='0' width='238' height='118'/%3E%3Crect x='480' y='0' width='238' height='118'/%3E%3Crect x='360' y='120' width='238' height='118'/%3E%3Crect x='840' y='120' width='118' height='118'/%3E%3C/g%3E%3C/svg%3E");
+    color: #ebe6db; font-family: 'Alegreya', Georgia, serif;
+  }
+  .glow { position: absolute; left: 650px; top: -170px; width: 760px; height: 760px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(150,145,182,0.55), rgba(150,145,182,0.3) 40%, rgba(150,145,182,0.08) 70%, transparent); mix-blend-mode: color-dodge; }
+  .text { position: absolute; left: 80px; top: 70px; width: 600px; }
+  h1 { font-family: 'Grenze Gotisch', serif; font-weight: 700; font-size: 124px; line-height: 0.9; margin: 0; }
+  .role { font-family: 'Alegreya SC', serif; font-size: 28px; letter-spacing: 0.04em; color: #b8b2a6; margin: 24px 0 0; }
+  .lede { font-size: 28px; line-height: 1.36; margin: 16px 0 0; max-width: 21em; }
+  .site { position: absolute; left: 80px; bottom: 40px; font-family: 'Alegreya SC', serif; font-size: 24px; letter-spacing: 0.05em; color: #b3a4ff; }
+  .window { position: absolute; right: 80px; top: 54px; width: 418px; height: 522px; clip-path: path('M0 522 L0 361.6 A418 418 0 0 1 209 0 A418 418 0 0 1 418 361.6 L418 522 Z'); background: #050407; }
+  .window img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="text">
+    <h1>Kirtan<br />Kunwar</h1>
+    <p class="role">Software engineer, Kathmandu</p>
+    <p class="lede">Engines and renderers in C++, a paper on neural super-resolution for rendering, and sign-in for a national health platform.</p>
+  </div>
+  <p class="site">kirtankunwar.com.np</p>
+  <div class="window"><img src="../public/armory/poster-night.svg" alt="" /></div>
+</body>
+</html>

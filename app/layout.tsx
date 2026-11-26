@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource/atkinson-hyperlegible-next/400.css';
-import '@fontsource/atkinson-hyperlegible-next/400-italic.css';
-import '@fontsource/atkinson-hyperlegible-next/700.css';
+import '@fontsource/grenze-gotisch/latin-600.css';
+import '@fontsource/grenze-gotisch/latin-700.css';
+import '@fontsource/alegreya/latin-400.css';
+import '@fontsource/alegreya/latin-400-italic.css';
+import '@fontsource/alegreya/latin-500.css';
+import '@fontsource/alegreya/latin-700.css';
+import '@fontsource/alegreya-sc/latin-400.css';
+import '@fontsource/alegreya-sc/latin-700.css';
 import '@fontsource/atkinson-hyperlegible-mono/400.css';
-import '@fontsource/atkinson-hyperlegible-mono/600.css';
 import './globals.css';
 
 /* Public origin, used only to make the Open Graph image URL absolute. */
@@ -37,10 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#4a2fb5' },
-    { media: '(prefers-color-scheme: dark)', color: '#2a1c70' },
-  ],
+  themeColor: '#0a090d',
   colorScheme: 'light dark',
 };
 
@@ -48,11 +49,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" id="top" suppressHydrationWarning>
       <head>
-        {/* Before first paint: restore the saved theme (else follow the system), and opt in to motion only with JS and no reduced-motion preference. */}
+        {/* Before first paint: restore the saved theme (else night in the crypt), and opt in to motion only with JS and no reduced-motion preference. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(d){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t;else d.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')})(document.documentElement)",
+              "(function(d){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t;else d.dataset.theme='dark'}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')})(document.documentElement)",
           }}
         />
       </head>

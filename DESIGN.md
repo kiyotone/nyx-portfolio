@@ -1,289 +1,326 @@
 ---
 name: Kirtan Kunwar
-description: A portfolio kept as a set of catalogue records, each with a call number in the margin.
+description: A crypt archive. The work is kept as relics in a stone reliquary and read by a witchlight lantern the visitor carries.
 colors:
-  stamp-violet: "#4a2fb5"
-  stamp-wash: "#ebe6fb"
-  index-ink: "#17181c"
-  quiet-ink: "#4c4f58"
-  label-ink: "#6b6e78"
-  cool-ground: "#f7f7f9"
-  card-white: "#ffffff"
-  hairline: "#dcdde3"
-  hairline-strong: "#c3c5ce"
+  night-ground: "#0a090d"
+  night-stone: "#131218"
+  bone: "#ebe6db"
+  bone-2: "#b8b2a6"
+  bone-3: "#a19b90"
+  night-rule: "#211f27"
+  night-rule-2: "#35323d"
+  witchlight: "#b3a4ff"
+  witchlight-wash: "#221c40"
+  night-door: "#060508"
+  night-glass: "#050407"
+  limestone-ground: "#e5e5e1"
+  limestone-stone: "#efefeb"
+  day-ink: "#16151a"
+  day-ink-2: "#3f3d46"
+  day-ink-3: "#5c5a63"
+  day-rule: "#cfcfca"
+  day-rule-2: "#b4b4ae"
+  violet-ink: "#4a2fb5"
+  violet-wash: "#e1dcf4"
+  day-door: "#d9d9d4"
 typography:
   display:
-    fontFamily: "'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 6.4vw, 4.25rem)"
+    fontFamily: "'Grenze Gotisch', 'Iowan Old Style', Georgia, serif"
+    fontSize: "clamp(3.25rem, 7.2vw, 5.375rem)"
     fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: "-0.025em"
-  lede:
-    fontFamily: "'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.1875rem, 2.1vw, 1.375rem)"
-    fontWeight: 400
-    lineHeight: 1.45
+    lineHeight: 0.9
+    letterSpacing: "-0.01em"
+    fontFeature: "'kern' 1, 'liga' 1, 'dlig' 1"
+  initial:
+    fontFamily: "'Grenze Gotisch', 'Iowan Old Style', Georgia, serif"
+    fontSize: "clamp(3rem, 6vw, 4.25rem)"
+    fontWeight: 700
+    lineHeight: 0.8
   headline:
-    fontFamily: "'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "-0.012em"
-  title:
-    fontFamily: "'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 700
-    lineHeight: 1.3
-    letterSpacing: "-0.008em"
-  body:
-    fontFamily: "'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.6
-    fontFeature: "'kern' 1"
-  body-small:
-    fontFamily: "'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.6
-  call-number:
-    fontFamily: "'Atkinson Hyperlegible Mono', ui-monospace, monospace"
-    fontSize: "0.9375rem"
-    fontWeight: 600
-    fontFeature: "'tnum' 1"
-  drawer-letter:
-    fontFamily: "'Atkinson Hyperlegible Mono', ui-monospace, monospace"
-    fontSize: "1.5rem"
+    fontFamily: "'Grenze Gotisch', 'Iowan Old Style', Georgia, serif"
+    fontSize: "clamp(1.75rem, 3.4vw, 2.375rem)"
     fontWeight: 600
     lineHeight: 1
+    letterSpacing: "0"
+  title:
+    fontFamily: "'Alegreya', 'Iowan Old Style', Georgia, serif"
+    fontSize: "1.375rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  lede:
+    fontFamily: "'Alegreya', 'Iowan Old Style', Georgia, serif"
+    fontSize: "clamp(1.1875rem, 1.9vw, 1.3125rem)"
+    fontWeight: 400
+    lineHeight: 1.5
+  body:
+    fontFamily: "'Alegreya', 'Iowan Old Style', Georgia, serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    fontFeature: "'kern' 1, 'liga' 1, 'onum' 1"
+  tag:
+    fontFamily: "'Alegreya SC', 'Alegreya', Georgia, serif"
+    fontSize: "0.9375rem"
+    fontWeight: 700
+    letterSpacing: "0.06em"
+    fontFeature: "'lnum' 1, 'tnum' 1"
   label:
+    fontFamily: "'Alegreya SC', 'Alegreya', Georgia, serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    letterSpacing: "0.03em"
+  readout:
     fontFamily: "'Atkinson Hyperlegible Mono', ui-monospace, monospace"
     fontSize: "0.75rem"
     fontWeight: 400
-    letterSpacing: "0.02em"
+    fontFeature: "'tnum' 1"
 rounded:
-  focus: "2px"
+  hairline: "2px"
   control: "3px"
-  desk: "4px"
+  slab: "4px"
+  tag: "2px 9px 9px 2px"
   pill: "999px"
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "12px"
-  lg: "18px"
-  record-block: "26px 28px"
-  drawer-gap: "clamp(48px, 8vw, 80px)"
-  gutter: "clamp(20px, 5vw, 56px)"
   rail: "7.5rem"
-  measure: "68ch"
-  container: "64rem"
+  measure: "66ch"
+  record: "24px"
+  gutter: "clamp(20px, 5vw, 56px)"
+  container: "66rem"
+  vault-gap: "clamp(56px, 9vw, 96px)"
 components:
+  relic-tag:
+    textColor: "{colors.witchlight}"
+    backgroundColor: "{colors.night-ground}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.tag}"
+    padding: "1px 11px 1px 8px"
+  relic-tag-hover:
+    textColor: "{colors.witchlight}"
+    backgroundColor: "{colors.witchlight-wash}"
   button-primary:
-    backgroundColor: "{colors.index-ink}"
-    textColor: "{colors.card-white}"
-    typography: "{typography.body-small}"
+    backgroundColor: "{colors.witchlight}"
+    textColor: "{colors.night-ground}"
     rounded: "{rounded.control}"
-    padding: "10px 18px"
+    padding: "9px 18px"
   button-primary-hover:
-    backgroundColor: "{colors.stamp-violet}"
-    textColor: "{colors.card-white}"
-  button-primary-disabled:
-    backgroundColor: "{colors.hairline-strong}"
-    textColor: "{colors.quiet-ink}"
+    backgroundColor: "{colors.bone}"
+    textColor: "{colors.night-ground}"
   button-quiet:
-    backgroundColor: "{colors.card-white}"
-    textColor: "{colors.index-ink}"
+    backgroundColor: "transparent"
+    textColor: "{colors.bone}"
     rounded: "{rounded.control}"
-    padding: "10px 18px"
+    padding: "9px 18px"
   button-quiet-hover:
-    backgroundColor: "{colors.stamp-wash}"
-    textColor: "{colors.index-ink}"
-  chip:
-    backgroundColor: "{colors.cool-ground}"
-    textColor: "{colors.index-ink}"
+    backgroundColor: "{colors.witchlight-wash}"
+  render-pass:
+    textColor: "{colors.bone-2}"
+    typography: "{typography.readout}"
+    rounded: "{rounded.control}"
+    padding: "3px 8px"
+  render-pass-active:
+    backgroundColor: "{colors.witchlight}"
+    textColor: "{colors.night-ground}"
+  switch:
+    backgroundColor: "{colors.night-ground}"
+    textColor: "{colors.bone}"
     rounded: "{rounded.pill}"
-    padding: "5px 12px"
-  chip-hover:
-    backgroundColor: "{colors.stamp-wash}"
+    size: "38px"
+  chip:
+    backgroundColor: "{colors.night-ground}"
+    textColor: "{colors.bone}"
+    rounded: "{rounded.pill}"
+    padding: "4px 13px"
   input-ask:
-    backgroundColor: "{colors.card-white}"
-    textColor: "{colors.index-ink}"
+    backgroundColor: "{colors.night-ground}"
+    textColor: "{colors.bone}"
     rounded: "{rounded.control}"
-    padding: "9px 12px"
-  call-number:
-    textColor: "{colors.stamp-violet}"
-    typography: "{typography.call-number}"
-    rounded: "{rounded.control}"
-    padding: "1px 6px"
-  call-number-targeted:
-    backgroundColor: "{colors.stamp-violet}"
-    textColor: "{colors.card-white}"
-  cross-reference:
-    textColor: "{colors.stamp-violet}"
-  reference-desk:
-    backgroundColor: "{colors.card-white}"
-    rounded: "{rounded.desk}"
+    padding: "8px 12px"
+  desk:
+    backgroundColor: "{colors.night-stone}"
+    rounded: "{rounded.slab}"
     padding: "clamp(18px, 3vw, 28px)"
+  crypt-door:
+    backgroundColor: "{colors.night-door}"
 ---
 
 # Design System: Kirtan Kunwar
 
 ## Overview
 
-**Creative North Star: "The Catalogue Record"**
+**Creative North Star: "The Crypt Archive"**
 
-The site is a library card index, not a résumé. Every piece of work is a record filed in a lettered drawer (G, P, W, E, C, R), and every record carries a call number in a left margin rail (G.1, W.2) that is a real, linkable anchor. Records cite each other with "See also" call numbers, so the page reads as a cross-referenced set a reader can scan and cite, not a pitch.
+The portfolio is a stone reliquary after hours. Kirtan's work hangs on the wall as relics, each one under an iron tag, and the visitor carries a witchlight lantern that shows the masonry where it falls. Night is the default and is also what renders without JavaScript. The light switch shows the same crypt by day, in pale limestone with violet ink. Underneath, the page is a plain record set that can be scanned in a minute: six vaults, a two-column index, a tag rail on the left and readable Alegreya in a 66ch column.
 
-The material is paper and ink. A cool white ground, near-black ink, hairline rules, and one accent: a violet date-stamp ink reserved for the catalogue's own apparatus (call numbers, drawer letters, the rule under each drawer head, cross-references, focus, and links under the pointer). Density is that of a well-set reference work: generous vertical rhythm between records, tight labelled field blocks inside them. The page opens and closes on the drawer front: a Stamp Violet field ruled with faint lines, where the masthead is a single white index card filed on top (call number K.1, a punched hole at its foot), and the colophon closes the catalogue in the same violet. Motion is filing: the card is filed once on load, call numbers ink in as records arrive, drawer rules are drawn, and the full stamp is reserved for K.1 and a linked record.
+The atmosphere lives behind the type and never in it. Behind everything sits the ashlar wall, a running-bond tile that scrolls with the page. The lamp brightens that wall with a color-dodge blend, and the crypt air sits on top of it. None of this sits above a word. The signature is the armory window on the masthead: a pointed arch looking into a live WebGL2 raytraced crypt. The page's lamp is that scene's lantern, so moving the pointer across the name moves the shadows and the glints on the blades.
 
-The world explicitly refuses the default portfolio hero, the avatar, and the project card grid. Records are ruled rows, not cards.
+Dread, not startle. The world uses a failing bulb, eyes in the margin that leave when the light reaches them, and tags knocked askew while you were not looking. It never uses a jump, a flash, or sound the visitor did not ask for.
 
 **Key Characteristics:**
-- Lettered drawers, numbered records, call numbers in a margin rail.
-- One violet accent used only for catalogue apparatus and interaction, never for running text at rest.
-- Hairline rules and dashed field dividers instead of boxes and fills.
-- A single reading sans (Atkinson Hyperlegible Next) with its mono sibling reserved for call numbers and field labels.
-- Flat everywhere except the two paper objects: the masthead card on the drawer front, and the reference desk slip.
-- A Stamp Violet drawer front bookends the page (masthead and colophon), ruled with 1px white lines at 7% every 32px.
+- Night ashlar ground with joints a few levels darker than the stone, invisible until the lamp reaches them.
+- One accent, witchlight violet, for lantern light, relic tags, vault initials and interaction.
+- Blackletter only for the carved name, vault initials and vault headings. Everything read is Alegreya.
+- Engraved grooves (a dark cut over a hairline of light) instead of boxes and borders.
+- A live raytraced armory window whose lantern is the page's lamp, behind a still poster.
+- Every after-hours effect is behind the text, and none of it runs in daylight or under reduced motion.
 
 ## Colors
 
-A near-monochrome cool paper-and-ink palette with one saturated violet stamp ink.
+Two lights over one crypt: near-black violet stone read in bone ink by night, and pale limestone read in near-black ink by day. Each theme has a single violet.
 
 ### Primary
-- **Stamp Violet** (#4a2fb5): The date-stamp ink. Call numbers, drawer letters, the 2px rule under each drawer head, "See also" cross-references, focus outlines, link and button hover, the loading meter fill, the textarea caret, and the "Kirtan (AI)" speaker label. 8.3:1 on the ground.
-- **Stamp Wash** (#ebe6fb): The violet thinned to a tint. Text selection, quiet button and chip hover fills, the textarea focus halo, and the underline colour of cross-references. Never a text colour.
+- **Witchlight** (night, `witchlight`): the lantern's colour. It marks relic tags, vault initials and index letters, cross-references, list diamonds, focus rings, hover, the primary button, the drawer-bar marker and progress line, selection, and the caret. It is 9.1:1 on the night ground.
+- **Violet Ink** (day, `violet-ink`): Witchlight's daylight counterpart, in the same roles. It is 7.0:1 on limestone.
+- **Witchlight Wash / Violet Wash** (`witchlight-wash`, `violet-wash`): the tinted ground for hovered tags, chips and quiet buttons, the pressed sound switch, the textarea focus halo, and the brief lit flash on a `:target` record.
 
 ### Neutral
-- **Index Ink** (#17181c): All primary text and headings; the primary button fill; the 2px top rule of the colophon.
-- **Quiet Ink** (#4c4f58): Secondary text: role line, interests, bylines, field values, desk notes. 7.6:1 on the ground.
-- **Label Ink** (#6b6e78): Mono field labels, record kinds, index counts, list dashes, the outbound-link mark, placeholders. 4.8:1 on the ground; the lightest colour allowed to carry text.
-- **Cool Ground** (#f7f7f9): The page ground (and `theme-color`). Cool, never cream.
-- **Card White** (#ffffff): The masthead band, the colophon band, and the reference desk; text on ink and violet fills.
-- **Hairline** (#dcdde3): Record separators, masthead and index rules, meter track border.
-- **Hairline Strong** (#c3c5ce): Link underlines at rest, the dashed field-block divider, control borders, the desk border, disabled button fill.
+- **Night Ground** (`night-ground`): the wall. Ashlar blocks are drawn at #0c0b10 with joints at #040305 (2px).
+- **Night Stone** (`night-stone`): the raised slab of the reference desk.
+- **Bone / Bone 2 / Bone 3** (`bone`, `bone-2`, `bone-3`): body ink, secondary ink (9.9:1), and label ink (7.2:1 on ground, 6.8:1 on stone). The globals.css comment records label ink at 5.1:1 at the lamp's brightest point over the lightest stone, grain included.
+- **Night Rule / Rule 2** (`night-rule`, `night-rule-2`): meter track, and the iron hairline on tags, controls, the window surround and the door arch.
+- **Night Door** (`night-door`): the darker stone of the crypt door at the foot of the page.
+- **Night Glass** (`night-glass`): the window's backing behind the poster and canvas, the same value in both themes.
+- **Limestone Ground / Stone** (`limestone-ground`, `limestone-stone`): the daylight wall and desk. Blocks are #e7e7e3 with joints at #d8d8d3 (1.5px).
+- **Day Ink / Ink 2 / Ink 3** (`day-ink`, `day-ink-2`, `day-ink-3`): body ink, secondary ink (9.6:1), and label ink (5.3:1).
+- **Day Rule / Rule 2, Day Door** (`day-rule`, `day-rule-2`, `day-door`): the same roles as their night counterparts.
+- **Grooves** (sidecar): a dark cut `rgba(0,0,0,0.85)` over a light `rgba(255,255,255,0.05)` by night, and `rgba(40,38,46,0.2)` over `rgba(255,255,255,0.75)` by day.
 
 ### Named Rules
-**The Stamp Ink Rule.** Violet belongs to the catalogue apparatus and to interaction. Call numbers, drawer letters, drawer rules, cross-references, focus and hover take it; prose, headings and links at rest do not.
+**The One Lantern Rule.** Violet is the only hue on the page, and it belongs to light and to the archive's apparatus: tags, initials, cross-references, focus, hover and controls. Prose, record titles and running links at rest stay in ink.
 
-**The Ink-At-Rest Rule.** Running links stay Index Ink with a Hairline Strong underline (1px, offset 0.22em). They turn violet only under the pointer, so long reading is never speckled with colour.
+**The Ink-At-Rest Rule.** Running links are ink with a Rule 2 underline (1px, offset 0.22em). They turn violet under the pointer and never before.
+
+**The Same Crypt Rule.** Daylight is the same room with the lights on: same tile, same grooves, same components, same single violet. The lamp, air and eyes are night-only. A new surface defines both themes, or it is not finished.
 
 ## Typography
 
-**Body Font:** Atkinson Hyperlegible Next (400, 400 italic, 700), with ui-sans-serif, system-ui fallback
-**Label/Mono Font:** Atkinson Hyperlegible Mono (400, 600), with ui-monospace fallback
+**Display Font:** Grenze Gotisch 600/700 (with Iowan Old Style, Georgia)
+**Body Font:** Alegreya 400/500/700 and italic (with Iowan Old Style, Georgia)
+**Label Font:** Alegreya SC 400/700
+**Readout Font:** Atkinson Hyperlegible Mono 400, for the renderer only
 
-**Character:** A legibility-first humanist sans that does every job from the 4.25rem name to the body, paired with its own mono sibling acting as the catalogue's typewriter. One family, two voices: reading and filing.
+**Character:** a carved blackletter for what is cut into the wall, and a warm calligraphic book face for everything you read. The small caps of the same family carry the archive's labelling voice, so tags and labels feel engraved rather than typed.
 
 ### Hierarchy
-- **Display** (700, clamp(2.5rem, 6.4vw, 4.25rem), 1.02, -0.025em): The name in the masthead only.
-- **Lede** (400, clamp(1.1875rem, 2.1vw, 1.375rem), 1.45): The one-paragraph introduction, max 44ch, `text-wrap: pretty`.
-- **Headline** (700, 1.5rem, 1.2, -0.012em): Drawer heads, beside the mono drawer letter.
-- **Title** (700, 1.25rem, 1.3, -0.008em): Record titles, `text-wrap: balance`. An organisation name inside a title drops to 400.
-- **Body** (400, 1.0625rem, 1.6): Record prose, max 68ch measure, `text-wrap: pretty`. Secondary runs (bylines, contact, field values, colophon) step down to 0.9375rem; notes to 0.875rem.
-- **Call Number** (Mono 600, 0.9375rem, tabular figures): Record call numbers in the rail. Drawer letters use the same face at 1.5rem.
-- **Label** (Mono 400, 0.75rem, 0.02em tracking, sentence case): Field labels (Stack, Source, See also), record kinds and dates, index counts, chat speaker labels.
+- **Display** (Grenze Gotisch 700, clamp 3.25–5.375rem, 0.9): the name only, one word per line, with discretionary ligatures.
+- **Initial** (Grenze Gotisch 700, clamp 3–4.25rem, 0.8, witchlight): one blackletter capital per vault head. The same letter repeats at 1.375rem in the index and at 1.125rem in the drawer bar.
+- **Headline** (Grenze Gotisch 600, clamp 1.75–2.375rem, 1, balanced): vault headings, plus the crypt door's line at clamp 1.875–3.25rem / 1.05.
+- **Title** (Alegreya 700, 1.375rem, 1.25, balanced): relic titles. The organisation follows in 500 weight in Ink 2.
+- **Lede** (Alegreya 400, clamp 1.1875–1.3125rem, 1.5, 34ch, pretty wrap): the masthead lede.
+- **Body** (Alegreya 400, 1.125rem, 1.6, old-style figures, 66ch measure): all reading text.
+- **Tag** (Alegreya SC 700, 0.9375rem, 0.06em, lining tabular figures, witchlight): relic call numbers (G.1) and cross-references (0.05em).
+- **Label** (Alegreya SC 400, 0.9375rem, 0.03–0.04em, Ink 3): field terms, record kinds, index title and counts, speaker labels, the site line, and the end line.
+- **Readout** (Atkinson Hyperlegible Mono 400, 0.75rem, tabular): the armory's status line and its render-pass switch. Nothing else.
 
 ### Named Rules
-**The Filing Voice Rule.** Mono appears only for the catalogue's filing system: call numbers, drawer and index letters, cross-references, field labels, record kinds, counts, speaker labels. Never for prose, headings or buttons.
+**The Carved-Only Rule.** Blackletter is for things cut into the stone: the name, vault initials, vault headings, the drawer-bar name and the door line. It never sets a sentence you have to read, a button, or a label.
 
-**The No-Caps Rule.** Labels are sentence case with 0.02em tracking. No uppercase letter-spaced labels anywhere in the build.
+**The Small Caps Voice Rule.** Labels are set in Alegreya SC with lowercase input and light tracking, never uppercase with wide letter-spacing.
+
+**The Instrument Rule.** Mono means a measurement from the renderer: triangles, samples, render pass. If the text is not reporting on the machine, it is not mono.
 
 ## Layout
 
-A single centred column (max 64rem, side gutter clamp(20px, 5vw, 56px)). The masthead is a white band: name, role, lede and interests on the left, contact links stacked and bottom-aligned on the right from 52rem up (wrapping inline below that). Beneath it, the catalogue index: one row of six ruled cells (letter · label · count) on desktop, auto-fit cells of min 9.5rem on smaller screens.
+There is one centred column, `min(100% − 2×gutter, 66rem)`, with a gutter of clamp(20px, 5vw, 56px). The masthead is a two-column grid: the text on the left, and the armory on the right at minmax(280px, 25rem), with a clamp(32px, 6vw, 80px) gap. Each vault opens with a head on a 7.5rem rail (initial, then heading), sitting on an engraved groove. Each relic uses the same rail: the tag and kind in the rail, the body capped at 66ch. Records are separated by a groove with 24px padding. Vaults are spaced clamp(56px, 9vw, 96px) apart. The index is two columns with a 28px gap, and each row is a groove.
 
-Each drawer opens after clamp(48px, 8vw, 80px) with a head on the same two-column grid as its records: a 7.5rem margin rail, then content. Records are ruled rows (26px top, 28px bottom, 1px Hairline below), rail on the left holding the call number and the kind/dates, body on the right capped at 68ch. Inside a body, siblings are spaced 10px; a field block opens 16px down behind a dashed divider, its rows a 4.75rem label column and a value column.
+Below 52rem the masthead becomes one column, reordered so the armory follows the lede and the window stays in the first screen (name, role, lede, armory at max 30rem, interests, fields, index). The index collapses to one column, and the drawer bar drops its labels to letters only. Below 44rem the rail sits above the body as a horizontal row, and field rows stack. Below 26rem the drawer bar drops the name, and the letters spread across the full width.
 
-Below 40rem the rail collapses to zero: the call number and kind sit in a row above the record body, and the drawer letter column narrows to 2.25rem. Anchored scrolling keeps a 24px top margin; smooth scrolling is off under reduced motion.
+The drawer bar is a fixed 50px strip. It slides in once the masthead is gone and carries a 2px reading-progress line along its top edge and a 2px marker under the current vault. Scroll padding and record scroll margin are 64px to clear it.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from bands (white masthead and colophon against the cool ground) and from rules: 1px hairlines between records, a 2px violet rule under drawer heads, a 2px ink rule over the colophon. One object is lifted: the reference desk, because it is the only thing on the page you operate rather than read.
+Depth comes from carving and light, not lift. Surfaces are flat stone. Separations are engraved grooves: a 1px dark cut with a 1px inset highlight under it. The page's depth is in the room behind it, stacked in this order:
+
+1. **The wall**: the ashlar tile (960×240, running bond) on `html`, scrolling with the page.
+2. **The lamp**: a 256px radial disc on the root layer at z-index −1 with `mix-blend-mode: color-dodge`, scaled to 620–1150px. Its tint is `rgb(150,145,182)` at alpha 0.6 → 0.5 (22%) → 0.3 (42%) → 0.11 (62%) → 0.03 (80%) → 0, which reads as a held core, a firm shoulder and a short fall-off. Dodge lifts lit stone by up to about 2.5× and leaves the joints dark, so the masonry shows where the light is. Its opacity eases from 1 to 0.55 as the visitor scrolls to the foot of the page (descent).
+3. **The air** (in `.room`, z-index −1): still fractal grain at 3% (it also dithers the lamp against banding), and a vignette closing to `rgba(0,0,0,0.6)` at the edges.
+4. **The eyes**: two 7×3px slits in lamp colour `rgb(217,209,255)`, tilted ±14°, in the side margins only.
+
+The window is the one place with real depth: a raytraced scene seen through an arch-shaped clip, with a 2px Rule 2 outer reveal and a 1px highlight moulding.
 
 ### Shadow Vocabulary
-- **Desk lift** (`box-shadow: 0 1px 2px rgba(23, 24, 28, 0.04), 0 8px 24px -12px rgba(23, 24, 28, 0.12)`): The reference desk slip only.
-- **Focus halo** (`box-shadow: 0 0 0 3px #ebe6fb`): The chat textarea on focus, with a violet border.
+- **Slab** (`--shadow`): a 1px inset top highlight and a long soft drop (night `0 24px 48px -28px rgba(0,0,0,0.95)`, day `0 18px 40px -26px rgba(22,21,26,0.35)`). This is the reference desk only.
+- **Groove**: a `1px solid` dark border with `box-shadow: 0 1px 0 <groove-hi> inset`. This marks every rule in the archive.
 
 ### Named Rules
-**The One Slip Rule.** Records are never boxed or shadowed. The soft desk lift belongs to the interactive reference desk; a new surface earns it only by being an object the visitor works, not reads.
+**The Behind-The-Words Rule.** Every after-hours effect lives in the room (z-index −1, behind every surface and word) or moves a tag rail. None sits over text, dims text, or changes a word. A record's text never moves.
+
+**The One Slab Rule.** Relics are never boxed or shadowed. The slab lift belongs to the reference desk, the one object the visitor works rather than reads.
 
 ## Shapes
 
-Near-square. Controls (buttons, the textarea, the call-number hover box, the meter) take a 3px corner, the desk 4px, the focus outline 2px. The one round form is the suggestion chip (999px), set apart as a tag you pick rather than a control you press. Lines carry most of the form: hairline rules, a dashed rule over field blocks, and a 7px by 1px dash as the list bullet. The only icon is a 12px inline-SVG outbound arrow, stroked at 1.4 in Label Ink, nudging 1px up-right and turning violet on hover.
+The geometry is the two-centred pointed arch: each side is an arc centred on the opposite springing point, springing at 31% of the height. It is the window's clip, the voussoir surround inside the raytraced scene, and the hairline door arch at the foot of the page, which adds an inner arch and a centre line. A new framed opening uses this arch or nothing.
+
+Corners are cut, not soft: 2px for focus rings, 3px for controls and fields, 4px for the desk. The relic tag alone is asymmetric (2px 9px 9px 2px), an iron tag with a punched hole: a 6px recessed circle cut into its leading end. List items hang on a 7px violet-outlined diamond. Pills (999px) are reserved for the round switches and the desk's suggestion chips.
 
 ## Components
 
-### Buttons
-Plain and decisive: ink slabs that take the stamp on hover.
-- **Shape:** Gently squared (3px).
-- **Primary:** Index Ink fill, Card White text, 700 at 0.9375rem, 10px 18px padding, 1px ink border.
-- **Hover / Active:** Fill and border shift to Stamp Violet over 160ms on `cubic-bezier(0.16, 1, 0.3, 1)`; press scales to 0.97.
-- **Disabled:** Hairline Strong fill, Quiet Ink text, no press.
-- **Quiet:** Card White fill, Hairline Strong border, ink text; hover fills Stamp Wash with a violet border. Used for "Stop".
+### Relic Tag (signature)
+An iron call-number tag on the rail of every relic.
+- **Shape:** 2px 9px 9px 2px, a 1px Rule 2 hairline, ground fill, and a 6px punched hole drawn as an inset ring over the groove colour.
+- **Type:** Tag style in witchlight, with lining tabular figures.
+- **Hover:** the border turns witchlight and the fill turns to the wash (160ms).
+- **Behaviour:** links to its own record. Arriving at a record by its tag lights it for 2.2s with a wash that fades back out. On scroll-in, the tag inks in (opacity and a 2px blur, 520ms, staggered by 60ms up to five). By night, a tag the visitor scrolled past may come back knocked askew (±2.5–6°, a few px off) and straightens 520ms after it is seen, over 1200ms on `cubic-bezier(0.45, 0, 0.25, 1)`. This is never more than once per 2.5s, and never in daylight.
 
-### Chips
-- **Style:** Cool Ground fill, Hairline Strong border, pill corners, 0.875rem, 5px 12px.
-- **State:** Hover adds a violet border and Stamp Wash fill; disabled drops to 0.55 opacity. Used for suggested questions.
+### Vault Head
+The vault's blackletter initial in witchlight on the 7.5rem rail, the Headline beside it, with an engraved groove under both. The initial inks in on scroll like a tag.
 
-### Inputs / Fields
-- **Style:** Card White, 1px Hairline Strong border, 3px corners, 9px 12px, 1rem, violet caret, non-resizing.
-- **Focus:** Border turns Stamp Violet, 3px Stamp Wash halo, default outline removed.
+### Vault Index
+"Catalogue of work" in Label style over a two-column list of grooved rows: initial (Grenze 1.375rem, witchlight), label (Alegreya 1.0625rem) and count (tabular small caps, Ink 3). On hover the label turns witchlight. On load the rows settle in after the name, staggered by 55ms.
 
-### Navigation
-- **Catalogue index:** Ruled cells of mono violet letter, label, and mono tabular count. Underlines are removed; the label turns violet on hover.
-- **Contact:** Ordinary ink-at-rest links; external ones carry the outbound arrow.
-- **Focus (global):** 2px Stamp Violet outline, 3px offset, 2px radius.
+### Armory Window (signature)
+A pointed-arch window at 4:5 into a live WebGL2 path-traced crypt: an ashlar wall with an arched recess, flagstones, an oak and iron rack, and the weapons named in `content/armory.ts` (placeholder greatsword, crossed daggers and halberd until real models land).
+- **Poster first:** a still render per theme (`public/armory/poster-night.svg`, `poster-day.svg`) carries the fold and is all that no-JS or no-WebGL2 browsers get. The live canvas starts on idle after load and fades in over 700ms once it has 8 samples. It renders only while on screen and stops once converged.
+- **The lantern is the lamp:** the page lamp's position maps into the scene (x from −0.85 to 0.85 across the window, clamped to ±0.95; y from 2.25 down to 1.25–2.3, at z −1.45). Until the lamp first moves, the lantern holds at the poster's `POSTER_LIGHT` (0.05, 1.72, −1.45), so the hand-off from the still is seamless. The lantern takes the lamp's flicker but not its idle sway, so an idle page converges and the GPU goes quiet.
+- **Look constants** (renderer.ts): light power 1.15, colour `(0.8, 0.76, 1.0) × power`, light radius 0.04, exposure 1.6, haze density 0.0055 (single-scatter in-scattering of lantern light along each camera ray), ACES tone map, sRGB gamma 2.2 and ±0.5/255 dither. Paths have two bounces, fireflies are clamped at 2.5, and the image converges at 640 spp. The camera sits at (0, 1.26, 2.05) looking at (0, 1.3, −2.0) with a 40° field of view. In daylight a high window adds a sun from (−0.45, 0.78, 0.42) at 2.4, and the ambient term rises from (0.009, 0.009, 0.013) to (0.09, 0.095, 0.11).
+- **Materials** (scene.ts, albedo / roughness / metalness): steel 0.92,0.92,0.95 / 0.3 / 1; darksteel 0.6,0.6,0.65 / 0.33 / 1; rust 0.15,0.105,0.085 / 0.6 / 0.5; iron 0.2,0.2,0.22 / 0.55 / 0.85; brass 0.62,0.5,0.32 / 0.34 / 1; oak 0.075,0.05,0.036 / 0.7 / 0; leather 0.07,0.035,0.03 / 0.8 / 0; stone 0.12,0.118,0.13 / 0.88 / 0; bone 0.62,0.58,0.5 / 0.6 / 0. The analytic ashlar and flagstones mix their mortar at about 0.03 albedo with stone near 0.1, and a few damp flags drop to roughness 0.16 so they mirror the lantern.
+- **Caption:** the readout status line (Ink 3), and once live, a render-pass switch (Lit, Normals, Depth, BVH cost) of mono 0.75rem buttons with a 3px corner and a 1px Rule 2 border. On hover they turn witchlight, and the pressed button is filled witchlight. Press scales to 0.96.
 
-### Record (signature)
-The unit of the whole system. A margin rail with the call number (mono 600, violet, a transparent 1px box that outlines violet on hover) above a mono kind or date label; then a body of title, prose or dashed bullet lines, and a field block of mono labels against quiet values. "See also" values are mono violet cross-references to other call numbers.
-- **Targeted:** When the URL targets a record, its call number fills violet with white text and stamps in: 520ms, from scale 1.35, rotate -6deg, 2px blur, 0.2 opacity, overshooting to 0.97 before settling. No animation under reduced motion.
+### Reference Desk
+The one raised object: a Night Stone slab, 1px Rule 2 border, 4px corner, the Slab shadow, and clamp(18–28px) padding.
+- **Primary button:** witchlight fill, ground text, 700 weight, 1rem, 3px, 9px 18px. On hover it fills with ink. Press scales to 0.96. Disabled is Rule 2 with Ink 2 text.
+- **Quiet button:** transparent with a Rule 2 border. On hover it takes the wash and a witchlight border.
+- **Chips:** ground fill, Rule 2 border, pill, 0.9375rem. On hover they take the wash and a witchlight border.
+- **Ask field:** ground fill, Rule 2 border, 3px. On focus the border turns witchlight with a 3px wash halo.
+- **Log:** a 6.5rem small-caps speaker column (the assistant's in witchlight), with messages settling in over 280ms. The meter is a 6px bar with a witchlight fill.
 
-### Reference Desk (signature)
-The chat, filed as record R.1. A white slip with a Hairline Strong border, 4px corners, the desk lift, and clamp(18px, 3vw, 28px) padding. States: idle (explanation and a primary "Start the chat" button), loading (a 6px meter on the ground with a violet fill, tabular progress text), error (a collapsible detail), and ready (a scrolling log max 26rem with a 6.5rem mono speaker column, suggestion chips, and the ask field with send and stop buttons).
+### Crypt Door
+The foot of the page is a darker door stone with a groove top edge. The hairline pointed arch stands at the right at 80% opacity. The door line is in Grenze 600, and the email inside it is Alegreya 700 in witchlight, with a 1px Rule 2 underline that a 2px witchlight line draws across on hover or focus (420ms).
 
-## Night catalogue (dark theme)
+### Switches
+Two 38px round buttons (32px in the drawer bar) with a Rule 2 border on ground, using SVG line icons (1.5–1.8 stroke).
+- **Light switch:** shows the state it will switch to (a moon by day, a sun by night) with a cross-fade, scale and rotate. Lights on spreads daylight out from the switch as a circle (view transition, 620ms). Lights out falls into the dark and stutters twice, never back above a quarter (560ms linear). Colours switch at once, with every transition suspended, and only the icons animate.
+- **Sound switch:** off on every visit. The sound is Web Audio synthesis: room tone, a draught, drips with a stone echo, and an occasional chain. It fades in over about 0.6s and suspends when the tab is hidden. When pressed it fills with the wash and a witchlight border.
 
-The same drawer read under a lamp. `html[data-theme]` is set before first paint from the saved choice (localStorage `theme`) or the system preference; a sun/moon toggle sits in the masthead's top row and in the drawer bar. Same hue family, with the stamp lifted to stay legible:
+### Drawer Bar
+A fixed 50px ground strip with a groove underside. The name in Grenze 1.25rem on the left, vault initials and labels on the right (Ink 2, turning ink on hover or when current), a 2px witchlight marker under the current vault, and a 2px reading-progress line at 55%. It slides down over 260ms.
 
-- Ground #111116, Card #1b1b22, Ink #ececf1, Quiet Ink #b5b7c2 (10:1), Label Ink #8f929d (6.1:1), rules #2a2b34 / #3b3d48.
-- Stamp #ab9bff (8:1 on the ground), Stamp Wash #2b2552.
-- Drawer front #2a1c70 with white and #d9d1ff on it. The masthead card becomes a dark card on the deep front.
-
-The drawer front has its own tokens (`--front`, `--on-front`, `--on-front-2`), so text on the violet field never borrows card or stamp colours.
-
-## Motion
-
-All motion is opt-in: an inline script sets `html.motion` before paint only when JS runs and the visitor has no reduced-motion preference. Scroll states wait only after `components/Motion.tsx` attaches its observer (`html.motion-io`), so a failed bundle never hides anything. Body text is never hidden. Easing is `cubic-bezier(0.16, 1, 0.3, 1)` throughout; no bounce.
-
-- **Filing (load, once):** the masthead card drops in from -28px and -1.6deg, settling over 760ms; the name settles word by word (520ms, 90ms stagger from 140ms); K.1 is stamped at 620ms; the drawer index settles with a 60ms stagger from 360ms.
-- **Ink-in (scroll):** a record's call number fades in from 0.94 scale and 2px blur over 320ms as its rail enters; siblings that arrive together stagger 60ms (cap 4). Anything already on screen at hydration is shown at once.
-- **Drawer rule:** the 2px violet rule under a drawer head draws left to right (scaleX, 700ms) and the drawer letter rises 6px (400ms).
-- **Stamp (meaning):** the 520ms scale 1.35 / -6deg / blur stamp, only on K.1 and a `:target` record (reached by a call number, "See also" or the index).
-- **State:** drawer bar slides in (260ms) when the masthead leaves; its 2px marker follows the active drawer (320ms, transform only); record hover raises a white layer behind the record (opacity + scaleY 0.96, 200/260ms) while the record stays still; index labels nudge 6px; buttons press to 0.96; chat messages settle (280ms); three violet dots pulse while the model thinks.
-- **Theme switch:** the new theme spreads out from the toggle as a circle (View Transitions, clip-path, 620ms); the sun/moon icons cross-fade (out: scale 0.7, ±30deg, 1px blur, 140ms; in: opacity 90ms, shape 260ms); colours swap instantly underneath (transitions suspended for one frame) and the toggle keeps its hover look until the reveal ends. Without the API it switches instantly.
-- **Card tilt:** with a fine pointer, the masthead card leans up to 2.5deg toward the cursor (120ms while moving, 520ms back on leave) with a soft sheen that follows the pointer.
-- **Reading progress:** a 2px line at 55% stamp along the top of the drawer bar maps scroll position directly.
-- **Closing address:** the colophon email underlines itself from the left on hover (420ms).
-- **Reduced motion:** none of the above except colour and focus changes; everything renders at its end state, and the theme swaps instantly.
+### Motion vocabulary
+- **House ease** `cubic-bezier(0.16, 1, 0.3, 1)`: every state change (160ms for colour, 120ms for press scale to 0.96).
+- **Settle** (opacity, a 6px rise, 3px blur): the name's words (900ms, staggered by 110ms), index rows, and desk messages.
+- **Unveil** (a bottom-up clip, 1100ms): the armory window on load.
+- **Ink-in** (opacity and a 2px blur, 520ms): tags and vault initials on scroll.
+- **Askew** (`cubic-bezier(0.45, 0, 0.25, 1)`, 1200ms): tags straightening. Ease-in-out, because the house ease's fast start reads as a snap.
+- **The lamp:** one rAF loop in `Room.tsx` that also drives the raytracer through frame hooks in `lib/lamp.ts`. It follows the pointer with stiffness 6.5. After 3.2s at rest it sways like a bulb on a cord (a ±90px swing, a ±10px bob at twice the rate). It comes on with a 900ms stutter. It flickers every 9–23s, and 30% of flickers are long (1150ms) and may bring out the eyes.
+- **The eyes:** first appear after 14s and then every 26–40s, in margins at least 90px wide, never within the lamp's reach. They fade in over 1.6s, blink every 1.8–4.2s, and leave in 120ms when the light comes near or after 9s.
+- **Reduced motion:** no `motion` class, so there is no load, scroll, askew, flicker, sway or eyes. The lamp tracks without easing, and theme changes switch instantly.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** file every new piece of work as a record in a lettered drawer with a call number in the rail that links to itself.
-- **Do** cross-reference related records with mono violet "See also" call numbers.
-- **Do** keep violet (#4a2fb5) to call numbers, drawer letters and rules, cross-references, focus and hover.
-- **Do** separate records with 1px hairlines and open field blocks with a dashed Hairline Strong rule.
-- **Do** keep body text to a 68ch measure at 1.0625rem / 1.6.
-- **Do** keep Label Ink (#6b6e78) as the lightest text colour; nothing paler carries text.
-- **Do** wrap every motion in a `prefers-reduced-motion` fallback.
+- **Do** keep every atmospheric layer at z-index −1 or on the rail. Run any new continuous animation as a frame hook in Room's single rAF loop, writing only transform and opacity, so it sleeps when nothing moves.
+- **Do** show a still poster before any live render, and keep it as the no-JS / no-WebGL2 state.
+- **Do** separate with engraved grooves (a dark 1px cut over a 1px inset highlight), not borders or cards.
+- **Do** frame openings with the two-centred pointed arch, springing at 31% of the height.
+- **Do** hold label ink at or above 5:1 at the lamp's brightest point (night Ink 3 is 7.2:1 bare and 5.1:1 under the lamp; day Ink 3 is 5.3:1).
+- **Do** give every new component both themes, with the same single violet in each.
+- **Do** keep sound opt-in, not remembered, and silent in hidden tabs.
 
 ### Don't:
-- **Don't** use a hero banner, avatar or project card grid; records are ruled rows, not boxed cards.
-- **Don't** colour running links violet at rest.
-- **Don't** set prose, headings or buttons in the mono face.
-- **Don't** add uppercase tracked labels or eyebrow text above headings; the rail's call number and kind already do that job.
-- **Don't** put a shadow on anything but the masthead card and the reference desk.
-- **Don't** warm the ground toward cream; it stays cool (#f7f7f9).
-- **Don't** add motion outside the Motion section's vocabulary, and never replay the load sequence.
-- **Don't** use the full stamp as a routine entrance; scroll-in call numbers ink in.
+- **Don't** set prose, buttons or labels in Grenze Gotisch; it is for carved things only.
+- **Don't** use mono for anything but the renderer's readout and its render-pass switch.
+- **Don't** introduce a second accent hue, a neon glow, or violet on body text at rest.
+- **Don't** box or shadow relics; the slab shadow is the reference desk's alone.
+- **Don't** let any effect sit over text, dim text, move a record's words, or flash faster than a bulb flicker (the lights-out stutter never returns above a quarter).
+- **Don't** startle: nothing sudden enters the reading column, and nothing plays sound unasked.
+- **Don't** sway the armory's lantern, or keep the GPU busy on an idle, converged page.
+- **Don't** use uppercase wide-tracked labels; the archive labels in small caps.

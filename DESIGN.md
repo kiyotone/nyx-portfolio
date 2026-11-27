@@ -151,7 +151,7 @@ components:
 
 The portfolio is a stone reliquary after hours. Kirtan's work hangs on the wall as relics, each one under an iron tag, and the visitor carries a witchlight lantern that shows the masonry where it falls. Night is the default and is also what renders without JavaScript. The light switch shows the same crypt by day, in pale limestone with violet ink. Underneath, the page is a plain record set that can be scanned in a minute: six vaults, a two-column index, a tag rail on the left and readable Alegreya in a 66ch column.
 
-The atmosphere lives behind the type and never in it. Behind everything sits the ashlar wall, a running-bond tile that scrolls with the page. The lamp brightens that wall with a color-dodge blend, and the crypt air sits on top of it. None of this sits above a word. The signature is the armory window on the masthead: a pointed arch looking into a live WebGL2 raytraced crypt. The page's lamp is that scene's lantern, so moving the pointer across the name moves the shadows and the glints on the blades.
+The atmosphere lives behind the type and never in it. Behind everything sits the ashlar wall, a running-bond tile that scrolls with the page. The lamp brightens that wall with a color-dodge blend, and the crypt air sits on top of it. None of this sits above a word. The signature is the armory: a live WebGL2 raytraced stretch of crypt wall that fills the right of the masthead with no frame, its edges dissolving into the page's own stone. Its lantern stays where it hangs until the visitor picks it up and drags it; the shadows and the glints on the blades go with it.
 
 Dread, not startle. The world uses a failing bulb, eyes in the margin that leave when the light reaches them, and tags knocked askew while you were not looking. It never uses a jump, a flash, or sound the visitor did not ask for.
 
@@ -160,7 +160,7 @@ Dread, not startle. The world uses a failing bulb, eyes in the margin that leave
 - One accent, witchlight violet, for lantern light, relic tags, vault initials and interaction.
 - Blackletter only for the carved name, vault initials and vault headings. Everything read is Alegreya.
 - Engraved grooves (a dark cut over a hairline of light) instead of boxes and borders.
-- A live raytraced armory window whose lantern is the page's lamp, behind a still poster.
+- A live raytraced armory, blended into the masthead wall, whose lantern the visitor drags, behind a still poster.
 - Every after-hours effect is behind the text, and none of it runs in daylight or under reduced motion.
 
 ## Colors
@@ -173,13 +173,12 @@ Two lights over one crypt: near-black violet stone read in bone ink by night, an
 - **Witchlight Wash / Violet Wash** (`witchlight-wash`, `violet-wash`): the tinted ground for hovered tags, chips and quiet buttons, the pressed sound switch, the textarea focus halo, and the brief lit flash on a `:target` record.
 
 ### Neutral
-- **Night Ground** (`night-ground`): the wall. Ashlar blocks are drawn at #0c0b10 with joints at #040305 (2px).
+- **Night Ground** (`night-ground`): the wall. The ashlar tile draws only joints, #09080c at 2px, a few levels under the stone; every block is the same stone, because a lighter block lights up as a flat panel under the lamp.
 - **Night Stone** (`night-stone`): the raised slab of the reference desk.
 - **Bone / Bone 2 / Bone 3** (`bone`, `bone-2`, `bone-3`): body ink, secondary ink (9.9:1), and label ink (7.2:1 on ground, 6.8:1 on stone). The globals.css comment records label ink at 5.1:1 at the lamp's brightest point over the lightest stone, grain included.
-- **Night Rule / Rule 2** (`night-rule`, `night-rule-2`): meter track, and the iron hairline on tags, controls, the window surround and the door arch.
+- **Night Rule / Rule 2** (`night-rule`, `night-rule-2`): meter track, and the iron hairline on tags, controls and the door arch.
 - **Night Door** (`night-door`): the darker stone of the crypt door at the foot of the page.
-- **Night Glass** (`night-glass`): the window's backing behind the poster and canvas, the same value in both themes.
-- **Limestone Ground / Stone** (`limestone-ground`, `limestone-stone`): the daylight wall and desk. Blocks are #e7e7e3 with joints at #d8d8d3 (1.5px).
+- **Limestone Ground / Stone** (`limestone-ground`, `limestone-stone`): the daylight wall and desk. Joints only, #d8d8d3 at 1.5px on the limestone ground.
 - **Day Ink / Ink 2 / Ink 3** (`day-ink`, `day-ink-2`, `day-ink-3`): body ink, secondary ink (9.6:1), and label ink (5.3:1).
 - **Day Rule / Rule 2, Day Door** (`day-rule`, `day-rule-2`, `day-door`): the same roles as their night counterparts.
 - **Grooves** (sidecar): a dark cut `rgba(0,0,0,0.85)` over a light `rgba(255,255,255,0.05)` by night, and `rgba(40,38,46,0.2)` over `rgba(255,255,255,0.75)` by day.
@@ -222,7 +221,7 @@ Two lights over one crypt: near-black violet stone read in bone ink by night, an
 
 There is one centred column, `min(100% − 2×gutter, 66rem)`, with a gutter of clamp(20px, 5vw, 56px). The masthead is a two-column grid: the text on the left, and the armory on the right at minmax(280px, 25rem), with a clamp(32px, 6vw, 80px) gap. Each vault opens with a head on a 7.5rem rail (initial, then heading), sitting on an engraved groove. Each relic uses the same rail: the tag and kind in the rail, the body capped at 66ch. Records are separated by a groove with 24px padding. Vaults are spaced clamp(56px, 9vw, 96px) apart. The index is two columns with a 28px gap, and each row is a groove.
 
-Below 52rem the masthead becomes one column, reordered so the armory follows the lede and the window stays in the first screen (name, role, lede, armory at max 30rem, interests, fields, index). The index collapses to one column, and the drawer bar drops its labels to letters only. Below 44rem the rail sits above the body as a horizontal row, and field rows stack. Below 26rem the drawer bar drops the name, and the letters spread across the full width.
+Below 52rem the masthead becomes one column, reordered so the armory follows the lede and stays in the first screen (name, role, lede, the armory as a full-width square band of wall, max 78vh, soft at top and foot, interests, fields, index). The index collapses to one column, and the drawer bar drops its labels to letters only. Below 44rem the rail sits above the body as a horizontal row, and field rows stack. Below 26rem the drawer bar drops the name, and the letters spread across the full width.
 
 The drawer bar is a fixed 50px strip. It slides in once the masthead is gone and carries a 2px reading-progress line along its top edge and a 2px marker under the current vault. Scroll padding and record scroll margin are 64px to clear it.
 
@@ -235,7 +234,7 @@ Depth comes from carving and light, not lift. Surfaces are flat stone. Separatio
 3. **The air** (in `.room`, z-index −1): still fractal grain at 3% (it also dithers the lamp against banding), and a vignette closing to `rgba(0,0,0,0.6)` at the edges.
 4. **The eyes**: two 7×3px slits in lamp colour `rgb(217,209,255)`, tilted ±14°, in the side margins only.
 
-The window is the one place with real depth: a raytraced scene seen through an arch-shaped clip, with a 2px Rule 2 outer reveal and a 1px highlight moulding.
+The armory is the one place with real depth: a raytraced scene with no frame at all, masked to nothing at its left and lower edges so it reads as more of the same wall.
 
 ### Shadow Vocabulary
 - **Slab** (`--shadow`): a 1px inset top highlight and a long soft drop (night `0 24px 48px -28px rgba(0,0,0,0.95)`, day `0 18px 40px -26px rgba(22,21,26,0.35)`). This is the reference desk only.
@@ -248,7 +247,7 @@ The window is the one place with real depth: a raytraced scene seen through an a
 
 ## Shapes
 
-The geometry is the two-centred pointed arch: each side is an arc centred on the opposite springing point, springing at 31% of the height. It is the window's clip, the voussoir surround inside the raytraced scene, and the hairline door arch at the foot of the page, which adds an inner arch and a centre line. A new framed opening uses this arch or nothing.
+The geometry is the two-centred pointed arch: each side is an arc centred on the opposite springing point, springing at 31% of the height. It survives only as the hairline door arch at the foot of the page, which adds an inner arch and a centre line. The armory is deliberately not an opening: it has no arch and no frame.
 
 Corners are cut, not soft: 2px for focus rings, 3px for controls and fields, 4px for the desk. The relic tag alone is asymmetric (2px 9px 9px 2px), an iron tag with a punched hole: a 6px recessed circle cut into its leading end. List items hang on a 7px violet-outlined diamond. Pills (999px) are reserved for the round switches and the desk's suggestion chips.
 
@@ -267,11 +266,13 @@ The vault's blackletter initial in witchlight on the 7.5rem rail, the Headline b
 ### Vault Index
 "Catalogue of work" in Label style over a two-column list of grooved rows: initial (Grenze 1.375rem, witchlight), label (Alegreya 1.0625rem) and count (tabular small caps, Ink 3). On hover the label turns witchlight. On load the rows settle in after the name, staggered by 55ms.
 
-### Armory Window (signature)
-A pointed-arch window at 4:5 into a live WebGL2 path-traced crypt: an ashlar wall with an arched recess, flagstones, an oak and iron rack, and the weapons named in `content/armory.ts` (placeholder greatsword, crossed daggers and halberd until real models land).
-- **Poster first:** a still render per theme (`public/armory/poster-night.svg`, `poster-day.svg`) carries the fold and is all that no-JS or no-WebGL2 browsers get. The live canvas starts on idle after load and fades in over 700ms once it has 8 samples. It renders only while on screen and stops once converged.
-- **The lantern is the lamp:** the page lamp's position maps into the scene (x from −0.85 to 0.85 across the window, clamped to ±0.95; y from 2.25 down to 1.25–2.3, at z −1.45). Until the lamp first moves, the lantern holds at the poster's `POSTER_LIGHT` (0.05, 1.72, −1.45), so the hand-off from the still is seamless. The lantern takes the lamp's flicker but not its idle sway, so an idle page converges and the GPU goes quiet.
-- **Look constants** (renderer.ts): light power 1.15, colour `(0.8, 0.76, 1.0) × power`, light radius 0.04, exposure 1.6, haze density 0.0055 (single-scatter in-scattering of lantern light along each camera ray), ACES tone map, sRGB gamma 2.2 and ±0.5/255 dither. Paths have two bounces, fireflies are clamped at 2.5, and the image converges at 640 spp. The camera sits at (0, 1.26, 2.05) looking at (0, 1.3, −2.0) with a 40° field of view. In daylight a high window adds a sun from (−0.45, 0.78, 0.42) at 2.4, and the ambient term rises from (0.009, 0.009, 0.013) to (0.09, 0.095, 0.11).
+### Armory (signature)
+A live WebGL2 path-traced stretch of crypt wall: ashlar matching the page's coursing, flagstones, an oak and iron rack, an iron lantern on a chain, and the weapons named in `content/armory.ts` (placeholder greatsword, crossed daggers and halberd until real models land).
+
+- **Placement:** on wide screens it is absolutely positioned across the right of the masthead, `min(64vw, 1080px)` wide and the masthead's full height, under the text. A two-layer mask (intersected) fades it from transparent at its left edge to opaque at 44%, and from transparent at the top and foot (12% and the last 30%), so the render has no edge anywhere. The render-pass caption sits at its lower right. Below 52rem it is a full-width square band after the lede, faded at top and foot.
+- **The lantern is carried, not followed:** it hangs at `POSTER_LIGHT` (0.05, 1.72, −1.45), the poster's own position, and stays there until the visitor grabs it. An invisible 68px round grip (`.lantern-grip`) sits over the projected lantern; dragging unprojects the pointer onto the plane z = −1.45, clamped to x −1.25…1.3 and y 0.95…2.45. On release it swings back against the throw on its chain (amplitude from release speed, ±0.14 max, decay 0.55s, about 0.86 Hz) and settles; the render then converges and stops. Arrow keys move it 0.05 (Shift 0.15). The grip shows a faint witchlight ring on hover and while carried, and breathes twice (2400ms) before it is first moved. Reduced motion: no swing, no breathing. The page bulb's flicker still dims the lantern.
+- **Camera:** at (0.1, 1.3, 2.15) looking at (−0.38, 1.24, −2.0), 40° vertical field of view, so the rack sits in the right, fully opaque part of the frame.
+- **Look constants** (renderer.ts): light power 1.15, colour `(0.8, 0.76, 1.0) × power`, light radius 0.04, exposure 1.6, haze density 0.0055 (single-scatter in-scattering of lantern light along each camera ray), ACES tone map, sRGB gamma 2.2 and ±0.5/255 dither. Paths have two bounces, fireflies are clamped at 2.5, and the image converges at 640 spp. In daylight a high window adds a sun from (−0.45, 0.78, 0.42) at 2.4, and the ambient term rises from (0.009, 0.009, 0.013) to (0.09, 0.095, 0.11).
 - **Materials** (scene.ts, albedo / roughness / metalness): steel 0.92,0.92,0.95 / 0.3 / 1; darksteel 0.6,0.6,0.65 / 0.33 / 1; rust 0.15,0.105,0.085 / 0.6 / 0.5; iron 0.2,0.2,0.22 / 0.55 / 0.85; brass 0.62,0.5,0.32 / 0.34 / 1; oak 0.075,0.05,0.036 / 0.7 / 0; leather 0.07,0.035,0.03 / 0.8 / 0; stone 0.12,0.118,0.13 / 0.88 / 0; bone 0.62,0.58,0.5 / 0.6 / 0. The analytic ashlar and flagstones mix their mortar at about 0.03 albedo with stone near 0.1, and a few damp flags drop to roughness 0.16 so they mirror the lantern.
 - **Caption:** the readout status line (Ink 3), and once live, a render-pass switch (Lit, Normals, Depth, BVH cost) of mono 0.75rem buttons with a 3px corner and a 1px Rule 2 border. On hover they turn witchlight, and the pressed button is filled witchlight. Press scales to 0.96.
 
@@ -297,7 +298,7 @@ A fixed 50px ground strip with a groove underside. The name in Grenze 1.25rem on
 ### Motion vocabulary
 - **House ease** `cubic-bezier(0.16, 1, 0.3, 1)`: every state change (160ms for colour, 120ms for press scale to 0.96).
 - **Settle** (opacity, a 6px rise, 3px blur): the name's words (900ms, staggered by 110ms), index rows, and desk messages.
-- **Unveil** (a bottom-up clip, 1100ms): the armory window on load.
+- **Unveil** (a bottom-up clip, 1100ms): the armory on load.
 - **Ink-in** (opacity and a 2px blur, 520ms): tags and vault initials on scroll.
 - **Askew** (`cubic-bezier(0.45, 0, 0.25, 1)`, 1200ms): tags straightening. Ease-in-out, because the house ease's fast start reads as a snap.
 - **The lamp:** one rAF loop in `Room.tsx` that also drives the raytracer through frame hooks in `lib/lamp.ts`. It follows the pointer with stiffness 6.5. After 3.2s at rest it sways like a bulb on a cord (a ±90px swing, a ±10px bob at twice the rate). It comes on with a 900ms stutter. It flickers every 9–23s, and 30% of flickers are long (1150ms) and may bring out the eyes.
@@ -310,7 +311,7 @@ A fixed 50px ground strip with a groove underside. The name in Grenze 1.25rem on
 - **Do** keep every atmospheric layer at z-index −1 or on the rail. Run any new continuous animation as a frame hook in Room's single rAF loop, writing only transform and opacity, so it sleeps when nothing moves.
 - **Do** show a still poster before any live render, and keep it as the no-JS / no-WebGL2 state.
 - **Do** separate with engraved grooves (a dark 1px cut over a 1px inset highlight), not borders or cards.
-- **Do** frame openings with the two-centred pointed arch, springing at 31% of the height.
+- **Do** let the armory dissolve into the page; never frame it.
 - **Do** hold label ink at or above 5:1 at the lamp's brightest point (night Ink 3 is 7.2:1 bare and 5.1:1 under the lamp; day Ink 3 is 5.3:1).
 - **Do** give every new component both themes, with the same single violet in each.
 - **Do** keep sound opt-in, not remembered, and silent in hidden tabs.

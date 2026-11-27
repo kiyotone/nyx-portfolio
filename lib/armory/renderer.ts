@@ -50,6 +50,8 @@ export class ArmoryRenderer {
   private dts: number[] = [];
   private lastAt = 0;
   private dpr = 1;
+  private cssW = 1;
+  private cssH = 1;
 
   constructor(private canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
@@ -115,6 +117,8 @@ export class ArmoryRenderer {
   }
 
   resize(cssW: number, cssH: number, dpr: number) {
+    this.cssW = cssW;
+    this.cssH = cssH;
     this.dpr = Math.min(dpr, 1.5);
     const cw = Math.max(2, Math.round(cssW * this.dpr)), ch = Math.max(2, Math.round(cssH * this.dpr));
     if (this.canvas.width !== cw || this.canvas.height !== ch) {
@@ -213,15 +217,12 @@ export class ArmoryRenderer {
     gl.uniform2f(u.uRes, this.w, this.h);
     gl.uniform1i(u.uFrame, this.frameNo++);
     gl.uniform1f(u.uBlend, 1 / (this.spp + 1));
-    const cam: Vec3 = [0, 1.26, 2.05], target: Vec3 = [0, 1.3, -2.0];
-    const f = norm([target[0] - cam[0], target[1] - cam[1], target[2] - cam[2]]);
-    const r = norm(cr(f, [0, 1, 0]));
-    const up = cr(r, f);
+    const { cam, f, r, up } = this.camera();
     gl.uniform3f(u.uCam, ...cam);
     gl.uniform3f(u.uFwd, ...f);
     gl.uniform3f(u.uRight, ...r);
     gl.uniform3f(u.uUp, ...up);
-    gl.uniform1f(u.uTan, Math.tan((40 * Math.PI) / 360));
+    gl.uniform1f(u.uTan, TAN);
     gl.uniform3f(u.uLight, ...this.light);
     gl.uniform1f(u.uLightR, 0.04);
     const P = this.power * this.lightPower;
@@ -260,6 +261,36 @@ export class ArmoryRenderer {
     return this.canvas.toDataURL(type, quality);
   }
 
+  /* the camera: looking a little left of the rack, so the arsenal sits in
+     the right of the frame, where the backdrop is fully opaque */
+  camera() {
+    const cam: Vec3 = [0.1, 1.3, 2.15], target: Vec3 = [-0.38, 1.24, -2.0];
+    const f = norm([target[0] - cam[0], target[1] - cam[1], target[2] - cam[2]]);
+    const r = norm(cr(f, [0, 1, 0]));
+    const up = cr(r, f);
+    return { cam, f, r, up };
+  }
+
+  /* a scene point to CSS pixels on the canvas */
+  project(p: Vec3): [number, number] {
+    const { cam, f, r, up } = this.camera();
+    const v: Vec3 = [p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]];
+    const z = dot(v, f);
+    const aspect = this.cssW / this.cssH;
+    const x = dot(v, r) / (z * TAN * aspect), y = dot(v, up) / (z * TAN);
+    return [((x + 1) / 2) * this.cssW, ((1 - y) / 2) * this.cssH];
+  }
+
+  /* CSS pixels on the canvas to the point on the plane z = planeZ */
+  unproject(px: number, py: number, planeZ: number): Vec3 {
+    const { cam, f, r, up } = this.camera();
+    const aspect = this.cssW / this.cssH;
+    const x = (px / this.cssW) * 2 - 1, y = 1 - (py / this.cssH) * 2;
+    const d: Vec3 = [0, 1, 2].map((k) => f[k] + r[k] * x * TAN * aspect + up[k] * y * TAN) as Vec3;
+    const t = (planeZ - cam[2]) / d[2];
+    return [cam[0] + d[0] * t, cam[1] + d[1] * t, planeZ];
+  }
+
   dispose() {
     const gl = this.gl;
     for (const t of this.targets) {
@@ -273,6 +304,8 @@ export class ArmoryRenderer {
   }
 }
 
+const TAN = Math.tan((40 * Math.PI) / 360);
+const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cr = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const norm = (a: Vec3): Vec3 => {
   const l = Math.hypot(a[0], a[1], a[2]);

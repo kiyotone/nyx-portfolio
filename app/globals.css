@@ -68,8 +68,10 @@
 /* ---------- the wall itself ------------------------------------------------ */
 
 /* Ashlar in running bond, drawn once as a tile and scrolled with the page,
-   so the vaults read as cut into it. The joints are a few levels darker
-   than the stone: almost nothing in the dark until the lamp reaches them. */
+   so the vaults read as cut into it. Only the joints are drawn, every block
+   is the same stone (a lighter block would light up as a flat panel under
+   the lamp), and the joints sit a few levels below the stone: almost
+   nothing in the dark until the lamp reaches them. */
 html {
   background-color: var(--ground);
   background-image: var(--ashlar);
@@ -86,10 +88,10 @@ html {
 }
 /* night joints and day joints; the tile is the same running bond */
 :root:not([data-theme='light']) {
-  --ashlar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='240'%3E%3Cpath d='M0 119.5H960M0 239.5H960' stroke='%2309080c' stroke-width='2'/%3E%3Cpath d='M239 0V119M479 0V119M719 0V119M959 0V119M119 120V239M359 120V239M599 120V239M839 120V239' stroke='%2309080c' stroke-width='2'/%3E%3Cg fill='%230c0b10'%3E%3Crect x='0' y='0' width='238' height='118'/%3E%3Crect x='480' y='0' width='238' height='118'/%3E%3Crect x='360' y='120' width='238' height='118'/%3E%3Crect x='840' y='120' width='118' height='118'/%3E%3C/g%3E%3C/svg%3E");
+  --ashlar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='240'%3E%3Cpath d='M0 119.5H960M0 239.5H960' stroke='%2309080c' stroke-width='2'/%3E%3Cpath d='M239 0V119M479 0V119M719 0V119M959 0V119M119 120V239M359 120V239M599 120V239M839 120V239' stroke='%2309080c' stroke-width='2'/%3E%3C/svg%3E");
 }
 :root[data-theme='light'] {
-  --ashlar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='240'%3E%3Cpath d='M0 119.5H960M0 239.5H960' stroke='%23d8d8d3' stroke-width='1.5'/%3E%3Cpath d='M239 0V119M479 0V119M719 0V119M959 0V119M119 120V239M359 120V239M599 120V239M839 120V239' stroke='%23d8d8d3' stroke-width='1.5'/%3E%3Cg fill='%23e7e7e3'%3E%3Crect x='0' y='0' width='238' height='118'/%3E%3Crect x='480' y='0' width='238' height='118'/%3E%3Crect x='360' y='120' width='238' height='118'/%3E%3Crect x='840' y='120' width='118' height='118'/%3E%3C/g%3E%3C/svg%3E");
+  --ashlar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='240'%3E%3Cpath d='M0 119.5H960M0 239.5H960' stroke='%23d8d8d3' stroke-width='1.5'/%3E%3Cpath d='M239 0V119M479 0V119M719 0V119M959 0V119M119 120V239M359 120V239M599 120V239M839 120V239' stroke='%23d8d8d3' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 body {
@@ -181,25 +183,71 @@ strong { font-weight: 700; }
 .index-count { font-family: var(--f-tag); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-3); }
 .index a:hover .index-label { color: var(--stamp); }
 
-/* ---------- the armory window ----------------------------------------------- */
+/* ---------- the armory: the wall behind the name ------------------------- */
 
-.armory { display: grid; gap: 12px; position: relative; }
-.armory-window { position: relative; aspect-ratio: 4 / 5; width: 100%; }
-.armory-defs { position: absolute; }
-.armory-glass {
+/* No frame. On wide screens the raytraced crypt fills the right of the
+   masthead, full height, and its left and lower edges dissolve into the
+   page's own stone, so the name reads as cut into the same wall the rack
+   hangs on. The text sits above it; the render is faded to nothing where
+   the text runs. */
+.masthead { overflow: hidden; }
+.mast-top, .mast-text { position: relative; z-index: 1; }
+.masthead-grid { grid-template-columns: minmax(0, 37rem) 1fr; }
+.armory { position: absolute; top: 0; right: 0; bottom: 0; width: min(64vw, 1080px); z-index: 0; margin: 0; }
+.armory-window {
   position: absolute;
   inset: 0;
-  clip-path: url(#armory-arch);
-  background: #050407;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 16%, #000 44%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 16%, #000 44%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
+  mask-composite: intersect;
+}
+/* by day the render is far lighter than the dark, so its fade starts later:
+   nothing of it may grey the limestone under the index */
+:root[data-theme='light'] .armory-window {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 26%, rgba(0, 0, 0, 0.35) 38%, #000 56%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, transparent 26%, rgba(0, 0, 0, 0.35) 38%, #000 56%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
 }
 .armory-poster, .armory-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.armory-poster { object-fit: cover; }
+.armory-poster { object-fit: cover; object-position: 58% 50%; }
 .armory-poster-day { display: none; }
 :root[data-theme='light'] .armory-poster-day { display: block; }
 :root[data-theme='light'] .armory-poster-night { display: none; }
-.armory-canvas { opacity: 0; transition: opacity 700ms var(--ease-out); }
-.armory-window.is-live .armory-canvas { opacity: 1; }
-.armory-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.armory-canvas { opacity: 0; transition: opacity 900ms var(--ease-out); }
+.armory.is-live .armory-canvas { opacity: 1; }
+
+/* the lantern's grip: an invisible hand-hold over the lantern, shown as a
+   faint ring under the pointer and while carried */
+.lantern-grip {
+  position: absolute;
+  left: -34px;
+  top: -34px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+  transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.lantern-grip:hover, .armory.is-dragging .lantern-grip { border-color: rgba(var(--lamp, 74, 47, 181), 0.45); background: rgba(var(--lamp, 74, 47, 181), 0.05); }
+.armory.is-dragging .lantern-grip { cursor: grabbing; }
+.lantern-grip:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+/* until it has been carried once, the ring breathes twice to say it can be */
+.motion .armory.is-live:not(.was-moved) .lantern-grip::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--lamp, 74, 47, 181), 0.6);
+  opacity: 0;
+  animation: beckon 2400ms var(--ease-out) 1200ms 2;
+}
+@keyframes beckon { 0% { opacity: 0; transform: scale(0.8); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.45); } }
+
+.armory-caption { position: absolute; right: clamp(20px, 4vw, 56px); bottom: 22px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 14px; max-width: calc(100% - 40px); }
 /* the renderer's own readout: measurement, so the mono face */
 .armory-status { font-family: var(--f-mono); font-size: 0.75rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .armory-views { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -507,7 +555,13 @@ main { padding-bottom: 80px; }
   .name { order: 2; }
   .role { order: 3; }
   .lede { order: 4; }
-  .armory { order: 5; max-width: 30rem; width: 100%; justify-self: center; margin-block: 10px 6px; }
+  /* the armory becomes a full-width band of the wall, soft at top and foot */
+  .armory { position: relative; order: 5; inset: auto; width: 100vw; justify-self: start; margin: 6px 0 4px calc(50% - 50vw); aspect-ratio: 1 / 1; max-height: 78vh; }
+  .armory-window {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
+  }
+  .armory-caption { right: auto; left: clamp(20px, 5vw, 56px); bottom: 6px; justify-content: flex-start; }
   .interests { order: 6; }
   .mast-fields { order: 7; }
   .index { order: 8; }

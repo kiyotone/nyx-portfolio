@@ -1,7 +1,8 @@
 import { Soup, box, cylinder, sphere, loft, plate, euler, compose, IDENTITY, type Vec3, type Place } from './geometry';
 
-/* The armory: a stone crypt wall with a pointed-arch recess, a rack of oak
-   and iron, and on it whatever weapons the manifest names. Until real models
+/* The armory: a stone crypt wall (the same ashlar as the page, so the
+   render melts into it), a rack of oak and iron, and on it whatever weapons
+   the manifest names. Until real models
    are dropped in, original placeholder weapons hang there: a cursed
    greatsword point-down, two crossed daggers and a halberd.
 
@@ -45,37 +46,6 @@ export type SlotName = keyof typeof SLOTS;
 export function buildRoom(): Soup {
   const s = new Soup();
   const stone = matId('stone'), oak = matId('oak'), iron = matId('iron');
-
-  /* The pointed arch that frames the window. It has the same proportions
-     as the window's clip (a two-centred arch, each side an arc whose
-     centre is the opposite springing point, springing at 31% of the
-     height), so from the camera its voussoirs become the window's own
-     stone surround. Jambs below the springing, voussoirs above. */
-  const half = 1.17, spring = 0.74, wallZ = -2.05, depth = 0.2, thick = 0.24;
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 3; i++) {
-      const h = spring / 3;
-      const w = i % 2 ? thick : thick + 0.07; /* alternating quoins */
-      box(s, { at: [side * (half + w / 2 - 0.02), h * i + h / 2, wallZ + depth / 2] }, [w, h - 0.014, depth], stone);
-    }
-  }
-  const span = half * 2, stones = 11;
-  for (const side of [-1, 1]) {
-    const cx = -side * half; /* centre on the opposite jamb */
-    const a0 = side < 0 ? Math.PI : 0;
-    const a1 = side < 0 ? Math.PI - Math.PI / 3 : Math.PI / 3;
-    for (let i = 0; i < stones; i++) {
-      const t0 = i / stones, t1 = (i + 1) / stones;
-      const am = a0 + (a1 - a0) * ((t0 + t1) / 2);
-      const r = span + thick / 2 - 0.02;
-      const x = cx + Math.cos(am) * r, y = spring + Math.sin(am) * r;
-      const arcLen = (Math.abs(a1 - a0) / stones) * r;
-      const tangent = (am * 180) / Math.PI + 90;
-      box(s, { at: [x, y, wallZ + depth / 2], r: euler(0, 0, tangent) }, [arcLen - 0.016, thick, depth], stone);
-    }
-  }
-  /* a keystone at the crown */
-  box(s, { at: [0, spring + Math.sin(Math.PI / 3) * span + 0.05, wallZ + depth / 2 + 0.02] }, [0.16, 0.3, depth + 0.04], stone);
 
   /* the rack: two oak posts, three rails, iron brackets and pegs */
   const rz = -1.91;

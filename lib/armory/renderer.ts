@@ -46,7 +46,11 @@ export class ArmoryRenderer {
   power = 1.15;
   exposure = 1.6;
   hazeDensity = 0.0055;
-  private lastLight: Vec3 = [NaN, NaN, NaN];
+  /* where the light was when the history in the buffer was gathered. Starts
+     at infinity, not NaN: every comparison with NaN is false, so a NaN
+     start would never register a move and the old lantern would linger in
+     the running mean (this was a real bug) */
+  private lastLight: Vec3 = [Infinity, Infinity, Infinity];
   private dts: number[] = [];
   private lastAt = 0;
   private dpr = 1;
@@ -176,10 +180,14 @@ export class ArmoryRenderer {
 
   /* one sample, then display. Returns false when there was nothing to do. */
   frame(now: number): boolean {
-    const moved = this.light.some((v, i) => Math.abs(v - this.lastLight[i]) > 0.0008);
-    if (moved) {
+    const step = Math.hypot(this.light[0] - this.lastLight[0], this.light[1] - this.lastLight[1], this.light[2] - this.lastLight[2]);
+    if (step > 0.0008) {
       this.lastLight = [...this.light] as Vec3;
-      if (this.spp > MOVING_HISTORY) this.spp = MOVING_HISTORY;
+      /* a real move throws the history away, so nothing is left where the
+         lantern was; a small one (the end of a swing) keeps a few frames so
+         the shadows slide instead of crawling with noise */
+      if (step > 0.03) this.spp = 0;
+      else if (this.spp > MOVING_HISTORY) this.spp = MOVING_HISTORY;
     }
     if (this.converged) return false;
 
